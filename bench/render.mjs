@@ -5,8 +5,8 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {field} from './field.mjs'
-import {modes} from './modes.mjs'
-import {quality,recovery,workflow,contexts,workspace,fieldChart} from './figures.mjs'
+import {modes,integration} from './modes.mjs'
+import {quality,recovery,workflow,contexts,workspace,fieldChart,estuaryChart} from './figures.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=f=>fs.readFileSync(join(root,f),'utf8')
@@ -106,6 +106,9 @@ write('art/recovery.svg',recovery(d))
 write('art/workflow.svg',workflow())
 const folio=JSON.parse(read('bench/folio.json'))
 const study=modes(folio)
+const codeData=JSON.parse(read('bench/estuary.json'))
+const combined=integration(codeData)
+write('art/estuary.svg',estuaryChart(codeData))
 const followup=field(JSON.parse(read('bench/field.json')))
 write('art/field.svg',fieldChart(followup.first))
 write('bench/FIELD.md',followup.report)
@@ -151,6 +154,8 @@ ${fence}
 ![One Qwen4 endpoint serves both the solo and delegated Folio workflows.](art/contexts.svg)
 
 ${study.notes}
+
+${combined.notes} [See the integration checks](bench/RESULTS.md#integrating-two-worker-edits)
 
 [Isolation and restart](docs/delegation.md) · [Study details](bench/RESULTS.md#one-endpoint-study) · [Research notes](docs/research.md)
 
@@ -270,6 +275,8 @@ ${scored(repeats)}
 A second run starts with an empty task directory. It does not replace the first attempt or add another project to the main denominator.
 
 ${study.report}
+
+${combined.report}
 
 ## Pilots
 

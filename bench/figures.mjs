@@ -216,3 +216,37 @@ export function fieldChart({arms,cases}){
  art+=text(1146,506,20,'Subagents used on '+arms[2].used+' of '+cases.length+' optional team tasks',ink,700,'end')
  return fig(h,'Six tasks. '+arms.map(r=>r.title+' passed '+r.ok+' and used '+r.calls+' calls').join('. ')+'.',paper,art,ink)
 }
+
+export function estuaryChart({rows}){
+ const h=546
+ let art=rect(0,0,410,h,blue)+rect(0,0,410,h,'url(#dots)')
+ art+=disc(254,201,97,orange)+disc(281,173,77,blue)
+ art+=series(19,i=>disc(45+(i*83%320),117+(i*57%140),i%4?1.4:3,paper))
+ art+=`<path d="M171 235L0 166V222L171 246Z M226 235L410 148V221L226 246Z" fill="${ice}" opacity=".72"/>`
+ art+=`<path d="M0 437L112 408L165 384H250L286 427L361 447L410 480V546H0Z" fill="${ink}"/>`
+ art+=`<path d="M172 259H224L243 395H153Z" fill="${paper}"/><path d="M168 288L228 270L232 302L164 322Z M160 350L236 328L240 360L156 384Z" fill="${orange}"/>`
+ art+=rect(183,360,27,36,ink)+rect(162,248,73,11,ink)+rect(171,219,55,29,ink)+rect(181,224,35,23,paper)
+ art+=path('M198 178v41M198 221v27',ink,5)+disc(198,180,4,paper)
+ art+=`<path d="M156 219h84l-42-29Z" fill="${ink}"/>`
+ art+=path('M151 258H247M155 256V237H168M242 256V237H227',ink,3)
+ art+=series(6,i=>path(`M0 ${455+14*i}q16 -12 32 0${'t32 0'.repeat(12)}`,i===0?paper:ice,i===0?5:3))
+ art+=rect(410,0,15,h,orange)+series(17,i=>rect(410,14+32*i,15,7,ink))
+ art+=tag(45,53,'CODE STUDY   /   02',ice,17)+text(42,105,48,'Estuary',paper,900)
+ art+=tag(471,53,'HELD-OUT CHECKS',ice,18)+text(469,110,43,'After integration',paper,900)
+ const xs=[880,1070]
+ art+=tag(472,175,'FIRST EDIT',ice,16)+tag(xs[0],175,'SOLO',ice,16,'middle')+tag(xs[1],175,'DELEGATED',ice,16,'middle')
+ const titles=['Availability','Priority','Integration']
+ for(let i=0;i<3;i++){
+  const y=221+i*63
+  art+=line(471,y-26,675,blue)+text(471,y+9,26,titles[i],paper)
+  rows.forEach((v,j)=>{
+   const c=v.components[i]
+   const fg=c.initial===c.count?paper:orange
+   art+=text(xs[j],y+9,28,c.initial+' / '+c.count,fg,800,'middle')
+  })
+ }
+ art+=rect(466,384,688,66,blue)+text(482,428,27,'Final version',paper,900)
+ rows.forEach((v,j)=>{art+=text(xs[j],428,31,v.hidden+' / '+v.checks,paper,900,'middle')})
+ art+=text(471,501,23,'Both modes needed a repair after the first edit.',ice)
+ return fig(h,'Estuary. Initial integration cases by mode, then totals after repair.',ink,art,ice)
+}

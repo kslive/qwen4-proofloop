@@ -11,15 +11,17 @@ import {connect} from '../src/local.mjs'
 import {journal,durable} from '../src/journal.mjs'
 import {play,grade} from '../src/engine.mjs'
 import {progressView} from '../src/context.mjs'
+import {estuary} from '../examples/estuary.mjs'
 import {folio} from '../examples/folio.mjs'
 import {manifest} from '../examples/manifest.mjs'
 import {replay} from '../examples/replay.mjs'
 process.umask(0o077)
 const print=v=>console.log(JSON.stringify(v))
 const check=(ok,code)=>{if(!ok)throw Error(code)}
-const catalog=['postcards','folio',...fs.readdirSync(join(H,'fixtures')).filter(n=>/^[a-z0-9-]+\.mjs$/.test(n)&&!['common.mjs','documents.mjs'].includes(n)).sort().map(x=>x.slice(0,-4))]
+const catalog=['postcards','folio','estuary',...fs.readdirSync(join(H,'fixtures')).filter(n=>/^[a-z0-9-]+\.mjs$/.test(n)&&!['common.mjs','documents.mjs'].includes(n)).sort().map(x=>x.slice(0,-4))]
 async function fixture(id){
  check(catalog.includes(id),'unknown-fixture')
+ if(id==='estuary')return {stack:'js',a:estuary(read(join(H,'bench/estuary.json')).seed)}
  if(id==='folio')return {stack:'json',a:folio()}
  if(id==='postcards')return {stack:'json',a:manifest()}
  const d=(await import('../fixtures/'+id+'.mjs')).default
@@ -38,7 +40,7 @@ function privateDir(...levels){
  return d
 }
 function buildId(id){
- const sources=id===null?['isolate.sh','bin/proofloop.mjs']:['isolate.sh','bin/proofloop.mjs','fixtures/documents.mjs','fixtures/common.mjs',id==='postcards'?'examples/manifest.mjs':id==='folio'?'examples/folio.mjs':'fixtures/'+id+'.mjs']
+ const sources=id===null?['isolate.sh','bin/proofloop.mjs']:['isolate.sh','bin/proofloop.mjs','fixtures/documents.mjs','fixtures/common.mjs',id==='postcards'?'examples/manifest.mjs':id==='folio'?'examples/folio.mjs':id==='estuary'?'examples/estuary.mjs':'fixtures/'+id+'.mjs']
  for(const name of ['src','policies']){
   for(const f of fs.readdirSync(join(H,name)).sort())if(/\.(cpp|inc|mjs|cjs|sb|json)$/.test(f))sources.push(name+'/'+f)
  }

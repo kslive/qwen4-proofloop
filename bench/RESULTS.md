@@ -36,6 +36,30 @@ The operator asked for two independent reviews when delegation was available. Th
 
 Both candidates were frozen before scoring. The study first contemplated a third, multi-endpoint arm. It was withdrawn before scoring to keep the comparison on one server. The measured candidate had source fingerprint 513c5348936e. The CLI was then simplified to a single route. This pilot used a serial queue and does not measure simultaneous generation. Eight known-bad submissions also exercise the [validator](../tests/folio.mjs). These test injections are excluded from model results.
 
+## Integrating two worker edits
+
+![Estuary. The modules passed individually, while the combined behavior needed repairs.](../art/estuary.svg)
+
+[Project](../examples/estuary.mjs) · [Calibration](../tests/estuary.mjs) · [Data](estuary.json) · [Run instructions](../docs/delegation.md#try-a-code-project)
+
+On **Estuary**, the coordinator assigned two modules to subagents. The first merged version passed 60/90 withheld checks. The first solo version passed 69/90. Both finished at **90/90**. The solo run used 8 calls and the delegated run used 14.
+
+| Mode | First edit | Final | Open tests after each revision | Calls, lead + workers | Output tokens | Interrupted replies |
+|---|---:|---:|---|---:|---:|---:|
+| Solo | 69/90 | 90/90 | 10/12 → 10/12 → 12/12 | 8 + 0 | 71,122 | 2 |
+| Delegated | 60/90 | 90/90 | 9/12 → 12/12 | 6 + 8 | 80,357 | 1 |
+
+Each revision can pass the library checks and still be wrong as an application. Both first edits passed all tests for availability and priority. The first combined run passed **0/30** integration cases with worker edits and **9/30** in solo mode. Open checks exposed the integration failure. The harness graded both first edits retrospectively, after the final versions were frozen. The model never saw the withheld cases or these scores.
+
+| Worker file | Calls | Output tokens |
+|---|---:|---:|
+| windows.mjs | 3 | 10,719 |
+| queue.mjs | 5 | 4,539 |
+
+The request explicitly assigned both modules when delegation was enabled. Workers ran one at a time through the same model client. The lead retained the integration file and checked the combined result. This comparison measures a requested division of work. It does not show how often a model would delegate by itself.
+
+The data covers one generated task with a pinned engine at 8e9e86088926. Each mode saw the same synthetic inputs and a fresh journal. A resumed run used the same deployment fingerprint. Only replies with complete receipts count toward calls and tokens. The audit includes 30 cases for each of three components. Calibration checked three seeds and rejected 13 deliberately faulty implementations, three of which passed the open tests.
+
 ## Pilots
 
 The independent pilot [relay](../fixtures/relay.mjs) exercises offline queue recovery. Only the high-effort pilot below had two completed submissions. The protocol changed after calibration.

@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "fixture": "estuary",
+  "model": "Qwen4 35B A3B",
+  "effort": "high",
+  "baseline": "8e9e86088926c25902ff9d5b099fda47f8585140",
+  "seed": 2107008982,
+  "concurrency": 1,
+  "rows": [
+    {
+      "mode": "solo",
+      "accepted": true,
+      "first": 69,
+      "hidden": 90,
+      "checks": 90,
+      "calls": 8,
+      "tokens": 71122,
+      "rootCalls": 8,
+      "rootTokens": 71122,
+      "edits": 3,
+      "submissions": 0,
+      "peak": 0,
+      "joined": 0,
+      "batches": 0,
+      "workerEdits": 0,
+      "abandoned": 2,
+      "components": [
+        {
+          "name": "availability",
+          "count": 30,
+          "initial": 30,
+          "final": 30
+        },
+        {
+          "name": "priority",
+          "count": 30,
+          "initial": 30,
+          "final": 30
+        },
+        {
+          "name": "integration",
+          "count": 30,
+          "initial": 9,
+          "final": 30
+        }
+      ],
+      "open": [
+        [
+          4,
+          4,
+          2
+        ],
+        [
+          4,
+          4,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "workers": []
+    },
+    {
+      "mode": "serial",
+      "accepted": true,
+      "first": 60,
+      "hidden": 90,
+      "checks": 90,
+      "calls": 14,
+      "tokens": 80357,
+      "rootCalls": 6,
+      "rootTokens": 65099,
+      "edits": 2,
+      "submissions": 2,
+      "peak": 1,
+      "joined": 1,
+      "batches": 1,
+      "workerEdits": 2,
+      "abandoned": 1,
+      "components": [
+        {
+          "name": "availability",
+          "count": 30,
+          "initial": 30,
+          "final": 30
+        },
+        {
+          "name": "priority",
+          "count": 30,
+          "initial": 30,
+          "final": 30
+        },
+        {
+          "name": "integration",
+          "count": 30,
+          "initial": 0,
+          "final": 30
+        }
+      ],
+      "open": [
+        [
+          4,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "workers": [
+        {
+          "file": "windows.mjs",
+          "calls": 3,
+          "tokens": 10719
+        },
+        {
+          "file": "queue.mjs",
+          "calls": 5,
+          "tokens": 4539
+        }
+      ]
+    }
+  ]
+}

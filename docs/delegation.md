@@ -46,3 +46,16 @@ Repeat the same command with the original trial name, build, model pin and task.
 `status` reports the parent and child call counts separately. On a completed solve the final `calls` and `tokens` include the children. `peak` counts overlapping worker calls in the client. A value of one is sufficient to support any number of queued assignments. It does not measure simultaneous GPU execution.
 
 [Transport and CLI tests](../tests/cli.mjs) run a single local mock server. [Failure injection](../tests/delegation.mjs) also exercises process death, overbroad changes, stale copies and altered receipts. These checks cover mechanics only. The [live results](../bench/RESULTS.md#one-endpoint-study) show a separate model experiment.
+
+## Try a code project
+
+![The Estuary experiment tests individual modules and the integrated system separately](../art/estuary.svg)
+
+[Estuary](../examples/estuary.mjs) asks for three ES modules. One tracks changing availability, one orders requests and one schedules visits. When delegation is enabled, the request explicitly asks for two writers. The lead owns the final module. This code example needs the macOS execution sandbox.
+
+```sh
+node bin/proofloop.mjs solve estuary estuary-solo 8080 "$PIN"
+node bin/proofloop.mjs solve estuary estuary-team 8080 "$PIN" --team --jobs=1
+```
+
+Read the [measured comparison](../bench/RESULTS.md#integrating-two-worker-edits) for what happened after the two proposals were combined. [Short standalone requests](../bench/FIELD.md) separately test whether the same model decides to delegate when it has a choice.
