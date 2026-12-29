@@ -4,11 +4,11 @@
 
 ## Paired tasks
 
-**4 of 20 projects scored.** Proofloop passed **3 / 4** and control passed **3 / 4**. Both passed 3. Only Proofloop passed 0, only control passed 0, and neither passed 1. These are interim results.
+**8 of 20 projects scored.** Proofloop passed **6 / 8** and control passed **6 / 8**. Both passed 5. Only Proofloop passed 1, only control passed 1, and neither passed 1. These are interim results.
 
 | Cohort | Pairs scored | Control passes | Proofloop passes | Held-out checks per arm |
 |---|---:|---:|---:|---:|
-| Main | 4 / 12 | 3 | 3 | 121 |
+| Main | 8 / 12 | 6 | 6 | 234 |
 | Transfer | 0 / 8 | — | — | — |
 
 | Project | Arm | Accepted | First hidden | Final hidden | Submitted | Local | Review | Edits | Calls | Output tokens |
@@ -21,11 +21,19 @@
 | [fern](../fixtures/fern.mjs) | full | Pass | 28/28 | 28/28 | Yes | Pass | pass | 1 | 5 | 43,218 |
 | [opal](../fixtures/opal.mjs) | control | Pass | 31/31 | 31/31 | Yes | Pass | — | 1 | 3 | 28,892 |
 | [opal](../fixtures/opal.mjs) | full | Pass | 31/31 | 31/31 | Yes | Pass | pass | 2 | 7 | 58,821 |
+| [tide](../fixtures/tide.mjs) | control | Pass | 0/24 | 24/24 | Yes | Pass | — | 3 | 9 | 91,394 |
+| [tide](../fixtures/tide.mjs) | full | Pass | 24/24 | 24/24 | Yes | Pass | pass | 2 | 7 | 48,695 |
+| [copper](../fixtures/copper.mjs) | control | Pass | 28/28 | 28/28 | Yes | Pass | — | 1 | 3 | 28,242 |
+| [copper](../fixtures/copper.mjs) | full | Pass | 28/28 | 28/28 | Yes | Pass | pass | 2 | 6 | 44,519 |
+| [lantern](../fixtures/lantern.mjs) | control | Pass | 25/25 | 25/25 | Yes | Pass | — | 2 | 6 | 45,782 |
+| [lantern](../fixtures/lantern.mjs) | full | Fail | 0/25 | 25/25 | Yes | Pass | pass | 3 | 15 | 272,231 |
+| [panorama](../fixtures/panorama.mjs) | control | Fail | 0/36 | 0/36 | Yes | Pass | — | 2 | 4 | 36,214 |
+| [panorama](../fixtures/panorama.mjs) | full | Pass | 36/36 | 36/36 | Yes | Pass | pass | 1 | 5 | 28,464 |
 
 | Arm | Accepted | Hidden checks | Rejected after claiming done | Stalled | Format errors | Interrupted calls | Model time |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| control | 3 / 4 | 121 / 121 | 1 | 0 | 1 | 1 | 39.3 min |
-| full | 3 / 4 | 121 / 121 | 0 | 1 | 0 | 1 | 54.4 min |
+| control | 6 / 8 | 198 / 234 | 2 | 0 | 1 | 3 | 65.3 min |
+| full | 6 / 8 | 234 / 234 | 1 | 1 | 4 | 1 | 106.1 min |
 
 ### Why submissions fell short
 
@@ -33,6 +41,8 @@
 |---|---|---:|---|
 | [atlas](../fixtures/atlas.mjs) | control | 28 / 28 | authored regression failed independent validation |
 | [atlas](../fixtures/atlas.mjs) | full | 28 / 28 | no progress after changing strategy, no final submission, open checks failed, authored regression failed independent validation |
+| [lantern](../fixtures/lantern.mjs) | full | 25 / 25 | authored regression failed independent validation |
+| [panorama](../fixtures/panorama.mjs) | control | 0 / 36 | held-out behavior failed |
 
 “First hidden” grades the first edited tree after freezing the entire block. “Final hidden” measures functional correctness. A task may still fail because the solver supplied an invalid regression test, did not submit, or lacked fresh evidence. Interruptions count abandoned in-flight turns. A partial response has no measured output token total. Times exclude queueing, setup and compilation.
 

@@ -45,13 +45,13 @@ On **Estuary**, the coordinator assigned two modules to subagents. The first mer
 
 The benchmark covers **20 synthetic projects** with 626 checks, including 519 held out from the agent. Each arm uses the same standard Qwen4 weights, task files and editing tools. No cloud model grades the work.
 
-**4 of 20 projects scored.** Proofloop passed **3 / 4** and control passed **3 / 4**. Both passed 3. Only Proofloop passed 0, only control passed 0, and neither passed 1. These are interim results.
+**8 of 20 projects scored.** Proofloop passed **6 / 8** and control passed **6 / 8**. Both passed 5. Only Proofloop passed 1, only control passed 1, and neither passed 1. These are interim results.
 
-![Accepted projects by stack. Proofloop 3 of 4, control 3 of 4](art/quality.svg)
+![Accepted projects by stack. Proofloop 6 of 8, control 6 of 8](art/quality.svg)
 
 | Cohort | Pairs scored | Control passes | Proofloop passes | Held-out checks per arm |
 |---|---:|---:|---:|---:|
-| Main | 4 / 12 | 3 | 3 | 121 |
+| Main | 8 / 12 | 6 | 6 | 234 |
 | Transfer | 0 / 8 | — | — | — |
 
 A project counts once. It must pass the hidden checks and meet every delivery requirement, including a valid regression test where requested. The paired study uses a fixed controller. Later features have separate evaluations. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
