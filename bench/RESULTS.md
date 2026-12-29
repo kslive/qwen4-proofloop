@@ -59,6 +59,7 @@ Round zero is a short control. The selector adds a guard and per-item costs to i
 | Protocol | Node | Rows | Estimated history | Largest prompt sent | Looked up value | Compactions | Calls | Final checks | Accepted |
 |---|---:|---:|---:|---:|---|---:|---:|---:|---|
 | initial | 2 | 32,000 | 1,470,802 | 1,776 | Yes | 5 | 6 | 0/2 | Fail |
+| revised | 1 | 32,000 | 1,470,823 | 7,821 | Yes | 12 | 14 | 2/2 | Pass |
 | revised | 2 | 32,000 | 1,470,822 | 1,977 | Yes | 4 | 6 | 2/2 | Pass |
 
 A fresh value is available only in the archived event. The lookup must precede exposure of that value. A run can find the value and still fail to submit it. The revised tool reports exact matching lines alongside the query and highlights repeated reads. The initial attempt on node 1 yielded before a reply arrived.

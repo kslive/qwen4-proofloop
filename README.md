@@ -43,7 +43,7 @@ A project counts once. One failed hidden check rejects it. A pass in one arm doe
 ![The controller compacts a long event history and retrieves one archived record after restart](art/recovery.svg)
 
 * **36 / 36 state checks passed.** The journal kept the full history. The largest history spanned 2,053,873 estimated tokens across multiple turns. The model received only the selected working set.
-* **1 / 1 revised retrievals passed.** In the first attempt the model found the record but repeated the same lookup. The next protocol paired the completed query with its result and flagged redundant reads.
+* **2 / 2 revised retrievals passed.** In the first attempt the model found the record but repeated the same lookup. The next protocol paired the completed query with its result and flagged redundant reads.
 * **12 / 12 cache probes returned current values.** The server reused 10,240 prefix tokens on tail-only changes. Every model response and final audit runs afresh.
 
 [Context packing](src/compact.cpp) · [Transactional journal](src/ledger.cpp) · [Cache boundaries](docs/design.md#cache-boundaries)
