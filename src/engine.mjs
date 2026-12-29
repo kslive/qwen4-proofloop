@@ -5,7 +5,9 @@ import {hash,lockstep,read,put} from './stations.mjs'
 import {journal,durable} from './journal.mjs'
 import {tokenCounter} from './cache.mjs'
 import {dispatch,collect,integrate,instructions,checkBatches} from './delegation.mjs'
-import {question,applyAction} from './workspace.mjs'
+import {observe,canInvestigate,pivot,experiment} from './evidence.mjs'
+import {queryBuild} from './query.mjs'
+import {question,applyAction,unpack} from './workspace.mjs'
 export const model='qwen4-local'
 const scopes=(a,arm,pin)=>({model,synthetic:true,spec:a.spec,hash:hash(a.meta.files),arm,required:a.meta.required,finalChecks:a.meta.finalChecks,pin})
 export function init(a,arm,pin){
@@ -16,7 +18,7 @@ export function step(t,extra={}){
  let {spec,hash,model,synthetic,arm,calls,tokens,submitted,updated,planOK,loop,required,finalChecks}=t
  const brief=v=>v?{hash:v.hash,spec:v.spec,recorded:v.recorded,verdict:v.verdict,checks:v.checks,sealed:v.sealed}:null
  return lockstep({spec,hash,model,synthetic,arm,calls,tokens,submitted,updated,planOK,loop,required,finalChecks,
-  tests:brief(t.tests),review:brief(t.review),stalled:!!t.stalled,...extra})
+  tests:brief(t.tests),review:brief(t.review),stalled:!!t.stalled,investigate:canInvestigate(t),...extra})
 }
 function mark(t,k,msg){
  t.events.push({time:Date.now(),call:t.calls,kind:k,hash:t.hash.slice(0,12),note:msg.slice(0,385)})
@@ -29,11 +31,12 @@ async function test(a,t){
  let v=await a.verify(t.files)
  if(v.hash!==t.hash||v.spec!==t.spec)throw Error('wrong receipt')
  t.pendingRun=false;t.tests=v;t.testRuns++;t.spent+=v.ms||0
+ observe(t,v)
  mark(t,'verify',v.note)
  if(!v.pass)again(t,hash([v.stage,v.checks.map(q=>q.ok),v.note.slice(0,112)]))
  return v
 }
-export async function play(a,{arm,effort='high',pin,directory,infer,count,forceCompact=()=>false,canStart=()=>true,onEvent=()=>{},team=false,parallelism=1,onWorker=()=>{}}){
+export async function play(a,{arm,effort='high',pin,directory,infer,count,forceCompact=()=>false,canStart=()=>true,onEvent=()=>{},team=false,workbench=false,guided=false,parallelism=1,onWorker=()=>{}}){
  const path=join(directory,'state.json')
  const log=journal(directory)
  if(log.previous&&log.status().pending!==0)throw Error('unsettled-journal')
@@ -44,6 +47,13 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
  if(assisted&&arm!=='full')throw Error('delegation-scope')
  if(log.previous&&Boolean(t.assisted)!==assisted)throw Error('changed-execution-mode')
  t.assisted=assisted
+ if(typeof guided!=='boolean'||(log.previous&&!!t.guided!==guided))throw Error('changed-evidence-mode')
+ if(guided){t.guided=true;t.probeAvailable=typeof a.probe==='function'}
+ if(typeof workbench!=='boolean')throw Error('invalid-workbench-mode')
+ const calculator=workbench?queryBuild():null
+ if(workbench&&!calculator)throw Error('missing-query-binary')
+ if(log.previous&&((t.calculator??null)!==calculator||!!t.workbench!==workbench))throw Error('changed-calculator')
+ if(workbench){t.calculator=calculator;t.workbench=true}
  const counter=tokenCounter(count,{pin,model,spec:a.spec})
  const prior=t.countCache??{}
  const save=()=>{
@@ -87,7 +97,7 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
   const cuts=previous.filter(m=>m.finish==='length').length
   const stuck=t.meter.filter(m=>m.finish==='cycle'&&m.revision===t.hash)
   const level=['off','low','high','xhigh']
-  const chosen=stuck.length?'off':level[Math.max(0,level.indexOf(effort)-cuts-(t.loop&&aux?1:0))]
+  const chosen=action==='investigate'?effort:stuck.length?'off':level[Math.max(0,level.indexOf(effort)-cuts-(t.loop&&aux?1:0))]
   const request={...p,effort:chosen}
   if(assisted&&!aux&&t.updated&&t.planOK)request.system+='\n'+instructions
   if(stuck.length)request.user+='\nПредыдущий ответ зациклился. Поменяй гипотезу, сделай одно локальное действие, не усложняй текущую задачу.'
@@ -106,6 +116,7 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
     if(result.model!==model||result.role!==p.role)throw Error('foreign model')
     durable(turn,{request:fingerprint,result})
   }
+  if(action==='investigate')pivot(t)
   if(result.finish==='cycle'&&result.model===model&&result.role===p.role&&result.effort===chosen&&Number.isSafeInteger(result.chunks)&&result.chunks>0&&!result.text){
    t.waiting=false;t.calls++;t.spent+=result.ms;t.interruptedStreams=(t.interruptedStreams||0)+1
    t.meter.push({...result,revision:t.hash,action,requestHash:fingerprint,resultHash:hash(result),outputChars:0})
@@ -134,17 +145,25 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
   t.waiting=false;t.calls++;t.tokens+=stats.tokens;t.spent+=stats.ms
   t.meter.push({...stats,action,requestHash:fingerprint,resultHash:hash(result),outputChars:text.length})
   if(t.loop&&action==='alternate'){t.diagnostics=[];t.loop=false}
-  const oldhash=t.hash,wasUpdated=t.updated
+  const oldhash=t.hash,wasUpdated=t.updated,oldfiles=t.files
   let msg
   if(joined){
    msg=integrate(a,t,joined)
    onWorker({ticket:entry.ticket,stage:joined.record.action,jobs:joined.record.reports.length})
   }else try{
    if(entry?.error)throw Error(entry.error)
-   msg=applyAction(a,t,result);t.planOK=!!t.plan
+   const v=t.guided&&!aux&&result.finish==='stop'?unpack(result.text):null
+   if(v&&(Object.hasOwn(v,'trial')||Object.hasOwn(v,'adopt'))){
+    msg=await experiment(a,t,v,(draft,changes)=>applyAction(a,draft,{...result,text:JSON.stringify({changes})}))
+   }else msg=applyAction(a,t,result)
+   t.planOK=!!t.plan
   }
   catch(e){msg='Отклонено. '+e.message;t.submitted=false;t.pendingRun=false;t.formatErrors=(t.formatErrors||0)+1}
   t.hash=hash(t.files)
+  if(t.guided&&t.hash!==oldhash){
+   t.editPaths=Object.keys(t.files).filter(p=>t.files[p]!==oldfiles[p])
+   t.candidate=null
+  }
   if(!wasUpdated){
    t.updated=true;t.submitted=false;t.tests=null;t.pendingRun=false;t.review=null
    msg+='. Получено уточнение, сверяйся с ним.'

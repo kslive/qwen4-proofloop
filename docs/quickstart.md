@@ -1,6 +1,6 @@
 # Run Proofloop
 
-[Overview](../README.md) · [Task protocol](design.md) · [Method](method.md) · [Android](android.md)
+[Overview](../README.md) · [Bring a project](projects.md) · [Task protocol](design.md) · [Method](method.md) · [Android](android.md)
 
 ## Build
 
@@ -18,6 +18,19 @@ node bin/proofloop.mjs list
 ```
 
 `-DPROOFLOOP_PIXELS=OFF` skips the optional libpng program and its frame test. For a different build directory, set `PROOFLOOP_BIN` to its `bin` subdirectory. The demo plays a fixed tape through the real loop, rejects the first completion claim and cleans up its temporary directory. The CLI test uses a mock server on loopback. Neither is counted as a model trial.
+
+### Optional file calculations
+
+The build detects SQLite 3.38 or newer with JSON support and the hard heap guard. The optional `proofquery` tool uses this library. If the system SDK omits the guard, select an upstream SQLite installation in a fresh build directory. Use `-DPROOFLOOP_QUERY=ON` to require this feature. Use `-DPROOFLOOP_QUERY=OFF` for a smaller build. Exact artifact checks work in either configuration.
+
+```sh
+cmake -S . -B build-query -DSQLite3_ROOT="$(brew --prefix sqlite)" -DPROOFLOOP_QUERY=ON
+cmake --build build-query --parallel
+export PROOFLOOP_BIN="$PWD/build-query/bin"
+node bin/proofloop.mjs inspect examples/dawn
+```
+
+[Use a project directory](projects.md) for a new task. The source directory stays unchanged. Each trial gets a separate folder for its working state and verified delivery.
 
 ## Connect a local Qwen4 endpoint
 

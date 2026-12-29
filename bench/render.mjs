@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {modes} from './modes.mjs'
-import {quality,recovery,workflow,contexts} from './figures.mjs'
+import {quality,recovery,workflow,contexts,workspace} from './figures.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=f=>fs.readFileSync(join(root,f),'utf8')
@@ -106,6 +106,7 @@ write('art/workflow.svg',workflow())
 const folio=JSON.parse(read('bench/folio.json'))
 const study=modes(folio)
 write('art/contexts.svg',contexts(folio))
+write('art/workspace.svg',workspace(JSON.parse(read('examples/dawn/proofloop.json'))))
 const preview=`# Proofloop
 
 ![Proofloop — a mechanical hare carrying a loop of film across the mountains](art/cover.png)
@@ -129,7 +130,7 @@ ctest --test-dir build --output-on-failure
 node bin/proofloop.mjs demo
 ${fence}
 
-[Dependencies and live inference](docs/quickstart.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
+[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
 The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI.
 
@@ -173,7 +174,14 @@ A project counts once. One failed hidden check rejects it. A pass in one arm doe
 
 ## Projects
 
-The same controller works with different validators. Each adapter describes what can change, which evidence the task needs and how to check the delivered files.
+[Bring a new project](docs/projects.md) with a brief, a list of files and independent checks. The controller reads the project at runtime. A successful run exports a verified copy and leaves the original files untouched.
+
+${fence}sh
+node bin/proofloop.mjs inspect examples/dawn
+node bin/proofloop.mjs work examples/dawn first-run 8080 "$PIN"
+${fence}
+
+The [Dawn example](examples/dawn/proofloop.json) uses the optional SQLite calculator. The same project also supports \`--team\`. The catalog below uses the same controller with different validators.
 
 | Area | Example project | What the verifier checks |
 |---|---|---|

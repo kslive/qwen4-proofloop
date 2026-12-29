@@ -35,6 +35,8 @@ static void agentloop(J v,J out){
  const int calls=json_object_get_int(get(v,"calls")),tokens=json_object_get_int(get(v,"tokens"));
  insist(calls>=0&&tokens>=0,"meter");
  if(ready&&updated&&(!full||(checked&&reviewed&&yes(v,"planOK"))))return action("freeze","proposed");
+ if(full&&updated&&yes(v,"planOK")&&yes(v,"investigate")&&exact(run)&&yes(run,"sealed")&&!checked)
+   return action("investigate","different-hypothesis-on-visible-failure");
  if(yes(v,"stalled"))return action("stalled","no-progress-after-strategy-change");
  if(!updated)return action("explore","discover");
  if(full&&!yes(v,"planOK"))return action("design","independent-plan");

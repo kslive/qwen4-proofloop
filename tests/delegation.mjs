@@ -23,6 +23,8 @@ assert.equal(gate({...known,files:[],jobs:[{goal:'Read the contract',write:[]}]}
 assert.throws(()=>gate({...known,files:[]}))
 assert.equal(gate({...known,phase:'join',proposals}).action,'join')
 assert.equal(gate({...known,phase:'join',proposals:proposals.map(p=>({...p,submitted:false}))}).action,'discard')
+assert.equal(gate({...known,jobs:jobs.map(j=>({...j,goal:'Update the file'}))}).action,'dispatch')
+assert.throws(()=>gate({...known,jobs:[{goal:'Read',write:[]},{goal:'Read',write:[]}]}))
 for(const v of [{jobs:[]},{jobs:[...jobs,{goal:'conflict',write:['alpha']}]},
  {jobs:[{goal:'no',write:['readonly']}]},{jobs:[{goal:'no',write:[],endpoint:'external'}]},
  {jobs:[{goal:'no',write:['../../test']}]},{current:hash('changed')},

@@ -30,8 +30,11 @@ static void assignments(J input, J out) {
         const auto targets=get(job,"write");
         insist(job && json_object_is_type(job,json_type_object) && json_object_object_length(job)==2 &&
                goal.find_first_not_of(" \n\t\r")!=string::npos &&
-               goal.find('\0')==string::npos && goals.insert(goal).second,"invalid-assignment");
+               goal.find('\0')==string::npos,"invalid-assignment");
         insist(targets && json_object_is_type(targets,json_type_array),"missing-write-scope");
+        // Disjoint writers can receive the same instruction. Only identical
+        // read-only requests would represent the very same assignment.
+        if(!countJ(targets))insist(goals.insert(goal).second,"duplicate-inspection");
         set<string> own;
         for(size_t k=0;k<countJ(targets);++k) {
             auto f=val(json_object_array_get_idx(targets,k));

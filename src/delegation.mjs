@@ -104,7 +104,7 @@ export async function collect({a,t,entry,directory,infer,count,parallelism,play,
    const child=childAdapter(a,start,payload,i)
    const pin=hash([t.pin,ticket,i])
    try{
-    const proposal=await play(child,{arm:'control',directory:dir,effort,pin,
+    const proposal=await play(child,{arm:'control',directory:dir,effort,pin,workbench:!!t.workbench,guided:!!t.guided,
      infer:async request=>{
       active++;peak=Math.max(peak,active)
       try{return await infer(request)}finally{active--}

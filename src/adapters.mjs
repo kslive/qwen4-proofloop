@@ -1,5 +1,6 @@
 // Project adapter. The shared loop does not import any fixture or grading code.
 import {hash} from './stations.mjs'
+import {contrast} from './evidence.mjs'
 import {suite,execute,validateSource,show} from './check.mjs'
 import {isDeepStrictEqual as equal} from 'node:util'
 export const clip=(s,n)=>String(s).slice(0,n)
@@ -56,7 +57,8 @@ export function adapter(d){
    if(!own)note+='\nНужен новый воспроизводящий tests/new.json с input и expected.'
    else if(!red&&r.ok)note+='\nОригинал тоже прошёл новый тест либо вход некорректен. Воспроизведи настоящий дефект.'
   }
-  return {...result,pass:allPass(result),count:tests.length,passed:r.passed,stage:r.stage,note:clip(note,2200),ms:r.ms}
+  return {...result,pass:allPass(result),count:tests.length,passed:r.passed,stage:r.stage,note:clip(note,2200),ms:r.ms,
+    proof:r.failures.map(contrast).filter(Boolean).slice(0,3)}
  }
  async function audit(files,rev){
   let t=parseTest(files),legal=!needsTest
@@ -72,5 +74,15 @@ export function adapter(d){
   const checks=stamp(spec,rev,{functional:r.pass,immutable:hash(files)===rev,'authored-test':legal})
   return {...checks,count:r.count,fresh:true,pass:allPass(checks),passed:r.passed,by:r.by,stage:r.stage,ms:r.ms,failures:r.failures.map(v=>v.i),digest:r.digest,legal}
  }
- return {id:d.id,spec,meta,verify,accept,audit}
+ async function probe(files,inputs){
+  if(!Array.isArray(inputs)||!inputs.length)throw Error('empty observation')
+  for(const x of inputs){
+   if(['swift','kt'].includes(d.stack)&&(!Array.isArray(x)||!x.length||x.some(s=>typeof s!=='string'||/[\t\r\n]/.test(s))))throw Error('use an array of command arrays without tabs or newlines')
+   if(d.stack==='rn'&&(!x?.init||!Array.isArray(x.ops)))throw Error('expected init and ops')
+  }
+  for(const [p,s] of Object.entries(files))accept(p,s)
+  const r=await execute(d.stack,onlyFiles(files),inputs)
+  return {hash:hash(files),spec,observed:r.ok?{outputs:r.out}:{stage:r.stage,error:r.error}}
+ }
+ return {id:d.id,spec,meta,verify,accept,audit,probe}
 }

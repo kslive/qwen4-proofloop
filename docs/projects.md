@@ -1,0 +1,87 @@
+# Bring a project
+
+[Overview](../README.md) · [Build and model setup](quickstart.md) · [Subagents](delegation.md) · [Dawn files](../examples/dawn/)
+
+![Dawn. The original observation log stays in place. A private copy goes through open and withheld checks.](../art/workspace.svg)
+
+An operator supplies a brief, a file list and a way to check the result. Proofloop reads the definition at runtime. A new task needs no registration, station inventory or changes to the agent. This interface is for **synthetic, offline projects**. Keep personal files, production code and credentials out of the input.
+
+## First run
+
+The [Dawn project](../examples/dawn/proofloop.json) asks for two consistent products from a night of observations. Its open checks test shape. The audit checks record order and independently calculated totals. It uses the SQLite calculator described below.
+
+```sh
+# Inspect file counts, verification groups and the revision without contacting a model.
+node bin/proofloop.mjs inspect examples/dawn
+
+# Choose one of these, or run them as separate trials to compare the modes.
+node bin/proofloop.mjs work examples/dawn alone 8080 "$PIN"
+node bin/proofloop.mjs work examples/dawn team 8080 "$PIN" --team
+
+# Read a saved checkpoint without starting inference.
+node bin/proofloop.mjs progress examples/dawn team
+```
+
+Use the deployment digest described in the [quickstart](quickstart.md#connect-a-local-qwen4-endpoint). The endpoint, checkpoint and verification rules stay the same in both modes. One server slot can serve all contexts in sequence. Use `--team --jobs=1` to force this even on a larger server.
+
+Run the same command after an interruption. The journal binds the session to the inputs, the model digest, build and execution mode. If any of those changed, choose a new trial name. A frozen attempt can have a negative verdict. Inspect `accepted` and `reason` in the final JSON record.
+
+A successful `work` run writes its checked output under `runs/<trial>/<id>/<solo-or-team>/delivery/`. Source files stay in place. A second export checks any existing delivery byte for byte and refuses to replace conflicting files. Treat the entire `runs` directory as private. It contains model responses, working files and progress records.
+
+## Define the task
+
+Create `proofloop.json` at the project root. The [example directory](../examples/dawn/) is a starting point. Use a UTF-8 JSON object with the following fields.
+
+| Field | Meaning |
+|---|---|
+| `format` | `"proofloop/1"` |
+| `synthetic` | `true`. Only use generated examples you control. |
+| `id` | A short lowercase slug with optional digits and hyphens. |
+| `request` | What the user wants to receive. |
+| `update` | Optional follow-up shown after the initial exploration. |
+| `contract` | Rules for valid answers, input formats and allowed assumptions. |
+| `inputs` | An array of exact file paths for read-only context. |
+| `outputs` | Object mapping each writable path to `"json"`, `"text"` or `"source"`. |
+| `stack` | Defaults to `"artifact"`. Code projects use `"js"`, `"swift"`, `"kt"` or `"rn"`. |
+| `checks` | An array of open checks. Their results can guide repairs. |
+| `audit` | An independent set of checks, applied after freezing. |
+
+Every path is relative to this project. Directories, traversal, links, duplicate paths, lists with ambiguous case or normalization and implicit scans are rejected. Only named files enter the snapshot. Include paths from untrusted input only after reviewing their scope. No file may share a name with the task definition. A missing output starts as `null` for JSON or an empty string for other formats. Preexisting JSON outputs must parse.
+
+## Define success
+
+Each verification group needs its own `id`. The following three forms are available. Both open and final verification must be nonempty.
+
+**An exact artifact** checks semantic JSON equality or exact text. Array order matters. Object member order does not.
+
+```json
+{"id":"set-and-order","path":"out/keep.json","equals":["F3","F6","F7"]}
+```
+
+**A predicate** can accept many valid answers. It must return one row, one column and the number 1. Each call opens a separate in-memory database. Its table `files(path,content,writable)` contains the current snapshot. Its JSON functions can check associations, totals, uniqueness and ordering across files.
+
+```json
+{"id":"nonempty-list","sql":"SELECT json_type(content)='array' AND json_array_length(content)>0 FROM files WHERE path='out/keep.json'"}
+```
+
+**Execution cases** supply inputs and expected values. A code project must include runnable cases on both sides. Mark all outputs `"source"`, under `src/`, using the existing [driver contracts](../src/check.mjs). Only input values and the candidate code enter the isolated execution. The original [platform requirements](quickstart.md#optional-code-projects-on-macos) apply. The test for [a new JavaScript project](../tests/project-driver.mjs) creates its input tree at runtime.
+
+```json
+{"id":"durations","cases":[{"input":[59,60,61],"expected":[1,1,2]}]}
+```
+
+Only describe requirements the user could know. Include boundary conditions and linked artifacts in the audit. Try a correct solution, the original broken state and plausible but incomplete alternatives. A validator that only checks for the existence of files is weak evidence. Proofloop can enforce the supplied rules but cannot supply missing requirements or certify arbitrary behavior.
+
+## Inspection and repair
+
+A solver can ask for a temporary edit with `trial` and run the project's open checks. Code adapters also allow the solver to choose probe inputs and observe the actual outputs without asking for expected answers. A trial changes no active files. `adopt` checks the saved revision and patch, then forces a new verification. A fresh diagnostic context can inspect a repeated failure without inheriting the prior plan. The solver still needs the ordinary checks, review and audit.
+
+When the calculator is available, a solver can ask for a read-only `query`. It can turn rows into JSON, or propose a set of destination files in one operation. Output paths must already belong to the requesting context. The host validates every result before applying the group. A calculation cannot mark a task complete.
+
+The [C++ query program](../src/query.cpp) uses an in-memory table, an allowlist of functions, SQLite's [authorizer](https://www.sqlite.org/c3ref/set_authorizer.html), [resource limits](https://www.sqlite.org/c3ref/limit.html) and an [interrupt callback](https://www.sqlite.org/c3ref/progress_handler.html). It only receives visible project files. Use current SQLite with JSON functions and the hard heap guard. There is no shell tool in the project format.
+
+## Scope of the evidence
+
+Independent checks come from the project author. Their definitions are absent from model requests. The same local Qwen4 supplies the optional planning, delegated work and review. A second context can repeat the same mistake. The outside audit remains essential.
+
+The format and restart tests use scripted responses. See the [scorecard](../bench/RESULTS.md) for measurements on a real model. The fixed benchmark uses `run` for comparable experiments. The newer tools in `work` and `solve` do not retroactively change its scores.

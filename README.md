@@ -19,7 +19,7 @@ ctest --test-dir build --output-on-failure
 node bin/proofloop.mjs demo
 ```
 
-[Dependencies and live inference](docs/quickstart.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
+[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
 The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI.
 
@@ -66,7 +66,14 @@ A project counts once. One failed hidden check rejects it. A pass in one arm doe
 
 ## Projects
 
-The same controller works with different validators. Each adapter describes what can change, which evidence the task needs and how to check the delivered files.
+[Bring a new project](docs/projects.md) with a brief, a list of files and independent checks. The controller reads the project at runtime. A successful run exports a verified copy and leaves the original files untouched.
+
+```sh
+node bin/proofloop.mjs inspect examples/dawn
+node bin/proofloop.mjs work examples/dawn first-run 8080 "$PIN"
+```
+
+The [Dawn example](examples/dawn/proofloop.json) uses the optional SQLite calculator. The same project also supports `--team`. The catalog below uses the same controller with different validators.
 
 | Area | Example project | What the verifier checks |
 |---|---|---|

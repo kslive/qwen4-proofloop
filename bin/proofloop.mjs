@@ -3,6 +3,8 @@ import fs from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {strict as assert} from 'node:assert'
+import {loadProject,deliver} from '../src/project.mjs'
+import {queryBuild} from '../src/query.mjs'
 import {adapter} from '../src/adapters.mjs'
 import {H,hash,read} from '../src/stations.mjs'
 import {connect} from '../src/local.mjs'
@@ -36,7 +38,7 @@ function privateDir(...levels){
  return d
 }
 function buildId(id){
- const sources=['isolate.sh','bin/proofloop.mjs','fixtures/documents.mjs','fixtures/common.mjs',id==='postcards'?'examples/manifest.mjs':id==='folio'?'examples/folio.mjs':'fixtures/'+id+'.mjs']
+ const sources=id===null?['isolate.sh','bin/proofloop.mjs']:['isolate.sh','bin/proofloop.mjs','fixtures/documents.mjs','fixtures/common.mjs',id==='postcards'?'examples/manifest.mjs':id==='folio'?'examples/folio.mjs':'fixtures/'+id+'.mjs']
  for(const name of ['src','policies']){
   for(const f of fs.readdirSync(join(H,name)).sort())if(/\.(cpp|inc|mjs|cjs|sb|json)$/.test(f))sources.push(name+'/'+f)
  }
@@ -83,27 +85,41 @@ function workerView(t,dir){
  return {mode:t.assisted?'team':'solo',proposals:closed.length,activeBatch:current,
   allCalls:t.calls+all.reduce((s,v)=>s+v.calls,0),allTokens:t.tokens+all.reduce((s,v)=>s+v.tokens,0)}
 }
-async function solve(a,directory,header,expected,route,jobs){
+async function solve(a,directory,header,expected,route,jobs,snapshot){
  bind(header,expected)
  const client=await connect(route)
  try{
   const team=expected.mode==='team'
   const parallelism=team?Math.min(jobs,await client.capacity()):1
   const state=await play(a,{arm:'full',effort:expected.effort,pin:hash(expected),directory,
-   infer:client.infer,count:client.count,team,parallelism,
+   infer:client.infer,count:client.count,team,parallelism,guided:true,workbench:!!expected.calculator,
    onEvent:t=>print({...view(t),...workerView(t,directory)}),
    onWorker:({ticket,...p})=>print({proposal:p})})
   check(state.frozen,'incomplete')
   verifyReceipt(a,directory,'full',expected)
   const v=await grade(a,directory)
-  print({project:a.id,mode:expected.mode,revision:state.hash,status:'frozen',
+  let exported=0
+  if(snapshot&&v.gate.action==='accept'){
+   check(loadProject(snapshot).a.spec===a.spec,'project-changed-before-delivery')
+   exported=deliver(directory,state,v)
+  }
+  print({project:a.id,...(snapshot?{exported}:{}),mode:expected.mode,revision:state.hash,status:'frozen',
    accepted:v.gate.action==='accept',reason:v.gate.reason,hidden:[v.hidden.passed,v.hidden.count],
    calls:v.allCalls??v.calls,tokens:v.allTokens??v.tokens,proposals:v.workers?.proposals??0,
    peak:v.workers?.peak??0})
  }finally{await client.close()}
 }
 async function main(){
- const [cmd,id,trial,arm,route,identity,...extra]=process.argv.slice(2)
+ const [command,subject,trial,arm,route,identity,...extra]=process.argv.slice(2)
+ if(command==='inspect'){
+  check(subject&&!trial,'project-directory-required')
+  const {a,stack}=loadProject(subject)
+  print({project:a.id,revision:a.spec,stack,inputs:Object.keys(a.meta.readOnly).length,outputs:Object.keys(a.meta.files).length,
+    open:a.meta.required.length,audit:a.meta.finalChecks.length,calculator:!!queryBuild()})
+  return
+ }
+ const snapshot=['work','progress'].includes(command)?subject:null
+ const cmd=command==='work'?'solve':command==='progress'?'status':command
  if(cmd==='demo'){
   const dir=fs.mkdtempSync(join(tmpdir(),'proofloop-demo-'))
   try{print(await replay(dir))}finally{fs.rmSync(dir,{recursive:true,force:true})}
@@ -114,11 +130,12 @@ async function main(){
   return
  }
  if(!['solve','run','score','status'].includes(cmd)||!trial||extra.length>(cmd==='solve'&&identity==='--team'?1:0)){
-  console.log('proofloop demo | list | solve <project> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | status <project> <trial> | score <project> <trial> | run <project> <trial> <full|control> <port|socket> <deployment-sha256>')
+  console.log('proofloop inspect <directory> | work <directory> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | progress <directory> <trial> | demo | list | solve <project> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | status <project> <trial> | score <project> <trial> | run <project> <trial> <full|control> <port|socket> <deployment-sha256>')
   if(cmd&&cmd!=='--help')process.exitCode=2
   return
  }
- const {a,stack}=await fixture(id)
+ const {a,stack}=snapshot?loadProject(snapshot):await fixture(subject)
+ const id=a.id
  const arms=['control','full']
  if(cmd==='solve'||cmd==='run'){
   if(cmd==='solve')check((identity===undefined||identity==='--team')&&typeof arm==='string'&&/^[a-f0-9]{64}$/.test(route),'require-route-and-deployment-digest')
@@ -135,14 +152,15 @@ async function main(){
   check(!arm.includes(',')&&arm.length>0,'single-local-route-required')
   const jobs=extra.length&&/^--jobs=[1-9][0-9]*$/.test(extra[0])?Number(extra[0].slice(7)):extra.length?0:Number.MAX_SAFE_INTEGER
   check(Number.isSafeInteger(jobs)&&jobs>=1,'invalid-concurrency')
-  const expected={project:id,spec:a.spec,build:buildId(id),identity:route,effort:'high',mode}
-  await solve(a,privateDir('runs',trial,id,mode),header,expected,arm,jobs)
+  const expected={project:id,spec:a.spec,build:buildId(snapshot?null:id),identity:route,effort:'high',mode,calculator:queryBuild(),source:snapshot?'snapshot':'catalog'}
+  await solve(a,privateDir('runs',trial,id,mode),header,expected,arm,jobs,snapshot)
   return
  }
  if(cmd==='status'){
   check(!arm,'unexpected-arguments')
   const mode=fs.existsSync(header)?read(header).mode:null
   if(mode)check(['solo','team'].includes(mode),'unrecognized-trial')
+  if(snapshot&&fs.existsSync(header))check(read(header).source==='snapshot'&&read(header).spec===a.spec,'different-project')
   for(const k of mode?[mode]:arms){
    if(!fs.existsSync(join(root,k,'progress.sqlite'))){print({arm:k,stage:'unstarted'});continue}
    const store=journal(privateDir('runs',trial,id,k))

@@ -147,3 +147,39 @@ export function contexts(data){
  art+=text(50,465,20,'Two independent reviews, one editor. Both submissions face the same withheld checks.',paper,700)
  return fig(h,'Folio results using a single Qwen4 endpoint in both modes',paper,art,ice)
 }
+
+// The example project supplies the counts. No task score appears on this plate.
+export function workspace(d){
+ const h=536
+ const card=(x,y,n,label,detail,fill)=>rect(x+6,y+6,363,85,ink)+rect(x,y,363,85,fill)
+  +tag(x+20,y+35,n,blue,17)+text(x+69,y+36,26,label,ink,800)
+  +text(x+69,y+65,19,detail,ink,400)
+ let art=rect(0,0,1200,536,blue)
+ art+=disc(254,300,222,'url(#dots)')+disc(254,300,168,ink)
+ art+=disc(254,300,165,ink)+path('M92 300h324M254 138v324',ice,1,'opacity=".42"')
+ for(const r of [62,105,147])art+=`<circle cx="254" cy="300" r="${r}" fill="none" stroke="${ice}" stroke-width="1" opacity=".38"/>`
+ art+=series(60,i=>{
+   const a=i/60*2*Math.PI,r=i%5?173:180
+   return path(`M${254+Math.cos(a)*165} ${300+Math.sin(a)*165}L${254+Math.cos(a)*r} ${300+Math.sin(a)*r}`,paper,i%5?1:3)
+ })
+ art+=series(42,i=>{const a=i*2.39996,r=21*Math.sqrt(i+1)
+  return disc(254+Math.cos(a)*r,300+Math.sin(a)*r,1+i%3*.55,i%7?paper:ice)})
+ art+=disc(218,231,55,orange)+disc(201,215,44,ink)
+ art+=`<g transform="translate(255 320) rotate(-32)">`
+ art+=rect(-109,-14,44,28,paper)+rect(-85,-20,51,40,ice)+rect(-55,-35,148,70,paper)
+ art+=rect(-55,-35,148,19,ice)+rect(61,-35,12,70,orange)+rect(92,-41,18,82,orange)+rect(-60,-35,10,70,blue)
+ art+=series(4,i=>rect(5+i*8,-7,4,22,blue))+`</g>`
+ art+=path('M181 434L262 333 334 437M258 333v116',paper,11)+disc(261,331,28,blue)+disc(261,331,17,orange)+disc(261,331,6,ink)
+ art+=tag(50,53,'FIELD GUIDE     /     DAWN',ice,19)+text(49,101,43,'Bring a project',paper,900)
+ art+=rect(492,0,708,536,ink)+rect(496,0,12,536,orange)+series(17,i=>rect(490,i*32+4,18,7,ink))
+ art+=tag(550,54,'WORKSPACE  /  01',ice,17)+text(550,94,32,'From brief to verified files',paper,800)
+ const inputs=d.inputs.length,outputs=Object.keys(d.outputs).length
+ art+=path('M666 177V414',orange,7)
+ for(let i=0;i<3;i++)art+=disc(666,177+i*111,15,orange)+disc(666,177+i*111,5,ink)
+ art+=card(697,135,'01','Read',inputs+' input file and a brief',paper)
+ art+=card(697,246,'02','Prepare',outputs+' outputs in a private copy',ice)
+ art+=card(697,357,'03','Check',d.checks.length+' open and '+d.audit.length+' held-out rules',paper)
+ art+=tag(635,183,'IN',paper,17,'end')+tag(635,294,'DRAFT',ice,17,'end')+tag(635,405,'AUDIT',paper,17,'end')
+ art+=text(550,493,21,'The source directory stays unchanged.',paper,700)
+ return fig(h,'Dawn example. Read a project, prepare a private copy and check the final artifacts.',ink,art,ice)
+}
