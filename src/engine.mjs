@@ -4,6 +4,7 @@ import {join} from 'node:path'
 import {hash,lockstep,read,put} from './stations.mjs'
 import {journal,durable} from './journal.mjs'
 import {tokenCounter} from './cache.mjs'
+import {dispatch,collect,integrate,instructions,checkBatches} from './delegation.mjs'
 import {question,applyAction} from './workspace.mjs'
 export const model='qwen4-local'
 const scopes=(a,arm,pin)=>({model,synthetic:true,spec:a.spec,hash:hash(a.meta.files),arm,required:a.meta.required,finalChecks:a.meta.finalChecks,pin})
@@ -32,11 +33,17 @@ async function test(a,t){
  if(!v.pass)again(t,hash([v.stage,v.checks.map(q=>q.ok),v.note.slice(0,112)]))
  return v
 }
-export async function play(a,{arm,effort='high',pin,directory,infer,count,forceCompact=()=>false,canStart=()=>true,onEvent=()=>{}}){
+export async function play(a,{arm,effort='high',pin,directory,infer,count,forceCompact=()=>false,canStart=()=>true,onEvent=()=>{},team=false,parallelism=1,onWorker=()=>{}}){
  const path=join(directory,'state.json')
  const log=journal(directory)
+ if(log.previous&&log.status().pending!==0)throw Error('unsettled-journal')
  if(!log.previous&&fs.existsSync(path))throw Error('untracked-state')
  let t=log.previous??init(a,arm,pin)
+ if(typeof team!=='boolean'||!Number.isSafeInteger(parallelism)||parallelism<1)throw Error('invalid-execution-mode')
+ const assisted=team
+ if(assisted&&arm!=='full')throw Error('delegation-scope')
+ if(log.previous&&Boolean(t.assisted)!==assisted)throw Error('changed-execution-mode')
+ t.assisted=assisted
  const counter=tokenCounter(count,{pin,model,spec:a.spec})
  const prior=t.countCache??{}
  const save=()=>{
@@ -53,6 +60,7 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
  t.effort=effort
  if(t.waiting){
   const resPath=join(directory,'turn-'+(t.calls+1)+'.json')
+  if(t.batch&&!fs.existsSync(resPath))throw Error('missing-dispatch-receipt')
   if(!fs.existsSync(resPath)){t.abandoned=(t.abandoned||0)+1;t.waiting=false;if(t.context?.at(-1)?.call===t.calls+1)t.context.pop();mark(t,'interrupted','Разрыв до получения результата. Внешних действий у inference нет.');save()}
  }
  for(;;){
@@ -81,6 +89,7 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
   const level=['off','low','high','xhigh']
   const chosen=stuck.length?'off':level[Math.max(0,level.indexOf(effort)-cuts-(t.loop&&aux?1:0))]
   const request={...p,effort:chosen}
+  if(assisted&&!aux&&t.updated&&t.planOK)request.system+='\n'+instructions
   if(stuck.length)request.user+='\nПредыдущий ответ зациклился. Поменяй гипотезу, сделай одно локальное действие, не усложняй текущую задачу.'
   if(cuts)request.user+='\nОтвет обрывался. Сделай один короткий шаг. Не повторяй прошлый незаконченный ответ.'
   if(aux&&previous.length)request.user+='\nПопытка '+(previous.length+1)+'. Верни краткий валидный JSON, только требуемые поля.'
@@ -106,13 +115,34 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
    save();onEvent(t,'cycle');continue
   }
   if(result.model!==model||result.role!==p.role||result.effort!==chosen||!Number.isSafeInteger(result.tokens)||result.tokens<=0)throw Error('invalid-receipt')
+  const entry=assisted?dispatch(t,result,assisted):null
+  let joined=null
+  if(t.batch&&(!entry||entry.error||entry.ticket!==t.batch.ticket))throw Error('changed-dispatch')
+  if(entry&&!entry.error){
+   if(!t.batch){
+    t.batch={ticket:entry.ticket,jobs:entry.payload.jobs.length,revision:t.hash}
+    save()
+    onEvent(t,'dispatch')
+   }
+   if(log.status().pending!==0)throw Error('unsettled-journal')
+   joined=await collect({a,t,entry,directory,infer,count,parallelism,play,effort,canStart,onWorker})
+   if(!joined)return t
+   if(log.status().pending!==0)throw Error('unsettled-journal')
+   delete t.batch
+  }
   let {text,...stats}=result
   t.waiting=false;t.calls++;t.tokens+=stats.tokens;t.spent+=stats.ms
   t.meter.push({...stats,action,requestHash:fingerprint,resultHash:hash(result),outputChars:text.length})
   if(t.loop&&action==='alternate'){t.diagnostics=[];t.loop=false}
   const oldhash=t.hash,wasUpdated=t.updated
   let msg
-  try{msg=applyAction(a,t,result);t.planOK=!!t.plan}
+  if(joined){
+   msg=integrate(a,t,joined)
+   onWorker({ticket:entry.ticket,stage:joined.record.action,jobs:joined.record.reports.length})
+  }else try{
+   if(entry?.error)throw Error(entry.error)
+   msg=applyAction(a,t,result);t.planOK=!!t.plan
+  }
   catch(e){msg='Отклонено. '+e.message;t.submitted=false;t.pendingRun=false;t.formatErrors=(t.formatErrors||0)+1}
   t.hash=hash(t.files)
   if(!wasUpdated){
@@ -146,7 +176,7 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
   }
   if(action==='alternate')t.altFor=t.hash
   t.history.push({key:signature,echo:hash(text),alternative:action==='alternate',repeated:samePrior.length>0})
-  mark(t,action,msg);save();onEvent(t,action)
+  mark(t,joined?joined.record.action:action,msg);save();onEvent(t,action)
  }
 
 }
@@ -158,9 +188,11 @@ export async function grade(a,path){
   if(hash(log.previous)!==hash(t)||log.status().pending!==0)throw Error('unsettled-journal')
  }
  if(!t.frozen||t.waiting||v.hash!==hash(t.files)||v.hash!==hash(v.files)||t.spec!==a.spec||v.spec!==a.spec)throw Error('missing/stale frozen submission')
+ const workers=t.assisted?checkBatches(a,path,t):null
  const r=await a.audit(v.files,v.hash)
  const gate=step(t,{frozen:true,audit:r})
  const receipt={task:a.id,spec:t.spec,hash:v.hash,arm:t.arm,pin:t.pin,effort:t.effort,gate,hidden:r,
+  ...(workers?{workers,allCalls:t.calls+workers.calls,allTokens:t.tokens+workers.tokens}:{}),
   calls:t.calls,tokens:t.tokens,edits:t.edits,tests:t.testRuns,spent:t.spent,stop:t.stop,summary:t.summary,submitted:t.submitted,
   local:t.tests?.pass===true,review:t.review?.verdict??null,changed:Object.keys(t.files).filter(p=>t.files[p]!==a.meta.files[p]),
   firstHash:t.first?.hash??null,tools:t.events.map(e=>e.kind),model,failures:t.formatErrors??0}

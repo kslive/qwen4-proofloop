@@ -8,13 +8,13 @@ import {createServer, request} from 'node:http'
 import {H} from './stations.mjs'
 import {model} from './engine.mjs'
 
-const routes=new Set(['GET /v1/models','GET /metrics','POST /v1/chat/completions','POST /tokenize'])
+const routes=new Set(['GET /v1/models','GET /props','GET /metrics','POST /v1/chat/completions','POST /tokenize'])
 export async function connect(route){
- if(/^\/tmp\/q4-[a-zA-Z0-9]+\/[12]\.sock$/.test(route))return transport(route,async()=>{})
+ if(/^\/tmp\/q4-[a-zA-Z0-9]+\/(?:model|[12])\.sock$/.test(route))return transport(route,async()=>{})
  if(!/^[1-9]\d{0,4}$/.test(route)||+route>65535)throw Error('expected-loopback-port-or-socket')
  const dir=fs.mkdtempSync('/tmp/q4-')
  fs.chmodSync(dir,0o700)
- const path=join(dir,'1.sock')
+ const path=join(dir,'model.sock')
  const server=createServer((input,output)=>{
   if(!routes.has(input.method+' '+input.url)){
    output.writeHead(404);output.end();return
@@ -67,6 +67,7 @@ function transport(path,close){
  return {
   infer:fields=>send('infer',fields),
   count:async user=>(await send('count',{role:'probe',effort:'off',user})).tokens,
+  capacity:async()=> (await send('capacity',{role:'probe',effort:'off'})).slots,
   metrics:()=>send('metrics',{role:'probe',effort:'off'}),close
  }
 }

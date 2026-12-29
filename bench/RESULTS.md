@@ -1,6 +1,6 @@
 # Scorecard
 
-[Overview](../README.md) · [Protocol](../docs/method.md) · [JSON](results.json) · [Pilots](#pilots) · [Memory](#memory) · [Android](#android) · [Calibration](#fixture-calibration)
+[Overview](../README.md) · [Protocol](../docs/method.md) · [JSON](results.json) · [Pilots](#pilots) · [Subagents](#one-endpoint-study) · [Memory](#memory) · [Android](#android) · [Calibration](#fixture-calibration)
 
 ## Paired tasks
 
@@ -20,6 +20,21 @@ No complete pairs in this cohort yet.
 No complete pairs in this cohort yet.
 
 A second run starts with an empty task directory. It does not replace the first attempt or add another project to the main denominator.
+
+## One endpoint study
+
+[Project](../examples/folio.mjs) · [Data](folio.json) · [How delegation works](../docs/delegation.md)
+
+| Mode | Subagents | Calls, lead + workers | Output tokens | Hidden | Verdict |
+|---|---:|---:|---:|---:|---|
+| Solo | 0 | 5 + 0 | 5,007 | 8/8 | Pass |
+| Delegated | 2 | 6 + 4 | 9,296 | 8/8 | Pass |
+
+The same Qwen4 endpoint handled both runs. Two subagents reviewed rights and audio takes in separate contexts, one at a time. The coordinator edited all three files. The two frozen file trees were identical. The solo run took **5 calls** and the delegated run **10**. One project cannot establish which mode is more reliable.
+
+The operator asked for two independent reviews when delegation was available. This measures a requested workflow, not spontaneous task decomposition. The model chose read-only scopes. No child was credited for a file edit. The delegated run used 7,815 output tokens for the lead and 1,481 for the workers. Token and call counts cover completed model replies with receipts. The delegated run had 1 interrupted stream before the batch was assigned. Its incomplete token count is unknown.
+
+Both candidates were frozen before scoring. The study first contemplated a third, multi-endpoint arm. It was withdrawn before scoring to keep the comparison on one server. The measured candidate had source fingerprint 513c5348936e. The CLI was then simplified to a single route. This pilot used a serial queue and does not measure simultaneous generation. Eight known-bad submissions also exercise the [validator](../tests/folio.mjs). These test injections are excluded from model results.
 
 ## Pilots
 

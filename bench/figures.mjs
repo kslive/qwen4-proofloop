@@ -106,3 +106,44 @@ export function workflow(){
  }
  return fig(h,'A proposed completion still requires current checks and a fresh audit',paper,art,ink)
 }
+
+// The two paths are logical execution modes of the same model client.
+export function contexts(data){
+ const [solo,team]=data.rows
+ const h=484
+ const arrow=(x,y)=>path(`M${x-10} ${y-8}l10 8 -10 8`,paper,3)
+ const cylinder=(x,y,r,c)=>{
+   let body=disc(x+4,y+6,r,ink)+disc(x,y,r,c)+disc(x,y,r-7,ink)+disc(x,y,r-12,c)
+   body+=series(6,i=>{
+    const a=2*Math.PI*i/6
+    return disc(x+Math.cos(a)*r*.59,y+Math.sin(a)*r*.59,r*.186,ink)
+   })
+   return body+disc(x,y,r*.2,ink)+disc(x,y,r*.115,paper)
+ }
+ const card=(x,y,n,s,fill=ink)=>rect(x+4,y+4,n,49,ink,'rx="7"')+
+   rect(x,y,n,49,fill,'rx="7" stroke="'+ink+'" stroke-width="2"')+
+   text(x+n/2,y+32,21,s,fill===ink?paper:ink,750,'middle')
+ const title='One model, two ways to work'
+ let art=rect(0,0,1200,95,ink)+rect(725,0,475,95,'url(#dots)')
+ art+=text(48,65,46,title,paper,900,'start','letter-spacing="-1"')
+ art+=rect(923,28,224,39,orange,'rx="19"')+tag(1035,54,'FOLIO   /   PILOT',ink,16,'middle')
+ art+=line(265,242,879,ink)+path('M960 122V405',ink,1.3)
+ art+=path('M132 256H197Q221 256 221 232V192Q221 175 243 175H916',blue,14)
+ art+=path('M130 259H196Q221 259 221 283V345H370Q392 345 392 324Q392 301 418 301H579Q600 301 600 324Q600 345 622 345H916',orange,14)
+ art+=path('M370 345Q392 345 392 367Q392 389 418 389H579Q600 389 600 367Q600 345 622 345',orange,14)
+ art+=series(2,i=>disc(917,175+170*i,13,ink)+arrow(922,175+170*i))
+ art+=cylinder(128,257,75,orange)+tag(125,368,'QWEN4',ink,20,'middle')+text(126,393,18,'One endpoint',ink,400,'middle')
+ art+=card(276,151,192,'Coordinator',ice)+card(657,151,200,'Final checks',paper)
+ art+=tag(568,153,'SOLO',blue,16,'middle')
+ art+=card(258,320,99,'Lead',ice)+card(422,277,154,'Rights',paper)+card(422,364,154,'Sound',paper)
+ art+=card(633,320,102,'Edit',ice)+card(766,320,109,'Check',paper)
+ art+=tag(746,286,'DELEGATED',ink,16,'middle')
+ for(const [i,v] of [solo,team].entries()){
+  const y=178+i*170
+  art+=text(1056,y,48,`${v.passed} / ${v.total}`,blue,900,'middle')
+  art+=text(1056,y+34,19,`${v.parentCalls+v.workerCalls} calls`,ink,700,'middle')
+ }
+ art+=rect(0,432,1200,52,blue)
+ art+=text(50,465,20,'Two independent reviews, one editor. Both submissions face the same withheld checks.',paper,700)
+ return fig(h,'Folio results using a single Qwen4 endpoint in both modes',paper,art,ice)
+}

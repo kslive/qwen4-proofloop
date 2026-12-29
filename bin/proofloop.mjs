@@ -9,14 +9,16 @@ import {connect} from '../src/local.mjs'
 import {journal,durable} from '../src/journal.mjs'
 import {play,grade} from '../src/engine.mjs'
 import {progressView} from '../src/context.mjs'
+import {folio} from '../examples/folio.mjs'
 import {manifest} from '../examples/manifest.mjs'
 import {replay} from '../examples/replay.mjs'
 process.umask(0o077)
 const print=v=>console.log(JSON.stringify(v))
 const check=(ok,code)=>{if(!ok)throw Error(code)}
-const catalog=['postcards',...fs.readdirSync(join(H,'fixtures')).filter(n=>/^[a-z0-9-]+\.mjs$/.test(n)&&!['common.mjs','documents.mjs'].includes(n)).sort().map(x=>x.slice(0,-4))]
+const catalog=['postcards','folio',...fs.readdirSync(join(H,'fixtures')).filter(n=>/^[a-z0-9-]+\.mjs$/.test(n)&&!['common.mjs','documents.mjs'].includes(n)).sort().map(x=>x.slice(0,-4))]
 async function fixture(id){
  check(catalog.includes(id),'unknown-fixture')
+ if(id==='folio')return {stack:'json',a:folio()}
  if(id==='postcards')return {stack:'json',a:manifest()}
  const d=(await import('../fixtures/'+id+'.mjs')).default
  assert.equal(d.id,id)
@@ -34,7 +36,7 @@ function privateDir(...levels){
  return d
 }
 function buildId(id){
- const sources=['isolate.sh','bin/proofloop.mjs','fixtures/documents.mjs','fixtures/common.mjs',id==='postcards'?'examples/manifest.mjs':'fixtures/'+id+'.mjs']
+ const sources=['isolate.sh','bin/proofloop.mjs','fixtures/documents.mjs','fixtures/common.mjs',id==='postcards'?'examples/manifest.mjs':id==='folio'?'examples/folio.mjs':'fixtures/'+id+'.mjs']
  for(const name of ['src','policies']){
   for(const f of fs.readdirSync(join(H,name)).sort())if(/\.(cpp|inc|mjs|cjs|sb|json)$/.test(f))sources.push(name+'/'+f)
  }
@@ -43,6 +45,63 @@ function buildId(id){
 }
 const view=t=>({arm:t.arm,calls:t.calls,tokens:t.tokens,edits:t.edits,waiting:!!t.waiting,
  frozen:!!t.frozen,stage:t.stop||t.events.at(-1)?.kind||'init',compactions:t.compactions??0,...progressView(t)})
+// An immutable trial header keeps a standalone solve outside the paired benchmark.
+function bind(header,expected){
+ if(!fs.existsSync(header)){
+  const temporary=header+'.'+process.pid
+  try{
+   durable(temporary,expected)
+   try{fs.linkSync(temporary,header)}catch(e){if(e.code!=='EEXIST')throw e}
+  }finally{fs.rmSync(temporary,{force:true})}
+ }
+ assert.deepEqual(read(header),expected)
+}
+function verifyReceipt(a,dir,k,meta){
+ const db=journal(dir),t=db.previous
+ check(t&&t.frozen&&!t.waiting&&!t.batch&&t.arm===k&&t.spec===a.spec&&t.pin===hash(meta)&&db.status().pending===0,'frozen-candidate-required')
+ check(t.hash===hash(t.files)&&t.hash===hash(read(join(dir,'frozen.json')).files),'revision-mismatch')
+ check(t.calls===t.meter.length&&t.calls===t.context.length,'missing-receipts')
+ t.meter.forEach((v,i)=>{
+  const r=read(join(dir,'turn-'+(i+1)+'.json'))
+  check(r.request===v.requestHash&&hash(r.result)===v.resultHash&&r.result.model===t.model,'receipt-mismatch')
+ })
+ return {dir,t}
+}
+function workerView(t,dir){
+ const closed=t.batches?.flatMap(b=>b.reports)??[]
+ const current=[]
+ if(t.batch){
+  check(/^[0-9a-f]{64}$/.test(t.batch.ticket),'invalid-ticket')
+  for(let i=0;i<t.batch.jobs;i++){
+   const path=join(dir,'proposals',t.batch.ticket,String(i))
+   const u=fs.existsSync(join(path,'progress.sqlite'))?journal(path).previous:null
+   current.push({index:i,status:u?.frozen?'frozen':u?.waiting?'waiting':u?'working':'queued',
+    calls:u?.calls??0,tokens:u?.tokens??0})
+  }
+ }
+ const all=[...closed,...current]
+ return {mode:t.assisted?'team':'solo',proposals:closed.length,activeBatch:current,
+  allCalls:t.calls+all.reduce((s,v)=>s+v.calls,0),allTokens:t.tokens+all.reduce((s,v)=>s+v.tokens,0)}
+}
+async function solve(a,directory,header,expected,route,jobs){
+ bind(header,expected)
+ const client=await connect(route)
+ try{
+  const team=expected.mode==='team'
+  const parallelism=team?Math.min(jobs,await client.capacity()):1
+  const state=await play(a,{arm:'full',effort:expected.effort,pin:hash(expected),directory,
+   infer:client.infer,count:client.count,team,parallelism,
+   onEvent:t=>print({...view(t),...workerView(t,directory)}),
+   onWorker:({ticket,...p})=>print({proposal:p})})
+  check(state.frozen,'incomplete')
+  verifyReceipt(a,directory,'full',expected)
+  const v=await grade(a,directory)
+  print({project:a.id,mode:expected.mode,revision:state.hash,status:'frozen',
+   accepted:v.gate.action==='accept',reason:v.gate.reason,hidden:[v.hidden.passed,v.hidden.count],
+   calls:v.allCalls??v.calls,tokens:v.allTokens??v.tokens,proposals:v.workers?.proposals??0,
+   peak:v.workers?.peak??0})
+ }finally{await client.close()}
+}
 async function main(){
  const [cmd,id,trial,arm,route,identity,...extra]=process.argv.slice(2)
  if(cmd==='demo'){
@@ -54,14 +113,16 @@ async function main(){
   for(const name of catalog){const {a,stack}=await fixture(name);print({id:name,stack,task:a.meta.name??name})}
   return
  }
- if(!['run','score','status'].includes(cmd)||!trial||extra.length){
-  console.log('proofloop demo | list | status <project> <trial> | score <project> <trial> | run <project> <trial> <full|control> <port|socket> <deployment-sha256>')
+ if(!['solve','run','score','status'].includes(cmd)||!trial||extra.length>(cmd==='solve'&&identity==='--team'?1:0)){
+  console.log('proofloop demo | list | solve <project> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | status <project> <trial> | score <project> <trial> | run <project> <trial> <full|control> <port|socket> <deployment-sha256>')
   if(cmd&&cmd!=='--help')process.exitCode=2
   return
  }
  const {a,stack}=await fixture(id)
  const arms=['control','full']
- if(cmd==='run'){
+ if(cmd==='solve'||cmd==='run'){
+  if(cmd==='solve')check((identity===undefined||identity==='--team')&&typeof arm==='string'&&/^[a-f0-9]{64}$/.test(route),'require-route-and-deployment-digest')
+  else
   check(arms.includes(arm)&&/^[a-f0-9]{64}$/.test(identity),'require-arm-and-deployment-digest')
   if(!['artifact','json'].includes(stack)){
    check(process.platform==='darwin'&&fs.existsSync('/usr/bin/sandbox-exec'),'macos-sandbox-required')
@@ -69,19 +130,31 @@ async function main(){
  }
  const root=privateDir('runs',trial,id)
  const header=join(root,'pin.json')
+ if(cmd==='solve'){
+  const mode=identity==='--team'?'team':'solo'
+  check(!arm.includes(',')&&arm.length>0,'single-local-route-required')
+  const jobs=extra.length&&/^--jobs=[1-9][0-9]*$/.test(extra[0])?Number(extra[0].slice(7)):extra.length?0:Number.MAX_SAFE_INTEGER
+  check(Number.isSafeInteger(jobs)&&jobs>=1,'invalid-concurrency')
+  const expected={project:id,spec:a.spec,build:buildId(id),identity:route,effort:'high',mode}
+  await solve(a,privateDir('runs',trial,id,mode),header,expected,arm,jobs)
+  return
+ }
  if(cmd==='status'){
-  for(const k of arms){
+  check(!arm,'unexpected-arguments')
+  const mode=fs.existsSync(header)?read(header).mode:null
+  if(mode)check(['solo','team'].includes(mode),'unrecognized-trial')
+  for(const k of mode?[mode]:arms){
    if(!fs.existsSync(join(root,k,'progress.sqlite'))){print({arm:k,stage:'unstarted'});continue}
    const store=journal(privateDir('runs',trial,id,k))
-   print({...view(store.previous),...store.status()})
+   if(!store.previous){print({arm:k,stage:'initializing'});continue}
+   print({...view(store.previous),...store.status(),...(mode?workerView(store.previous,join(root,k)):{})})
   }
   return
  }
  const pin=buildId(id)
  if(cmd==='run'){
   const expected={project:id,spec:a.spec,build:pin,identity,effort:'high'}
-  if(fs.existsSync(header))assert.deepEqual(read(header),expected)
-  else durable(header,expected)
+  bind(header,expected)
   const directory=privateDir('runs',trial,id,arm)
   const connection=await connect(route)
   try{
@@ -93,19 +166,9 @@ async function main(){
   return
  }
  const meta=read(header)
+ check(!arm&&!meta.mode,'compare-paired-trials-only')
  check(meta.project===id&&meta.spec===a.spec&&meta.build===pin,'changed-build')
- const states=arms.map(k=>{
-  const dir=privateDir('runs',trial,id,k)
-  const db=journal(dir),t=db.previous
-  check(t&&t.frozen&&!t.waiting&&t.arm===k&&t.spec===a.spec&&t.pin===hash(meta)&&db.status().pending===0,'both-frozen-arms-required')
-  check(t.hash===hash(t.files)&&t.hash===hash(read(join(dir,'frozen.json')).files),'revision-mismatch')
-  check(t.calls===t.meter.length&&t.calls===t.context.length,'missing-receipts')
-  t.meter.forEach((v,i)=>{
-   const r=read(join(dir,'turn-'+(i+1)+'.json'))
-   check(r.request===v.requestHash&&hash(r.result)===v.resultHash,'receipt-mismatch')
-  })
-  return {dir,t}
- })
+ const states=arms.map(k=>verifyReceipt(a,privateDir('runs',trial,id,k),k,meta))
  for(const {dir,t} of states){
   const verdict=await grade(a,dir)
   print({project:id,arm:t.arm,accepted:verdict.gate.action==='accept',reason:verdict.gate.reason,hidden:[verdict.hidden.passed,verdict.hidden.count],calls:t.calls,tokens:t.tokens})

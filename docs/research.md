@@ -1,0 +1,33 @@
+# What the harness should prove
+
+[Overview](../README.md) · [Design](design.md) · [Evaluation method](method.md) · [Results](../bench/RESULTS.md)
+
+These are design influences and testable hypotheses. Results from other models or benchmarks are not measurements of Proofloop.
+
+## Keep the job recoverable
+
+[Anthropic's long-running agent experiments](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) use explicit handoffs between contexts. [OpenHands](https://docs.openhands.dev/sdk/guides/convo-persistence) records the current execution state and events. Proofloop keeps an authoritative SQLite journal for each context and binds every acknowledgement to the request that produced it. The recovery test kills the host while a proposal is frozen. A repeat inference for a committed child is a failure.
+
+## Separate proposals from proof
+
+[OpenAI's harness engineering account](https://openai.com/index/harness-engineering/) describes encoding rules in tools and making failures observable. [Anthropic's application harness](https://www.anthropic.com/engineering/harness-design-long-running-apps) separates generation from evaluation. Here a fresh Qwen4 context can challenge a patch, but only a host-owned checker can accept a delivered tree. Changing one file invalidates evidence about the previous revision.
+
+[SWE-agent](https://arxiv.org/abs/2405.15793) studies the interface an agent uses to work. [Agentless](https://arxiv.org/abs/2407.01489) breaks repair into localization, change and validation. [Aider](https://aider.chat/docs/repomap.html) ranks code context using relationships between symbols. These motivate a controlled comparison between another full reread and a targeted diagnostic that identifies the smallest failing input and relevant change. The diagnostic must never expose an unannounced test.
+
+## Test collaboration as an option
+
+[Qwen Code](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/sub-agents.md) describes separate agent contexts and tool access. The [agent scaling study](https://arxiv.org/abs/2512.08296) motivates measuring coordination costs and error propagation across different task structures. Proofloop gives each file a single owner and makes the coordinator accountable for the final combined result. A comparison must record both the number of submitted assignments and the actual files they touched.
+
+## Give routine computation to tools
+
+[KEEL](https://arxiv.org/abs/2612.27703) explores typed execution and verification for a specific small-model data workload. Its improvements do not establish that the approach transfers to software maintenance. A separate experiment here asks whether local, deterministic transformations of allowed input files help on large, unfamiliar projects without giving the model task-specific tools or access to the evaluator.
+
+## Stress the checker as well as the solver
+
+[SWT-Bench](https://arxiv.org/abs/2406.12952) evaluates tests that distinguish a bug from its fix. [Mutation-guided evaluation](https://arxiv.org/abs/2604.01518) motivates checking whether a plausible faulty submission can escape a suite. For each new family, test an independently constructed correct outcome, deliberately damaged outputs and cases that pass the disclosed checks while violating the contract. Keep these calibration scores separate from live model statistics.
+
+[WorkArena++](https://arxiv.org/abs/2407.05291) and [SkillHorizon](https://arxiv.org/abs/2610.14966) motivate composing dependent steps in changing environments. [τ-bench](https://arxiv.org/abs/2406.12045) highlights final state and reliability across repeated attempts. Report completed tasks over the original set, visible passes that failed the audit, first submissions and repeat success. A changed brief or a newly exposed problem becomes development evidence. Use fresh tasks for the next generalization claim.
+
+## Decide what to keep
+
+A candidate needs independent evaluation with the same model, tools and inputs as its baseline. [Pairing Matters](https://arxiv.org/abs/2610.32131) motivates checking interactions between a particular model and its harness. Inspect task-level wins, losses and ties before pooling rates. Keep failures and unfinished attempts visible. A clean run on one synthetic project is a capability demonstration.

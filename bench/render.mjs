@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
-import {quality,recovery,workflow} from './figures.mjs'
+import {modes} from './modes.mjs'
+import {quality,recovery,workflow,contexts} from './figures.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=f=>fs.readFileSync(join(root,f),'utf8')
@@ -102,13 +103,16 @@ ${split(primary)}`
 write('art/quality.svg',quality({projects,primary}))
 write('art/recovery.svg',recovery(d))
 write('art/workflow.svg',workflow())
+const folio=JSON.parse(read('bench/folio.json'))
+const study=modes(folio)
+write('art/contexts.svg',contexts(folio))
 const preview=`# Proofloop
 
 ![Proofloop — a mechanical hare carrying a loop of film across the mountains](art/cover.png)
 
-**A C++20 agent harness for local Qwen4 35B A3B.** Run a project on a single endpoint. Planning, editing and review use separate contexts on the same model. The host checks the submitted files against the task contract before accepting them.
+**A C++20 agent harness for local Qwen4 35B A3B.** Work solo or delegate to other contexts of the same model. Both modes use a single endpoint. The harness tests the final files before accepting a task.
 
-[Run it](#run-it) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
+[Run it](#run-it) · [Subagents](#subagents) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
 
 ![Scope, plan, edit, check, review and freeze. A failure sends the task back for repair.](art/workflow.svg)
 
@@ -127,7 +131,23 @@ ${fence}
 
 [Dependencies and live inference](docs/quickstart.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
-The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI. One local endpoint is sufficient for the full loop. Independent trials can run on separate endpoints.
+The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI.
+
+## Subagents
+
+A solo run keeps planning, edits and review in one loop. Enable delegation and the coordinator can ask for independent reviews or assign exclusive files to each worker. One available slot is sufficient. With more slots, the same server can process independent assignments concurrently.
+
+${fence}sh
+# Use a verified local deployment digest as described in the quickstart.
+node bin/proofloop.mjs solve folio solo-run 8080 "$PIN"
+node bin/proofloop.mjs solve folio team-run 8080 "$PIN" --team
+${fence}
+
+![One Qwen4 endpoint serves both the solo and delegated Folio workflows.](art/contexts.svg)
+
+${study.notes}
+
+[Isolation and restart](docs/delegation.md) · [Study details](bench/RESULTS.md#one-endpoint-study) · [Research notes](docs/research.md)
 
 ## Results
 
@@ -173,7 +193,7 @@ function checkFrontPage(md){
  assert(!/\p{Script=Cyrillic}/u.test(md),'Non-English text in the overview')
  const poster=createHash('sha256').update(fs.readFileSync(join(root,'art/cover.png'))).digest('hex')
  assert.equal(poster,'e150fea811a306f1391a83fe5465b861c339c0a9234a34b6c2f401cfeeb173b7','Review the replacement cover for visible text')
- const allowed=new Set(['art/cover.png','art/workflow.svg','art/quality.svg','art/recovery.svg'])
+ const allowed=new Set(['art/cover.png','art/workflow.svg','art/contexts.svg','art/quality.svg','art/recovery.svg'])
  const refs=[...md.matchAll(/(?:!\[[^\]]*\]\(|<img\b[^>]*\bsrc=")([^)" ]+)/g)].map(v=>v[1])
  assert.deepEqual(new Set(refs),allowed,'Review all new inline images before publishing')
  for(const src of refs){
@@ -213,7 +233,7 @@ ${mdRows(d.projects,p=>`| ${link(p)} | ${p.set} | ${p.stack} | ${p.initial} / ${
 The seeded and reference columns cover both visible and hidden tests. The pilot runs separately.`
 const intro=`# Scorecard
 
-[Overview](../README.md) · [Protocol](../docs/method.md) · [JSON](results.json) · [Pilots](#pilots) · [Memory](#memory) · [Android](#android) · [Calibration](#fixture-calibration)
+[Overview](../README.md) · [Protocol](../docs/method.md) · [JSON](results.json) · [Pilots](#pilots) · [Subagents](#one-endpoint-study) · [Memory](#memory) · [Android](#android) · [Calibration](#fixture-calibration)
 
 ## Paired tasks
 
@@ -230,6 +250,8 @@ ${scored(primary)}
 ${scored(repeats)}
 
 A second run starts with an empty task directory. It does not replace the first attempt or add another project to the main denominator.
+
+${study.report}
 
 ## Pilots
 

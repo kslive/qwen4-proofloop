@@ -2,9 +2,9 @@
 
 ![Proofloop — a mechanical hare carrying a loop of film across the mountains](art/cover.png)
 
-**A C++20 agent harness for local Qwen4 35B A3B.** Run a project on a single endpoint. Planning, editing and review use separate contexts on the same model. The host checks the submitted files against the task contract before accepting them.
+**A C++20 agent harness for local Qwen4 35B A3B.** Work solo or delegate to other contexts of the same model. Both modes use a single endpoint. The harness tests the final files before accepting a task.
 
-[Run it](#run-it) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
+[Run it](#run-it) · [Subagents](#subagents) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
 
 ![Scope, plan, edit, check, review and freeze. A failure sends the task back for repair.](art/workflow.svg)
 
@@ -21,7 +21,23 @@ node bin/proofloop.mjs demo
 
 [Dependencies and live inference](docs/quickstart.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
-The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI. One local endpoint is sufficient for the full loop. Independent trials can run on separate endpoints.
+The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI.
+
+## Subagents
+
+A solo run keeps planning, edits and review in one loop. Enable delegation and the coordinator can ask for independent reviews or assign exclusive files to each worker. One available slot is sufficient. With more slots, the same server can process independent assignments concurrently.
+
+```sh
+# Use a verified local deployment digest as described in the quickstart.
+node bin/proofloop.mjs solve folio solo-run 8080 "$PIN"
+node bin/proofloop.mjs solve folio team-run 8080 "$PIN" --team
+```
+
+![One Qwen4 endpoint serves both the solo and delegated Folio workflows.](art/contexts.svg)
+
+The same Qwen4 endpoint handled both runs. Two subagents reviewed rights and audio takes in separate contexts, one at a time. The coordinator edited all three files. The two frozen file trees were identical. The solo run took **5 calls** and the delegated run **10**. One project cannot establish which mode is more reliable.
+
+[Isolation and restart](docs/delegation.md) · [Study details](bench/RESULTS.md#one-endpoint-study) · [Research notes](docs/research.md)
 
 ## Results
 

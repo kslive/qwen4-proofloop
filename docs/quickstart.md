@@ -28,15 +28,28 @@ Use a private, trusted server that already runs standard Qwen4 35B A3B with a 1,
 | `GET /v1/models` | The only model ID is `qwen4-local`. |
 | `POST /v1/chat/completions` | OpenAI-style SSE with model ID, delta text, finish reason, usage and a terminal `[DONE]`. Supports Qwen thinking flags. |
 | `POST /tokenize` | Accept `{"content":"…"}` and return an array in `tokens`. Used for larger contexts. |
+| `GET /props` | Optional. A positive integer in `total_slots` enables overlapping work on one endpoint. Otherwise the queue is serial. |
 | `GET /metrics` | Optional llama.cpp-style prompt counters for diagnostics. |
 
-Use an operator-selected loopback port or a private Unix socket named `/tmp/q4-XXXXXX/1.sock` or `2.sock`. Replace the six Xs with the actual alphanumeric suffix of a new owner-only directory. The C++ client validates socket ownership, refuses redirects and ignores proxy variables. The optional CLI bridge targets only `127.0.0.1` and the four routes above.
+Use an operator-selected loopback port or a private Unix socket named `/tmp/q4-XXXXXX/model.sock`. Replace the six Xs with the actual alphanumeric suffix of a new owner-only directory. The C++ client validates socket ownership, refuses redirects and ignores proxy variables. The optional CLI bridge targets only `127.0.0.1` and the routes above.
 
 Verify the weights and serving configuration outside the CLI. Supply a SHA-256 digest of a local deployment manifest that pins the weights, draft model, tokenizer and server configuration. The CLI checks that this operator-provided value stays the same across runs. An HTTP alias alone cannot attest to model identity.
 
 ```sh
 # Use a private manifest that you have already verified. Keep it outside the repository.
 PIN=$(shasum -a 256 "$DEPLOYMENT_MANIFEST" | awk '{print $1}')
+node bin/proofloop.mjs solve folio independent 8080 "$PIN"
+node bin/proofloop.mjs solve folio team 8080 "$PIN" --team
+node bin/proofloop.mjs status folio team
+```
+
+A standalone `solve` freezes its project and immediately applies the external audit. Read the final `accepted` and `reason` fields. An orderly process exit can also mean a rejected candidate. With `--team`, a model can request any number of disjoint assignments. Add `--jobs=1` to serialize execution even on a server with several slots. The coordinator uses the same server and waits for proposals before resuming. See [subagent isolation](delegation.md).
+
+## Compare two policies
+
+Use separate trial names for standalone work and benchmarking. Each `run` command below freezes a candidate, and `score` waits for both candidates before displaying their audit results.
+
+```sh
 node bin/proofloop.mjs run postcards first full 8080 "$PIN"
 node bin/proofloop.mjs status postcards first
 node bin/proofloop.mjs run postcards first control 8080 "$PIN"
@@ -66,4 +79,4 @@ node tests/drivers.mjs kt
 node tests/drivers.mjs rn
 ```
 
-Run each driver only after installing its toolchain. The full benchmark uses separate isolated workspaces. The public CLI runs a single project per command. Physical node scheduling, station management, signing material and service configuration are deliberately local.
+Run each driver only after installing its toolchain. The full benchmark uses separate isolated workspaces. The public CLI runs a single project per command. The operator chooses the local inference service. The harness has no machine inventory or deployment layer.

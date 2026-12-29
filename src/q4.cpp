@@ -133,12 +133,13 @@ static size_t collect(char* buf,size_t sz,size_t n,void* ptr) noexcept {
 }
 static string local(const string& path,string endpoint,const string& body="",Completion* stream=nullptr){
   auto h=unique_ptr<CURL,decltype(&curl_easy_cleanup)>(curl_easy_init(),curl_easy_cleanup);
-  insist(bool(h),"curl-init");Sink sink{stream,{},{}};string url="http://localhost/"+((endpoint=="tokenize"||endpoint=="metrics")?endpoint:"v1/"+endpoint);
+  insist(bool(h),"curl-init");Sink sink{stream,{},{}};string url="http://localhost/"+((endpoint=="tokenize"||endpoint=="metrics"||endpoint=="props")?endpoint:"v1/"+endpoint);
   curl_easy_setopt(h.get(),CURLOPT_URL,url.c_str());
   curl_easy_setopt(h.get(),CURLOPT_UNIX_SOCKET_PATH,path.c_str());
   curl_easy_setopt(h.get(),CURLOPT_PROXY,"");curl_easy_setopt(h.get(),CURLOPT_NOPROXY,"*");
   curl_easy_setopt(h.get(),CURLOPT_FOLLOWLOCATION,0L);
   curl_easy_setopt(h.get(),CURLOPT_CONNECTTIMEOUT,5L);curl_easy_setopt(h.get(),CURLOPT_LOW_SPEED_LIMIT,1L);curl_easy_setopt(h.get(),CURLOPT_LOW_SPEED_TIME,300L);
+  if(endpoint=="props")curl_easy_setopt(h.get(),CURLOPT_TIMEOUT_MS,2000L);
   curl_easy_setopt(h.get(),CURLOPT_NOSIGNAL,1L);
   curl_easy_setopt(h.get(),CURLOPT_WRITEFUNCTION,collect);curl_easy_setopt(h.get(),CURLOPT_WRITEDATA,&sink);
   auto headers=unique_ptr<curl_slist,decltype(&curl_slist_free_all)>(curl_slist_append(nullptr,"Content-Type: application/json"),curl_slist_free_all);
@@ -152,14 +153,31 @@ static string local(const string& path,string endpoint,const string& body="",Com
   insist(status==200,"station-status-"+to_string(status));if(stream)stream->flush();return std::move(sink.buf);
 }
 static void confirm(J r){J data=get(r,"data");insist(countJ(data)==1&&s(json_object_array_get_idx(data,0),"id")==model,"unexpected-model");}
-static void request(J x,J result,string path,bool counting=false,bool metrics=false){
-  insist(regex_match(path,regex("^/tmp/q4-[A-Za-z0-9]+/[12]\\.sock$")),"unsafe-route");
+static void request(J x,J result,string path,bool counting=false,bool metrics=false,bool capacity=false){
+  insist(regex_match(path,regex("^/tmp/q4-[A-Za-z0-9]+/(model|[12])\\.sock$")),"unsafe-route");
   struct stat st{},d{};auto dir=path.substr(0,path.rfind('/'));
   insist(!lstat(dir.c_str(),&d)&&S_ISDIR(d.st_mode)&&d.st_uid==getuid()&&!(d.st_mode&0077)
           &&!lstat(path.c_str(),&st)&&S_ISSOCK(st.st_mode)&&st.st_uid==getuid(),"bad-socket");
   auto role=s(x,"role"),eff=s(x,"effort");
   insist(allowed(role)&&s(x,"model")==model&&s(x,"source")=="synthetic-v1","blocked-route");
   insist(eff=="off"||eff=="high"||eff=="xhigh"||eff=="low","unknown-effort");
+  if(capacity){
+    insist(role=="probe","capacity-scope");
+    auto check=decode(local(path,"models"));confirm(check.get());
+    // Capacity is optional. Only the local, operator-selected client can
+    // supply this hint. The controller does not enumerate hosts or devices.
+    int64_t slots=1;
+    try{
+      auto props=decode(local(path,"props"));
+      J n=get(props.get(),"total_slots");
+      if(n&&json_object_is_type(n,json_type_int)){
+        const auto reported=json_object_get_int64(n);
+        if(reported>0&&reported<=2147483647LL)slots=reported;
+      }
+    }catch(const runtime_error&){ /* retain a serial queue */ }
+    number(result,"slots",slots);
+    prop(result,"model",model);prop(result,"role",role);return;
+  }
   if(metrics){
     insist(role=="probe","metrics-scope");
     auto check=decode(local(path,"models"));confirm(check.get());
@@ -222,12 +240,15 @@ static void request(J x,J result,string path,bool counting=false,bool metrics=fa
 }
 
 #include "loop.inc"
+#include "delegate.inc"
 int main(int argc,char** argv){
  try{
    insist(argc==2||argc==3,"usage");
    string raw((istreambuf_iterator<char>(cin)),istreambuf_iterator<char>());
    auto input=decode(raw),out=hold(json_object_new_object());
    if(string(argv[1])=="step"&&argc==2)agentloop(input.get(),out.get());
+   else if(string(argv[1])=="assign"&&argc==2)assignments(input.get(),out.get());
+   else if(string(argv[1])=="capacity"&&argc==3)request(input.get(),out.get(),argv[2],false,false,true);
    else if(string(argv[1])=="metrics"&&argc==3)request(input.get(),out.get(),argv[2],false,true);
    else if(string(argv[1])=="count"&&argc==3)request(input.get(),out.get(),argv[2],true);
    else if(string(argv[1])=="infer"&&argc==3)request(input.get(),out.get(),argv[2]);
