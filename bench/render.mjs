@@ -173,7 +173,7 @@ ${summary}
 
 ${scoreTable}
 
-A project counts once. One failed hidden check rejects it. A pass in one arm does not carry over to the other. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
+A project counts once. It must pass the hidden checks and meet every delivery requirement, including a valid regression test where requested. The paired study uses a fixed controller. Later features have separate evaluations. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
 
 ### Follow-up tests
 
@@ -238,6 +238,22 @@ write('README.md',readme)
 
 const mdRows=(rows,f)=>rows.map(f).join('\n')
 const link=v=>'['+v.id+'](../fixtures/'+v.id+'.mjs)'
+function failures(rows){
+ const missed=rows.filter(v=>!v.accepted)
+ if(!missed.length)return ''
+ const reasons=r=>[
+  r.stop==='stalled'?'no progress after changing strategy':'',
+  !r.claimed?'no final submission':'',
+  !r.ready?'open checks failed':'',
+  !r.functional?'held-out behavior failed':'',
+  !r.legal?'authored regression failed independent validation':'',
+  r.arm==='full'&&r.ready&&r.review!=='pass'?'review incomplete':''
+ ].filter(Boolean).join(', ')||'required evidence missing'
+ return ['### Why submissions fell short','',
+  '| Project | Arm | Held-out behavior | What prevented acceptance |','|---|---|---:|---|',
+  mdRows(missed,r=>'| '+link(r)+' | '+r.arm+' | '+r.pass+' / '+r.total+' | '+reasons(r)+' |')
+ ].join('\n')
+}
 function scored(rows){
  if(!rows.length)return 'No complete pairs in this cohort yet.'
  return `| Project | Arm | Accepted | First hidden | Final hidden | Submitted | Local | Review | Edits | Calls | Output tokens |
@@ -272,11 +288,15 @@ ${scoreTable}
 
 ${scored(primary)}
 
+${failures(primary)}
+
 “First hidden” grades the first edited tree after freezing the entire block. “Final hidden” measures functional correctness. A task may still fail because the solver supplied an invalid regression test, did not submit, or lacked fresh evidence. Interruptions count abandoned in-flight turns. A partial response has no measured output token total. Times exclude queueing, setup and compilation.
 
 ## Clean repeats
 
 ${scored(repeats)}
+
+${failures(repeats)}
 
 A second run starts with an empty task directory. It does not replace the first attempt or add another project to the main denominator.
 

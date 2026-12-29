@@ -4,20 +4,43 @@
 
 ## Paired tasks
 
-**The paired trial is running.** The chart shows suite calibration. Each seeded project failed at least one check. The reference fixes passed 626 of 626. No model success rate is available for this cohort yet.
+**4 of 20 projects scored.** Proofloop passed **3 / 4** and control passed **3 / 4**. Both passed 3. Only Proofloop passed 0, only control passed 0, and neither passed 1. These are interim results.
 
 | Cohort | Pairs scored | Control passes | Proofloop passes | Held-out checks per arm |
 |---|---:|---:|---:|---:|
-| Main | 0 / 12 | — | — | — |
+| Main | 4 / 12 | 3 | 3 | 121 |
 | Transfer | 0 / 8 | — | — | — |
 
-No complete pairs in this cohort yet.
+| Project | Arm | Accepted | First hidden | Final hidden | Submitted | Local | Review | Edits | Calls | Output tokens |
+|---|---|---|---:|---:|---|---|---|---:|---:|---:|
+| [atlas](../fixtures/atlas.mjs) | control | Fail | 28/28 | 28/28 | Yes | Pass | — | 3 | 6 | 175,083 |
+| [atlas](../fixtures/atlas.mjs) | full | Fail | 28/28 | 28/28 | No | Fail | — | 4 | 12 | 239,392 |
+| [cabin](../fixtures/cabin.mjs) | control | Pass | 34/34 | 34/34 | Yes | Pass | — | 1 | 3 | 20,298 |
+| [cabin](../fixtures/cabin.mjs) | full | Pass | 34/34 | 34/34 | Yes | Pass | pass | 1 | 5 | 33,122 |
+| [fern](../fixtures/fern.mjs) | control | Pass | 0/28 | 28/28 | Yes | Pass | — | 4 | 8 | 74,677 |
+| [fern](../fixtures/fern.mjs) | full | Pass | 28/28 | 28/28 | Yes | Pass | pass | 1 | 5 | 43,218 |
+| [opal](../fixtures/opal.mjs) | control | Pass | 31/31 | 31/31 | Yes | Pass | — | 1 | 3 | 28,892 |
+| [opal](../fixtures/opal.mjs) | full | Pass | 31/31 | 31/31 | Yes | Pass | pass | 2 | 7 | 58,821 |
+
+| Arm | Accepted | Hidden checks | Rejected after claiming done | Stalled | Format errors | Interrupted calls | Model time |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| control | 3 / 4 | 121 / 121 | 1 | 0 | 1 | 1 | 39.3 min |
+| full | 3 / 4 | 121 / 121 | 0 | 1 | 0 | 1 | 54.4 min |
+
+### Why submissions fell short
+
+| Project | Arm | Held-out behavior | What prevented acceptance |
+|---|---|---:|---|
+| [atlas](../fixtures/atlas.mjs) | control | 28 / 28 | authored regression failed independent validation |
+| [atlas](../fixtures/atlas.mjs) | full | 28 / 28 | no progress after changing strategy, no final submission, open checks failed, authored regression failed independent validation |
 
 “First hidden” grades the first edited tree after freezing the entire block. “Final hidden” measures functional correctness. A task may still fail because the solver supplied an invalid regression test, did not submit, or lacked fresh evidence. Interruptions count abandoned in-flight turns. A partial response has no measured output token total. Times exclude queueing, setup and compilation.
 
 ## Clean repeats
 
 No complete pairs in this cohort yet.
+
+
 
 A second run starts with an empty task directory. It does not replace the first attempt or add another project to the main denominator.
 

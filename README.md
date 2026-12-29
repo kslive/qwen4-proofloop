@@ -45,16 +45,16 @@ On **Estuary**, the coordinator assigned two modules to subagents. The first mer
 
 The benchmark covers **20 synthetic projects** with 626 checks, including 519 held out from the agent. Each arm uses the same standard Qwen4 weights, task files and editing tools. No cloud model grades the work.
 
-**The paired trial is running.** The chart shows suite calibration. Each seeded project failed at least one check. The reference fixes passed 626 of 626. No model success rate is available for this cohort yet.
+**4 of 20 projects scored.** Proofloop passed **3 / 4** and control passed **3 / 4**. Both passed 3. Only Proofloop passed 0, only control passed 0, and neither passed 1. These are interim results.
 
-![Fixture calibration. Seeded versions pass 28 of 626 checks and reference fixes pass all of them](art/quality.svg)
+![Accepted projects by stack. Proofloop 3 of 4, control 3 of 4](art/quality.svg)
 
 | Cohort | Pairs scored | Control passes | Proofloop passes | Held-out checks per arm |
 |---|---:|---:|---:|---:|
-| Main | 0 / 12 | — | — | — |
+| Main | 4 / 12 | 3 | 3 | 121 |
 | Transfer | 0 / 8 | — | — | — |
 
-A project counts once. One failed hidden check rejects it. A pass in one arm does not carry over to the other. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
+A project counts once. It must pass the hidden checks and meet every delivery requirement, including a valid regression test where requested. The paired study uses a fixed controller. Later features have separate evaluations. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
 
 ### Follow-up tests
 
