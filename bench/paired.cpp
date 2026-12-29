@@ -108,11 +108,11 @@ void Report::paired(const Json& data){
     string detail="Across all functional checks, the control passed **"+ratio(sum(control,"pass"),sum(control,"total"))+
         "** and Proofloop passed **"+ratio(sum(full,"pass"),sum(full,"total"))+"**. A whole task also needs a successful submission and every required check.";
     save("art/quality.svg",task_plate(primary,20));
-    front+="### Fixed baseline study\n\n"+intro+"\n\n![Accepted projects by stack on "+number(n)+" matched pairs](art/quality.svg)\n\n"+tab+
+    front+="### Fixed baseline study\n\n"+intro+"\n\n![Accepted projects by stack and functional checks on "+number(n)+" matched pairs](art/quality.svg)\n\n"+tab+
         "\n"+detail+" These pairs use the original frozen build. Later changes have separate evaluations. [Scorecard](bench/RESULTS.md) · [Method](docs/method.md) · [Data](bench/results.json)\n\n";
     string body="# Scorecard\n\n[Overview](../README.md) · [Protocol](../docs/method.md) · [Follow-up tests](FIELD.md) · "
         "[Native trials](NATIVE.md) · [JSON](results.json) · [Pilots and memory](ARCHIVE.md) · [Calibration](#fixture-calibration)\n\n"
-        "## Paired tasks\n\n"+intro+"\n\n"+tab+"\n"+detail+"\n"+totals(primary)+
+        "## Paired tasks\n\n"+intro+"\n\n![Complete tasks and functional checks](../art/quality.svg)\n\n"+tab+"\n"+detail+"\n"+totals(primary)+
         "\n“First hidden” grades the first edited tree after freezing the entire block. “Final hidden” measures functional correctness. A task may still fail because the solver supplied an invalid regression test or never submitted the work. Neither arm sees hidden scores during a trial.\n\n"
         "## Fresh repeats\n\n"+totals(repeats)+
         "\n## Fixture calibration\n\nThe benchmark covers **20 synthetic projects** with 626 checks, including 519 held out from the agent. "

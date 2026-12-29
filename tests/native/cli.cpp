@@ -163,6 +163,37 @@ void exercise(test::Suite& s){
             !flag(evaluated[0],"assurance")&&flag(evaluated[1],"assurance"),"matched-project");
         s.check(!present(dir/"assured"/"delivery")&&!present(dir/"standard"/"delivery"),"measurement-only");
     }
+    {
+        vector<Json> tape={test::plan,test::solve,test::pass,cover,test::plan,test::solve,test::pass,cover};
+        std::atomic_int calls=0;
+        Server server([&](const string& path,const Json& q)->Reply{
+            if(path=="/v1/models")return {identity};
+            if(path=="/tokenize")return {R"({"tokens":[1,2,3]})"};
+            require(path=="/v1/chat/completions"&&q.dump().find("protected-first")==string::npos,"no-audit-leak");
+            auto n=calls++;
+            if(n==2||n==6){
+                bool offered=q.dump().find("one read-only observation")!=string::npos;
+                require(offered==(n==6&&(s.env.calculator||s.env.compute)),"separate-review-capability");
+            }
+            return {answer(tape.at(n))};
+        });
+        vector<string> args={"review-study","bundle","reviewers","reason",server.route,deployment};
+        cli(args);
+        auto dir=s.dir/"runs"/"reviewers"/"trees";
+        auto progress=cli({"progress","bundle","reviewers"});
+        s.check(progress.size()==2&&calls==4&&text(progress[0],"stage")=="frozen"&&
+            text(progress[1],"stage")=="unstarted","sealed-reason-first");
+        cli({"review-score","bundle","reviewers"},2);
+        cli({"evaluate","bundle","reviewers"},2);
+        s.check(!present(dir/"reason"/"verdict.json"),"no-single-arm-release");
+        args[3]="verify";cli(args);cli(args);server.finish();
+        auto scored=cli({"review-score","bundle","reviewers"});
+        s.check(calls==8&&scored.size()==2&&flag(scored[0],"accepted")&&flag(scored[1],"accepted")&&
+            flag(scored[0],"assurance")&&flag(scored[1],"assurance"),"same-assurance");
+        s.check(!flag(read_json(dir/"reason"/"state.json"),"reviewTools")&&
+            flag(read_json(dir/"verify"/"state.json"),"reviewTools"),"pinned-capability");
+        s.check(!present(dir/"verify"/"delivery")&&!present(dir/"reason"/"delivery"),"no-export-on-review-pair");
+    }
     private_dir("probes");
     durable("probes/trees",text(b.inputs,"trees"),false);
     auto probed=manifest_doc;

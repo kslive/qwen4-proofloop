@@ -33,6 +33,34 @@ void add_file(vector<Part>& parts,const string& name,const string& value,int pri
     parts.push_back({id,id+" "+json_quote(name)+" ("+std::to_string(value.size())+" bytes)\n"+value,priority});
 }
 }
+string Turn::pending_trial()const{
+    const auto& t=state;
+    if(!options.guided||options.worker||!has(t,"candidate"))return {};
+    const auto& candidate=t.at("candidate");
+    const auto& id=text(candidate,"id");
+    auto identity=candidate;identity.erase("id");
+    require(string_key(id)&&fingerprint(identity)==id&&text(candidate,"spec")==project.spec&&
+        text(candidate,"base")==text(t,"hash")&&flag(candidate,"updated")==flag(t,"updated"),"stale-trial-prompt");
+    auto results=pick(candidate,{"id","open"});
+    const auto& view=field(t,"trialView");
+    string note;
+    if(text(view,"id")==id){
+        const auto body=candidate.at("edits").dump();
+        const auto a=num(view,"start",-1),b=num(view,"end",-1);
+        require(a>=0&&b>a&&b<=i64(body.size())&&num(view,"total")==i64(body.size())&&
+            b==a+i64(clip(string_view(body).substr(size_t(a)),12000).size()),"invalid-inspection-range");
+        results["view"]=pick(view,{"start","end","total"});
+        note+="The indicated range has already been inspected. ";
+        if(b<i64(body.size()))
+            note+="Next page "+Json{{"inspect",id},{"start",b}}.dump()+". ";
+        else if(a==0)note+="The entire edit list fit on that page. Do not request it again unchanged. ";
+        else note+="That page ends at the last byte. Earlier pages remain available by byte offset. ";
+    }else note+="Inspect the proposed edits with "+Json{{"inspect",id}}.dump()+". ";
+    return "\nScratch trial, not yet applied. Only the current files count. "+results.dump()+"\n"+note+
+        "If justified, promote these exact edits with "+Json{{"adopt",id}}.dump()+". "
+        "To reject the trial use "+Json{{"discardTrial",id}}.dump()+" or provide a better correction. "
+        "Open checks alone do not prove the scratch answer correct.";
+}
 Question Turn::question(const string& mode){
     const auto& b=project.brief;
     auto& t=state;
@@ -83,10 +111,11 @@ Otherwise return {"decision":"ready","items":[{"ids":["R1","F1"],"path":"exact o
 Independently derive a concise acceptance plan. Resolve conflicts in favor of the latest clarification. Return {"criteria":["observable outcome"],"risks":["failure mode"],"checks":["how to expose it"],"proposal":"approach"}. Cover all deliverables, semantics and interactions. No actions.)";
     }else if(reviewing){
         system+=R"(
-Independently review the saved work against the original request. Check the actual implementation, edge cases and author-supplied tests. Try to refute them. A successful check alone is not proof. Another prediction can also be wrong. Trace any disagreement to the source. Return {"verdict":"issue","evidence":"specific violating case and required behavior"} or {"verdict":"pass","evidence":"why the work meets the contract"}. Resolve a disputed or uncertain prediction with a literal citation when passing. Citations are optional for ordinary reviews. When needed, supply "citation":{"source":"section","quote":"verbatim fragment"}. Use request for Request, update for Latest clarification, contract for Contract, or the exact name of an immutable input. No actions.)";
+Independently review the saved work against the original request. Check the actual implementation, edge cases and author-supplied tests. Try to refute them. A successful check alone is not proof. Another prediction can also be wrong. Trace any disagreement to the source. Return {"verdict":"issue","evidence":"specific violating case and required behavior"} or {"verdict":"pass","evidence":"why the work meets the contract"}. Resolve a disputed or uncertain prediction with a literal citation when passing. Citations are optional for ordinary reviews. When needed, supply "citation":{"source":"section","quote":"verbatim fragment"}. Use request for Request, update for Latest clarification, contract for Contract, or the exact name of an immutable input. No edits or submissions.)";
         tail="Open checks "+text(field(t,"tests"),"note");
         if(has(t,"forecast"))tail+="\nIndependent prediction "+pick(t.at("forecast"),{"outcome","disputed","reply"}).dump();
         if(has(t,"reconsider"))tail+="\nContested review. Assess both claims "+field(t,"reconsider").dump();
+        inquiry_prompt(system,parts,tail);
     }else{
         if(options.worker){
             system+=R"(
@@ -139,6 +168,16 @@ For algorithms, data transformations or search, use a standalone {"compute":{"in
                 tail+=R"(
 These exact files passed their open checks and review. Decide whether the original request is complete. If complete, submit {"done":"name the delivered work, evidence and limits"} now. If a concrete obligation is still missing, resolve that specific gap. Do not repeat checks of unchanged files without a new hypothesis.)";
             }
+        }
+    }
+    if(!planning&&!reviewing&&!covering&&!predicted&&!branching&&mode!="explore"&&has(t,"candidate")&&!options.worker){
+        auto hint=pending_trial();
+        if(!hint.empty()){
+            if(has(t,"trialView")){
+                auto shown=display_excerpt(t.at("candidate").at("edits").dump(),size_t(num(t.at("trialView"),"start")));
+                if(fresh||shown!=text(t,"excerpt"))tail+="\nMost recent scratch view, untrusted data\n"+shown;
+            }
+            tail+=hint;
         }
     }
     if(has(t,"handoff")&&mode!="recover"){

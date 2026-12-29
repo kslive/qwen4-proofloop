@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="584" viewBox="0 0 1200 584" role="img" aria-labelledby="heading">
-<title id="heading">Tasks accepted by stack on 8 matched pairs</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" role="img" aria-labelledby="heading">
+<title id="heading">Tasks accepted by stack and individual hidden checks on 12 matched pairs</title>
 <defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffeed5" opacity=".23"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="584" fill="#10172e"/>
+<rect x="0" y="0" width="1200" height="770" fill="#10172e"/>
 <rect x="858" y="0" width="342" height="584" fill="#064cb9"/>
 <rect x="858" y="0" width="342" height="584" fill="url(#dots)"/>
 <text x="52" y="54" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">01   /   PAIRED TRIALS</text>
@@ -13,24 +13,24 @@
 <text x="795" y="215" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">PAIRS</text>
 <path d="M52 231L796 231" fill="none" stroke="#5e6e8d" stroke-width="1"/>
 <text x="52" y="270" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Swift</text>
-<text x="468" y="270" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">1</text>
-<text x="644" y="270" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5">1</text>
-<text x="794" y="270" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">2</text>
+<text x="468" y="270" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">2</text>
+<text x="644" y="270" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5">2</text>
+<text x="794" y="270" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">3</text>
 <path d="M52 288L796 288" fill="none" stroke="#3b4966" stroke-width="1"/>
 <text x="52" y="328" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Kotlin</text>
 <text x="468" y="328" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">2</text>
 <text x="644" y="328" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5">2</text>
-<text x="794" y="328" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">2</text>
+<text x="794" y="328" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">3</text>
 <path d="M52 346L796 346" fill="none" stroke="#3b4966" stroke-width="1"/>
 <text x="52" y="386" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">React Native</text>
-<text x="468" y="386" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">2</text>
-<text x="644" y="386" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5">1</text>
-<text x="794" y="386" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">2</text>
+<text x="468" y="386" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">3</text>
+<text x="644" y="386" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5">2</text>
+<text x="794" y="386" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">3</text>
 <path d="M52 404L796 404" fill="none" stroke="#3b4966" stroke-width="1"/>
 <text x="52" y="444" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">JavaScript</text>
-<text x="468" y="444" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">1</text>
-<text x="644" y="444" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5">2</text>
-<text x="794" y="444" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">2</text>
+<text x="468" y="444" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">2</text>
+<text x="644" y="444" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5">3</text>
+<text x="794" y="444" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">3</text>
 <path d="M52 462L796 462" fill="none" stroke="#3b4966" stroke-width="1"/>
 <text x="52" y="502" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Structured data</text>
 <text x="468" y="502" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">—</text>
@@ -38,15 +38,15 @@
 <text x="794" y="502" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#9ecbff">—</text>
 <path d="M52 520L796 520" fill="none" stroke="#3b4966" stroke-width="1"/>
 <text x="902" y="57" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">MATCHED TASKS</text>
-<text x="898" y="149" font-size="91" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">8</text>
+<text x="898" y="149" font-size="91" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">12</text>
 <text x="903" y="185" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">of 20 planned</text>
 <path d="M902 212L1148 212" fill="none" stroke="#ffeed5" stroke-width="1"/>
 <text x="904" y="255" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">PROOFLOOP</text>
-<text x="901" y="313" font-size="53" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">6 / 8</text>
+<text x="901" y="313" font-size="53" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">9 / 12</text>
 <rect x="904" y="333" width="238" height="9" fill="#10172e"/>
 <rect x="904" y="333" width="178" height="9" fill="#fc481b"/>
 <text x="904" y="395" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">CONTROL</text>
-<text x="901" y="453" font-size="53" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">6 / 8</text>
+<text x="901" y="453" font-size="53" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">9 / 12</text>
 <rect x="904" y="473" width="238" height="9" fill="#10172e"/>
 <rect x="904" y="473" width="178" height="9" fill="#fc481b"/>
 <path d="M906 547L918 527" fill="none" stroke="#ffeed5" stroke-width="5"/>
@@ -60,12 +60,25 @@
 <path d="M1074 547L1086 527" fill="none" stroke="#ffeed5" stroke-width="5"/>
 <path d="M1095 547L1107 527" fill="none" stroke="#ffeed5" stroke-width="5"/>
 <path d="M1116 547L1128 527" fill="none" stroke="#ffeed5" stroke-width="5"/>
+<rect x="0" y="584" width="1200" height="186" fill="#ffeed5"/>
+<text x="52" y="626" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">FUNCTIONAL CHECKS    /    SAME PROJECTS</text>
+<text x="51" y="674" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Control</text>
+<rect x="225" y="655" width="415" height="19" fill="#ded2ba"/>
+<rect x="225" y="655" width="334" height="19" fill="#10172e"/>
+<text x="798" y="674" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#10172e">284/352</text>
+<text x="51" y="729" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Proofloop</text>
+<rect x="225" y="710" width="415" height="19" fill="#ded2ba"/>
+<rect x="225" y="710" width="386" height="19" fill="#064cb9"/>
+<text x="798" y="729" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#064cb9">328/352</text>
+<path d="M858 615L858 739" fill="none" stroke="#bcae96" stroke-width="2"/>
+<text x="906" y="634" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">NET CHECKS</text>
+<text x="902" y="723" font-size="74" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#10172e" letter-spacing="-1.6">+44</text>
 <path d="M16 24L32 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
 <path d="M24 16L24 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M16 560L32 560" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M24 552L24 568" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M16 746L32 746" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 738L24 754" fill="none" stroke="#ffeed5" stroke-width="1"/>
 <path d="M1168 24L1184 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
 <path d="M1176 16L1176 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M1168 560L1184 560" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M1176 552L1176 568" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 746L1184 746" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 738L1176 754" fill="none" stroke="#ffeed5" stroke-width="1"/>
 </svg>

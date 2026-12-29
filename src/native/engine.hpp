@@ -27,7 +27,7 @@ struct Inference {
 Inference local_client(const Environment&,const string& route,bool team);
 struct Options {
     string pin,arm="full",effort="high";
-    bool team=false,guided=true,forecast=true,force_compact=false,worker=false,assure=false;
+    bool team=false,guided=true,forecast=true,force_compact=false,worker=false,assure=false,review_tools=true;
     size_t parallelism=1;
     std::function<bool()> can_start=[](){return !interrupted.load();};
     std::function<void(const Json&)> on_event=[](const Json&){};
@@ -44,9 +44,14 @@ i64 frame_count(const Json& state);
 optional<Json> structural_draft(string_view source);
 Json stimuli(const Project&,const Json& files,const Json& checks=Json());
 void verify_forecast(const Project&,const Json& state);
+void verify_inquiries(const Json& state);
+void verify_inquiry_call(const Json& state,const Json& tick,const Json& reply);
+Json inquiry_receipts(const Json& state);
 Json obligations(const Brief&);
 void verify_coverage(const Project&,const Json& state);
 bool grounded(const Brief&,const Json& citation);
+Json isolation_plan(const Brief&,const Json& files);
+Json isolation_edit(const Brief&,const Json& files,const Json& descriptor);
 void record(Json& state,const string& kind,const string& message);
 Json initial(const Project&,const Options&);
 Json play(const Environment&,const Project&,const fs::path&,const Options&,const Inference&);
@@ -69,6 +74,8 @@ struct Turn {
     void observe();
     bool investigate()const;
     bool handoff();
+    bool begin_isolation();
+    void isolate();
     string branch_mode()const;
     string branch_action(const Json&,const string&);
     void branch_finish(const string&,bool);
@@ -81,6 +88,7 @@ struct Turn {
     Json changes(const Json& edits,const Json& source)const;
     string commit(Json files,bool run,const string& description);
     string experiment(const Json&);
+    string pending_trial()const;
     optional<string> salvage(string_view raw);
     string calculate(const Json&);
     string compute(const Json&);
@@ -89,6 +97,8 @@ struct Turn {
     void prepare_forecast();
     string resolve_forecast(const Json&);
     void assess_review(const Json&);
+    string inquire(const Json&);
+    void inquiry_prompt(string&,vector<Part>&,string&)const;
     string assess_coverage(const Json&);
     optional<string> delegate(const Json&);
     void tick(const string& mode);

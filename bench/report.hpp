@@ -49,6 +49,7 @@ struct Report {
     void fields(const Json&);
     void pilots(const Json&);
     void prediction(const Json&);
+    void continuations(const Json&);
     void kernels(const Json&);
     void archive(const Json&);
     void run(bool check);

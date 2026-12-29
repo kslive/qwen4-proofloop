@@ -92,9 +92,28 @@ Json stats(const Json& t){
         r["certified"]=has(t,"coverage");
     }
     r["recoveries"]=field(t,"recoveries").size();
+    r["inquiries"]=field(t,"inquiries").size();
     r["dataFrames"]=frame_count(t);r["searches"]=field(t,"searches").size();
+    size_t probes=0;
+    for(const auto& item:field(t,"searches"))probes+=field(field(item,"isolation"),"attempts").size();
+    if(const auto& active=field(field(t,"repairSearch"),"isolation");active.is_object()){
+        auto tried=field(active,"attempts").size();
+        probes+=tried;
+        r["isolating"]={{"tried",tried},{"total",num(active,"total")},{"complete",flag(active,"complete")}};
+    }
+    r["sourceProbes"]=probes;
     if(has(t,"handoff"))r["strategy"]=text(t.at("handoff"),"goal");
     r["drafts"]=field(t,"drafts").size();r["adoptions"]=field(t,"adoptions").size();
+    if(has(t,"candidate")){
+        const auto& c=t.at("candidate");
+        if(text(c,"base")==text(t,"hash")&&text(c,"spec")==text(t,"spec")&&
+            flag(c,"updated")==flag(t,"updated")&&string_key(text(c,"id"))){
+            Json summary=pick(field(c,"open"),{"passed","count","pass"});
+            const auto& page=field(t,"trialView");
+            if(text(page,"id")==text(c,"id"))summary["view"]=pick(page,{"start","end","total"});
+            r["pendingTrial"]=std::move(summary);
+        }
+    }
     r["restores"]=field(t,"restores").size();r["delegations"]=field(t,"batches").size();
     if(!field(t,"events").empty())r["last"]=text(t.at("events").back(),"kind");
     return r;

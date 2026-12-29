@@ -35,6 +35,22 @@ For tasks with an authored regression test, [prediction](../src/native/forecast.
 
 [Measurement policy](autonomy.md) · [Coverage](../src/native/coverage.cpp) · [Recovery logic](../src/native/recovery.cpp) · [Trial edits](../src/native/workspace.cpp)
 
+## Checking a counterexample
+
+In `--assure` mode, the reviewer can check a calculation or run a concrete example before deciding. Each request describes the question and selects exactly one operation. Read-only SQLite can inspect declared files. Isolated C++ can recompute a result from those files. For a program, the reviewer can send inputs through its test driver. Available operations depend on the build and project.
+
+For example, suppose a table looks correct but the reviewer suspects duplicate names.
+
+```json
+{"check":{"purpose":"Look for repeated names in the proposed index","query":"SELECT value, count(*) FROM json_each((SELECT content FROM files WHERE path='index.json')) GROUP BY value HAVING count(*)>1"}}
+```
+
+The reviewer receives the results as untrusted data and must give a separate verdict. An empty result only addresses this particular question. A failed calculation never clears a requirement. The protocol rejects combined edits, submissions and verdicts.
+
+The [C++ implementation](../src/native/inquiry.cpp) records each observation against the task, file revision, edit sequence and review context. A retry of the same question can reuse the recorded output by reading the current prompt. A rebuttal starts a separate review. A restored file with identical bytes also starts a new review. The author sees the verdict and its evidence. The final coverage check receives no private review transcript.
+
+The [protocol tests](../tests/native/inquiry.cpp) exercise live tools with fixed model replies. Use [paired runs](quickstart.md#compare-two-policies) to measure whether a live model benefits.
+
 ## Independent repair attempts
 
 With `--assure`, a second stall on the same visible failures can open two [scratch branches](../src/native/alternatives.cpp). One checks the smallest failing step and the other rebuilds the rule from the request. Each sees the same starting revision. Neither sees the other proposal. A separate context chooses a candidate or discards both.

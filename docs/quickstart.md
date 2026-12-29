@@ -87,6 +87,16 @@ build/bin/proofloop evaluate examples/buoys coverage
 
 `postcards` is a minimal, unscored example. For a multi-file artifact task try `boardwalk`, `canopy`, `mosaic` or `portage`. Use a fresh trial name for each repetition. Rerunning the same command after interruption resumes the committed state if the source, binaries, task, arm and model pin still match. Run one writer per trial. A second terminal can use `status` while a turn is in flight.
 
+To isolate the effect of [read-only review tools](design.md#checking-a-counterexample), use the same local endpoint twice. Both arms include requirement coverage and recovery. The reviewer in `reason` reads the solution. In `verify` it may also run independent checks. The score for either arm stays unavailable until both proposals are frozen.
+
+```sh
+build/bin/proofloop review-study examples/buoys reviewers reason 8080 "$PIN"
+build/bin/proofloop review-study examples/buoys reviewers verify 8080 "$PIN"
+build/bin/proofloop review-score examples/buoys reviewers
+```
+
+A successful command during the paired study means the proposal is recorded. Inspect `accepted` in the offline score. An `inquiries` count of zero means the reviewer never used the additional tools.
+
 Each arm writes beneath `runs/<trial>/<project>/<arm>/`. The SQLite journal owns progress. `frozen.json` contains the proposed tree. Paired verdicts are generated only by the separate scoring command. Send `SIGUSR1` to request a checkpoint at the next safe boundary. Exit 75 means the work yielded. Restart with the identical command. A frozen tree can still be rejected. Keep this directory private.
 
 ## Optional code projects on macOS

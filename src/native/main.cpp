@@ -26,6 +26,8 @@ constexpr string_view help=R"(Proofloop · synthetic local trials
   proofloop compare-work <directory> <trial>
   proofloop study <directory> <trial> <standard|assured> <port|socket> <deployment-sha256> [--team]
   proofloop evaluate <directory> <trial>
+  proofloop review-study <directory> <trial> <reason|verify> <port|socket> <deployment-sha256>
+  proofloop review-score <directory> <trial>
 
 Run from the repository root. Every live trial uses a single local qwen4-local endpoint.
 Append --assure to work, solve or brief for an independent evidence check on every output.
@@ -89,7 +91,7 @@ Json status(const Environment& env,const fs::path& dir,const string& name){
     return report;
 }
 Json digest(const Json& verdict){
-    auto r=pick(verdict,{"project","allCalls","allTokens","arm","model","stop","forecast","local","review","formatErrors","compactions","assurance","evidence","recoveries","dataFrames","searches"});
+    auto r=pick(verdict,{"project","allCalls","allTokens","arm","model","stop","forecast","local","review","formatErrors","compactions","assurance","evidence","recoveries","dataFrames","searches","inquiries","sourceProbes"});
     r["decision"]=text(verdict.at("gate"),"action");r["reason"]=text(verdict.at("gate"),"reason");
     r["accepted"]=r["decision"]=="accept";r["workers"]=num(field(verdict,"workers"),"workers");
     const auto& audit=verdict.at("hidden");
@@ -114,14 +116,15 @@ int run(const Environment& env,vector<string> a){
         r["compute"]=env.compute;r["computeJson"]=env.compute_json;emit(r);return 0;
     }
     const bool study=cmd=="study"||cmd=="evaluate";
-    const bool paired=cmd=="run"||cmd=="profile"||cmd=="profile-work"||cmd=="study";
-    const bool score=cmd=="score"||cmd=="compare"||cmd=="compare-work"||cmd=="evaluate";
+    const bool tools=cmd=="review-study"||cmd=="review-score";
+    const bool paired=cmd=="run"||cmd=="profile"||cmd=="profile-work"||cmd=="study"||cmd=="review-study";
+    const bool score=cmd=="score"||cmd=="compare"||cmd=="compare-work"||cmd=="evaluate"||cmd=="review-score";
     const bool solve=cmd=="solve"||cmd=="work"||cmd=="brief";
     const bool check=cmd=="status"||cmd=="progress"||cmd=="brief-status";
     const bool confirm=cmd=="verify-brief";
     const bool brief=cmd=="brief"||cmd=="brief-status"||confirm;
     const bool external=cmd=="profile-work"||cmd=="compare-work";
-    const bool project=brief||cmd=="work"||cmd=="progress"||study||external;
+    const bool project=brief||cmd=="work"||cmd=="progress"||study||external||tools;
     require((solve&&a.size()>=5&&a.size()<=7)||(paired&&(a.size()==6||(study&&a.size()==7)))||((score||check)&&a.size()==3)||
             (confirm&&a.size()==4),"invalid-arguments");
     auto p=project?load_project(env,a[1],brief):example(env,a[1]);
@@ -133,7 +136,8 @@ int run(const Environment& env,vector<string> a){
     Json identity={{"project",p.brief.id},{"source",source},{"origin",p.origin},{"spec",p.spec},{"build",env.build}};
     vector<string> arms=variant?vector<string>{"review","forecast"}:vector<string>{"control","full"};
     if(study)arms={"standard","assured"};
-    const string comparison=study?"assurance-pair":variant?"prediction-pair":"baseline-pair";
+    if(tools)arms={"reason","verify"};
+    const string comparison=tools?"review-pair":study?"assurance-pair":variant?"prediction-pair":"baseline-pair";
     if(solve||paired){
 #ifndef __APPLE__
         require(!p.code(),"source-target-requires-macos-sandbox");
@@ -158,7 +162,7 @@ int run(const Environment& env,vector<string> a){
         identity=previous;
     }
     auto mode=text(identity,"mode");
-    require(mode=="solo"||mode=="team"||mode=="baseline-pair"||mode=="prediction-pair"||mode=="assurance-pair","bad-trial-mode");
+    require(mode=="solo"||mode=="team"||mode=="baseline-pair"||mode=="prediction-pair"||mode=="assurance-pair"||mode=="review-pair","bad-trial-mode");
     const bool pair=mode.ends_with("-pair");
     if((brief||solve)&&pair)throw Error("standalone-trial-required");
     Options opts;
@@ -170,6 +174,7 @@ int run(const Environment& env,vector<string> a){
     auto arm_options=[&](const string& arm){
         auto o=opts;o.arm=arm=="control"?"control":"full";o.forecast=arm!="review";o.guided=arm!="control";
         if(study)o.assure=arm=="assured";
+        if(tools){o.assure=true;o.review_tools=arm=="verify";}
         return o;
     };
     if(check){
@@ -177,6 +182,7 @@ int run(const Environment& env,vector<string> a){
         else if(pair){
             if(mode=="prediction-pair")arms={"review","forecast"};
             if(mode=="assurance-pair")arms={"standard","assured"};
+            if(mode=="review-pair")arms={"reason","verify"};
             for(const auto& k:arms)emit(status(env,root/k,k));
         }else emit(status(env,root/mode,mode));
         return 0;

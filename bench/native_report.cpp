@@ -5,12 +5,13 @@ void Report::pilots(const Json& data){
     const auto& rows=data.at("rows");
     require(rows.is_array()&&!rows.empty(),"empty-pilot");
     set<string> seen;
-    string details,sources="# Native trials\n\n[Home](../README.md) · [Autonomy protocol](../docs/autonomy.md) · [Raw counters](native.json) · [Kernels](KERNELS.md)\n\n"
+    string details,mechanics,sources="# Native trials\n\n[Home](../README.md) · [Autonomy protocol](../docs/autonomy.md) · [Raw counters](native.json) · [Kernels](KERNELS.md)\n\n"
         "## Development runs\n\nThese are diagnostic tasks on successive revisions of the C++20 loop. "
         "They include known examples, different tasks, and retries. They do not form a sample of new independent projects. "
         "Each run used a single local Qwen4 35B A3B endpoint with high effort. Only a separate evaluation after the attempt could approve delivery.\n\n";
     const map<string,string> known={{"c1","First native loop"},{"c2","Revised query preview and graceful resume"},
-        {"c3","Separate requirement review and recovery"},{"c4","Source diagnostics and contrast checks"}};
+        {"c3","Separate requirement review and recovery"},{"c4","Source diagnostics, contrast checks and the isolated C++ calculator"},
+        {"c7","Persistent scratch inspection and explicit discard on top of C4, search and data framing"}};
     set<string> builds;
     i64 complete=0,unclaimed=0,rejected=0;
     for(auto& row:rows){
@@ -27,7 +28,24 @@ void Report::pilots(const Json& data){
                 (stop=="freeze"||stop=="stalled"),"pilot-counters");
         const bool assurance=flag(row,"assurance");
         require(assurance||(num(row,"coverage")==0&&num(row,"recoveries")==0),"missing-assurance");
-        bool accepted=flag(row,"submitted")&&stop=="freeze"&&flag(row,"local")&&text(row,"review")=="pass"&&a==n&&
+        bool audit=a==n;
+        if(revision=="c4"||revision=="c7"){
+            for(auto key:{"frames","searches","computations","repeatable","unanswered","obligations","checks","cleared"})integer(row,key);
+            audit=boolean(row,"audit");
+            auto checks=num(row,"checks"),cleared=num(row,"cleared");
+            require(checks>0&&cleared<=checks&&(cleared==checks)==audit&&(!audit||a==n),"pilot-audit");
+            const auto& witness=text(row,"witness");
+            const auto& outcome=text(row,"forecast");
+            require(witness.empty()||(word(witness)&&(witness=="verified"||!audit)),"pilot-witness");
+            require(outcome.empty()||outcome=="agree"||outcome=="dispute"||outcome=="uncertain","pilot-forecast");
+            auto calc=num(row,"computations"),repeatable=num(row,"repeatable");
+            require(repeatable<=calc&&calc<=num(row,"calls")&&num(row,"frames")<=num(row,"calls")&&
+                    num(row,"coverage")==num(row,"obligations"),"pilot-usage");
+            mechanics+=table({titlecase(revision),titlecase(task),ratio(cleared,checks),witness.empty()?"—":witness,
+                outcome.empty()?"—":outcome,number(num(row,"coverage")),calc?ratio(repeatable,calc):"—",
+                number(num(row,"adoptions")),number(num(row,"recoveries")),number(num(row,"unanswered"))});
+        }
+        bool accepted=flag(row,"submitted")&&stop=="freeze"&&flag(row,"local")&&text(row,"review")=="pass"&&audit&&
             (!assurance||num(row,"coverage")>0);
         require(accepted==flag(row,"accepted"),"pilot-acceptance-mismatch");
         complete+=a==n;
@@ -48,6 +66,13 @@ void Report::pilots(const Json& data){
         "\nCalls, output tokens and invalid actions include workers. A team run enables delegation. A zero in Workers means that no worker acted. "
         "Resumed marks a deliberate interruption exercise. A later clean retry has a separate row.\n\n";
     for(auto& id:builds)sources+="* **"+titlecase(id)+"** "+known.at(id)+".\n";
+    if(!mechanics.empty())sources+=
+        "\n### Final checks and recovery\n\n"
+        "| Build | Task | Audit groups | Authored test | Prediction | Anchored requirements | Repeatable calculations | Adopted drafts | Recoveries | Lost requests |\n"
+        "|---|---|---:|---|---|---:|---:|---:|---:|---:|\n"+mechanics+
+        "\nAudit groups include any required regression test. Hidden counts above measure behavior only. "
+        "Repeatable calculations returned identical bytes in two isolated executions. Adopting a draft requires another explicit model decision. "
+        "A lost request had no durable response. Its output token count is unknown. These counters start with C4.\n";
     sources+=R"md(
 ## What failed
 
@@ -70,6 +95,18 @@ build/bin/proofloop work fresh-loom loom-2 8080 "$PIN" --team
 
 [Generator](loom.cpp) · [Independent test control](../tests/native/loom.cpp) · [Host loop](../src/native/engine.cpp) · [Recovery](../src/native/recovery.cpp)
 )md";
+    if(!select_rows(rows,"task","pagination").empty()){
+        sources+=R"md(
+### Isolated computation
+
+**Pagination** asks for the minimum penalty and the exact line breaks for 6,144 words. The request names the C++ tool explicitly. This tests whether the model can use the tool and deliver both outputs. It does not test tool discovery. The [generator](pagination.cpp) compares forward and backward dynamic programming against exhaustive short examples. Four faulty submissions pass the open checks and fail the audit.
+
+```sh
+build/pagination --write fresh-pages
+build/bin/proofloop work fresh-pages pages-1 8080 "$PIN" --assure
+```
+)md";
+    }
     save("bench/NATIVE.md",sources);
     front+="### Native development runs\n\n"+image+"(art/native.svg)\n\n"+headline+
         "\n\nThese runs cover diagnostics and retries on different builds. [Attempt log and setup](bench/NATIVE.md) · "

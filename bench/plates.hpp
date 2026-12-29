@@ -81,7 +81,7 @@ inline string task_plate(const Json& rows,i64 planned){
     const vector<std::pair<string,string>> stacks={{"swift","Swift"},{"kt","Kotlin"},{"rn","React Native"},{"js","JavaScript"},{"artifact","Structured data"}};
     const int total=int(rows.size())/2;
     require(total>0&&total<=planned,"empty-matched-sample");
-    Plate p(584,"Tasks accepted by stack on "+to_string(total)+" matched pairs");
+    Plate p(770,"Tasks accepted by stack and individual hidden checks on "+to_string(total)+" matched pairs");
     p.box(858,0,342,584,blue);p.box(858,0,342,584,"url(#dots)");
     p.cap(52,54,"01   /   PAIRED TRIALS",ice);
     p.label(51,119,53,"Tasks accepted",paper,900);
@@ -119,6 +119,25 @@ inline string task_plate(const Json& rows,i64 planned){
         p.box(904,top+78,238*ok/total,9,red);
     }
     p.chevrons(906,547,11,paper);
+    int base_ok=0,base_n=0,agent_ok=0,agent_n=0;
+    for(const auto& row:rows){
+        bool full=text(row,"arm")=="full";
+        (full?agent_ok:base_ok)+=int(num(row,"pass"));
+        (full?agent_n:base_n)+=int(num(row,"total"));
+    }
+    require(agent_n>0&&agent_n==base_n&&agent_ok<=agent_n&&base_ok<=base_n,"unmatched-hidden-count");
+    p.box(0,584,1200,186,paper);
+    p.cap(52,626,"FUNCTIONAL CHECKS    /    SAME PROJECTS",blue);
+    for(const auto& [y,label,hits,color]:{std::tuple{674,"Control",base_ok,ink},std::tuple{729,"Proofloop",agent_ok,blue}}){
+        p.label(51,y,26,label,ink);
+        p.box(225,y-19,415,19,"#ded2ba");
+        p.box(225,y-19,415*hits/agent_n,19,color);
+        p.label(798,y,27,number(hits)+"/"+number(agent_n),color,800,"end");
+    }
+    p.line(858,615,858,739,"#bcae96",2);
+    p.cap(906,634,"NET CHECKS",blue);
+    auto delta=agent_ok-base_ok;
+    p.label(902,723,74,(delta>0?"+":string())+to_string(delta),ink,900);
     return p.finish();
 }
 inline string field_plate(const Json& run,const string& headline){

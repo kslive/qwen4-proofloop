@@ -11,6 +11,7 @@ Json binding(const Project& project,const Options& options){
     require(options.parallelism>0,"invalid-parallelism");
     return {{"schema",3},{"model",model},{"synthetic",true},{"pin",options.pin},{"arm",options.arm},
         {"effort",options.effort},{"assisted",options.team},{"worker",options.worker},{"guided",options.guided},
+        {"reviewTools",options.review_tools&&options.assure&&options.guided&&!options.worker&&options.arm=="full"},
         {"assurance",options.assure&&!options.worker&&options.arm=="full"},{"forecastEnabled",options.forecast},{"compact",options.force_compact},{"parallelism",options.parallelism},
         {"spec",project.spec},{"contractId",project.brief.identity()},{"modelChecks",project.model_checks},
         {"required",project.required},{"finalChecks",project.final_checks}};
@@ -27,6 +28,7 @@ void ensure_bound(const Environment& env,const Project& project,const Options& o
     require(num(t,"calls")==i64(t.at("meter").size())&&t.at("context").size()==t.at("meter").size()+size_t(flag(t,"waiting")),"incomplete-call-record");
     verify_forecast(project,t);
     verify_coverage(project,t);
+    verify_inquiries(t);
 }
 Json validate_calls(const fs::path& directory,const Json& t){
     i64 tokens=0;
@@ -43,6 +45,7 @@ Json validate_calls(const fs::path& directory,const Json& t){
         const auto& mode=text(m,"action");
         const auto& raw=text(result,"text");
         require(text(t.at("context")[i],"action")==mode,"reply-mode-mismatch");
+        if(mode=="review"&&!flag(m,"invalid")&&flag(t,"reviewTools"))verify_inquiry_call(t,m,result);
         if(has(m,"dataFrame")){
             auto recovered=data_frame(mode,raw);
             require(flag(t,"guided")&&!flag(t,"worker")&&text(result,"finish")=="stop"&&
@@ -79,7 +82,14 @@ void remember(Json& t,const string& mode,const string& answer,const string& mess
             if(pivot||control)transition["switched"]=true;
         }else t["transitions"][key]={{"switched",pivot}};
     }
-    const auto sig=fingerprint(Json::array({mode=="explore"?"pre":"active",after,message,
+    // Two distinct read-only observations can have the same generic log
+    // message. Only a genuinely new observed result advances the loop.
+    string observation;
+    if(mode=="review"&&!field(t,"inquiries").empty()){
+        const auto& item=t.at("inquiries").back();
+        if(num(item,"call")==num(t,"calls"))observation=text(item,"result");
+    }
+    const auto sig=fingerprint(Json::array({mode=="explore"?"pre":"active",after,message,observation,
         pick(field(t,"tests"),{"pass","note","checks"}),pick(t,{"updated","seen","excerpt","planOK","forecastRequired"}),
         pick(field(t,"review"),{"hash","verdict"}),field(field(t,"reconsider"),"hash")}));
     const auto response=sha(answer);
@@ -111,7 +121,7 @@ Json initial(const Project& project,const Options& options){
     t["files"]=project.brief.files;t["hash"]=fingerprint(project.brief.files);t["updated"]=project.brief.update.empty();
     for(auto key:{"pendingRun","submitted","waiting","planOK","stalled","loop","frozen","forecastRequired"})t[key]=false;
     for(auto key:{"calls","tokens","spent","edits","testRuns","formatErrors","abandoned","compactions"})t[key]=0;
-    for(auto key:{"meter","context","events","drafts","seen","focus","recall","revisions","restores","computations","experiments","batches","investigated","recoveries","history"})t[key]=arr();
+    for(auto key:{"meter","context","events","drafts","seen","focus","recall","revisions","restores","computations","experiments","inquiries","batches","investigated","recoveries","history"})t[key]=arr();
     t["transitions"]=obj();t["summary"]="";
     return t;
 }
@@ -220,7 +230,7 @@ void Turn::tick(const string& mode){
     }
     if(!flag(t,"updated")){
         t["updated"]=true;t["submitted"]=false;t["pendingRun"]=false;
-        for(auto key:{"tests","review","forecast","forecastPlan","candidate","coverage"})t.erase(key);
+        for(auto key:{"tests","review","forecast","forecastPlan","candidate","trialView","coverage"})t.erase(key);
         t["forecastRequired"]=false;
         message+=" A clarification arrived. Reassess the complete task.";
     }
@@ -269,7 +279,10 @@ Json play(const Environment& env,const Project& project,const fs::path& path,con
     for(;;){
         if(has(t,"repairSearch")){
             if(!opts.can_start())return t;
-            turn.tick(turn.branch_mode());
+            auto action=turn.branch_mode();
+            if(action=="isolate"){
+                turn.isolate();turn.save();opts.on_event(stats(t));
+            }else turn.tick(action);
             continue;
         }
         if(flag(t,"pendingRun")){
@@ -328,6 +341,8 @@ Json grade(const Environment& env,const Project& project,const fs::path& path,co
     result["recoveries"]=t.at("recoveries").size();
     result["dataFrames"]=frame_count(t);
     result["searches"]=field(t,"searches").size();
+    result["sourceProbes"]=num(stats(t),"sourceProbes");
+    result["inquiries"]=field(t,"inquiries").size();
     result["assurance"]=flag(t,"assurance");
     if(has(t,"coverage"))result["evidence"]=pick(t.at("coverage"),{"covered","required","decision"});
     result["firstHash"]=text(field(t,"first"),"hash");

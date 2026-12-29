@@ -43,7 +43,7 @@ On **Estuary**, the coordinator assigned two modules to subagents. The first mer
 
 ## Results
 
-[Fixed baseline](bench/RESULTS.md) · [Native attempts](bench/NATIVE.md) · [Field tests](bench/FIELD.md) · [Prediction](bench/PREDICTION.md) · [Microbenchmarks](bench/KERNELS.md) · [Earlier studies](bench/ARCHIVE.md)
+[Fixed baseline](bench/RESULTS.md) · [Native attempts](bench/NATIVE.md) · [Field tests](bench/FIELD.md) · [Prediction](bench/PREDICTION.md) · [Recovery](bench/CONTINUATIONS.md) · [Microbenchmarks](bench/KERNELS.md) · [Earlier studies](bench/ARCHIVE.md)
 
 Every chart below comes from the same checked input as its table. The fixed baseline predates the C++ port. [Input language and revisions](docs/method.md#input-language-and-revision)
 
@@ -51,16 +51,16 @@ Every chart below comes from the same checked input as its table. The fixed base
 
 ### Fixed baseline study
 
-**8 of 20 projects scored.** Proofloop passed **6 / 8** and control passed **6 / 8**. Both passed 5. Only Proofloop passed 1, only control passed 1, and neither passed 1. These are interim results.
+**12 of 20 projects scored.** Proofloop passed **9 / 12** and control passed **9 / 12**. Both passed 8. Only Proofloop passed 1, only control passed 1, and neither passed 2. These are interim results.
 
-![Accepted projects by stack on 8 matched pairs](art/quality.svg)
+![Accepted projects by stack and functional checks on 12 matched pairs](art/quality.svg)
 
 | Cohort | Pairs scored | Control passes | Proofloop passes | Held-out checks per arm |
 |---|---:|---:|---:|---:|
-| Main | 8 / 12 | 6 | 6 | 234 |
+| Main | 12 / 12 | 9 | 9 | 352 |
 | Holdout | 0 / 8 | — | — | — |
 
-Across all functional checks, the control passed **198/234** and Proofloop passed **234/234**. A whole task also needs a successful submission and every required check. These pairs use the original frozen build. Later changes have separate evaluations. [Scorecard](bench/RESULTS.md) · [Method](docs/method.md) · [Data](bench/results.json)
+Across all functional checks, the control passed **284/352** and Proofloop passed **328/352**. A whole task also needs a successful submission and every required check. These pairs use the original frozen build. Later changes have separate evaluations. [Scorecard](bench/RESULTS.md) · [Method](docs/method.md) · [Data](bench/results.json)
 
 ### Native development runs
 
@@ -91,6 +91,12 @@ The coordinator used subagents on 0 of 6 team attempts.
 | C2 · Prior failures | 1/2 | 0/2 | 0/2 | 53/53 | 53/53 |
 
 The predict arm derives an answer in a fresh context before review. Cases that never reached that stage remain in the denominator.
+
+### Recovery diagnostics
+
+[Recovery diagram and attempt log](bench/CONTINUATIONS.md) · [Counters](bench/continuations.json)
+
+Qwen4 made **17 fresh calls** after the saved actions. **0 / 3** continuations passed the full audit. These diagnostics are excluded from the autonomous results.
 
 <!-- metrics:end -->
 

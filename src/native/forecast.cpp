@@ -113,6 +113,7 @@ void Turn::assess_review(const Json& op){
     auto review=op;
     if(cited)review["resolvedSource"]=resolved;
     review["recorded"]=true;review["grounded"]=cited;
+    if(flag(t,"reviewTools"))review["inquiries"]=inquiry_receipts(t);
     review["forecast"]=text(forecast,"receipt");review["spec"]=project.spec;review["hash"]=text(t,"hash");
     t.erase("coverage");
     t["review"]=review;

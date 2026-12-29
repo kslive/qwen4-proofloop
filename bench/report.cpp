@@ -45,6 +45,7 @@ void Report::run(bool check){
         pilots(read_json("bench/native.json"));
         fields(read_json("bench/field.json"));
         prediction(read_json("bench/prediction.json"));
+        continuations(read_json("bench/continuations.json"));
         kernels(read_json("bench/prefix.json"));
         const auto doc=read_file("README.md");
         const string begin="<!-- metrics:start -->",end="<!-- metrics:end -->";

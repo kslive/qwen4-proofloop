@@ -121,6 +121,10 @@ The example requires a file named `data/rows.txt` in the manifest. To try an edi
 
 Inspect a proposal with `{"inspect":"trial-id"}` and apply it with `{"adopt":"trial-id"}`. Use the actual ID in the response. A different project, clarification, edited file or altered proposal invalidates the ID. Adoption triggers fresh verification. The tool has no shell or delivery action. Disable it at configure time with `-DPROOFLOOP_COMPUTE=OFF`.
 
+The author can read a longer proposal in pages. Pass the next byte offset from the response, for example `{"inspect":"trial-id","start":12000}`. Offsets inside a UTF-8 character snap to its beginning. The prompt carries the next valid offset across restarts and history compaction. A fresh reviewer never receives the scratch file.
+
+Use `{"discardTrial":"trial-id"}` to drop a proposal. Inspection, rejection and adoption each require a separate action. The `pendingTrial` field in progress reports shows open check counts and the last page range without exposing any edit text. Current checks and scratch checks stay separate.
+
 ### When a repair breaks another check
 
 The guided loop keeps the identities of passing and failing open checks with each verified revision. For stable groups of examples it tracks individual outcomes. A test written by the model can change with a patch, so it has no stable example number. The controller can flag a loss even at the same total score.
@@ -128,6 +132,14 @@ The guided loop keeps the identities of passing and failing open checks with eac
 If the current revision fails, the agent can inspect a previous version with `{"compare":"R1"}`. The host reads a checked frame from its local journal, validates the chain through the present head and shows the first differing fragment per file. It never gives the model the database or any hidden results.
 
 The action `{"restore":{"from":"R1","paths":["out/time.json"]}}` restores only the named files. The ordinary edit validator checks the complete group before writing. A successful restore keeps newer changes elsewhere, invalidates the previous review and runs fresh checks. This is a new revision. History and the original source directory stay intact.
+
+### When two attempted repairs stall
+
+With `--assure`, a failed code repair can reach [source isolation](../src/native/isolation.cpp). The runner compares the current implementation with the original writable source. It pairs unique lines using shared names and neighboring lines. It tries one original statement at a time on a copy. In a multiple-file rewrite it can also try restoring a single file. Input files, expected outputs and the separately authored regression test stay untouched.
+
+Each attempt saves its result to the journal. `progress` reports `sourceProbes` separately from model calls and shows `isolating.tried` and `isolating.total` during the search. If the process stops, the next run verifies the same plan and continues at the first unrecorded check.
+
+A candidate must fix at least one named result, retain all previous passes and keep the original checks identifiable. An independent Qwen4 context must see the complete proposal and explicitly choose it. The runner repeats the visible checks before applying the change. The normal review, submission and independent audit are still required. A useful restoration can still remove intended behavior, so the reviewer must consider the full request.
 
 ## Scope of the evidence
 

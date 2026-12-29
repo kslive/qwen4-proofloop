@@ -4,14 +4,16 @@
 
 ## Paired tasks
 
-**8 of 20 projects scored.** Proofloop passed **6 / 8** and control passed **6 / 8**. Both passed 5. Only Proofloop passed 1, only control passed 1, and neither passed 1. These are interim results.
+**12 of 20 projects scored.** Proofloop passed **9 / 12** and control passed **9 / 12**. Both passed 8. Only Proofloop passed 1, only control passed 1, and neither passed 2. These are interim results.
+
+![Complete tasks and functional checks](../art/quality.svg)
 
 | Cohort | Pairs scored | Control passes | Proofloop passes | Held-out checks per arm |
 |---|---:|---:|---:|---:|
-| Main | 8 / 12 | 6 | 6 | 234 |
+| Main | 12 / 12 | 9 | 9 | 352 |
 | Holdout | 0 / 8 | — | — | — |
 
-Across all functional checks, the control passed **198/234** and Proofloop passed **234/234**. A whole task also needs a successful submission and every required check.
+Across all functional checks, the control passed **284/352** and Proofloop passed **328/352**. A whole task also needs a successful submission and every required check.
 
 | Project | Arm | Accepted | First hidden | Final hidden | Submitted | Local | Review | Edits | Calls | Output tokens |
 |---|---|---|---:|---:|---|---|---|---:|---:|---:|
@@ -31,11 +33,19 @@ Across all functional checks, the control passed **198/234** and Proofloop passe
 | [lantern](../fixtures/lantern.json) | full | Fail | 0/25 | 25/25 | Yes | Pass | pass | 3 | 15 | 272,231 |
 | [panorama](../fixtures/panorama.json) | control | Fail | 0/36 | 0/36 | Yes | Pass | — | 2 | 4 | 36,214 |
 | [panorama](../fixtures/panorama.json) | full | Pass | 36/36 | 36/36 | Yes | Pass | pass | 1 | 5 | 28,464 |
+| [sundial](../fixtures/sundial.json) | control | Pass | 28/28 | 28/28 | Yes | Pass | — | 1 | 3 | 21,433 |
+| [sundial](../fixtures/sundial.json) | full | Pass | 28/28 | 28/28 | Yes | Pass | pass | 2 | 8 | 70,185 |
+| [harbor](../fixtures/harbor.json) | control | Fail | 0/32 | 0/32 | No | Fail | — | 1 | 5 | 25,004 |
+| [harbor](../fixtures/harbor.json) | full | Fail | 8/32 | 8/32 | Yes | Pass | pass | 1 | 5 | 32,510 |
+| [pollen](../fixtures/pollen.json) | control | Pass | 24/24 | 24/24 | Yes | Pass | — | 2 | 4 | 25,082 |
+| [pollen](../fixtures/pollen.json) | full | Pass | 24/24 | 24/24 | Yes | Pass | pass | 1 | 5 | 57,166 |
+| [switchyard](../fixtures/switchyard.json) | control | Pass | 13/34 | 34/34 | Yes | Pass | — | 2 | 5 | 31,127 |
+| [switchyard](../fixtures/switchyard.json) | full | Pass | 34/34 | 34/34 | Yes | Pass | pass | 1 | 10 | 112,115 |
 
 | Arm | Accepted | Hidden checks | Rejected after claiming done | Stalled | Format errors | Interrupted calls | Model time |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| control | 6 / 8 | 198 / 234 | 2 | 0 | 1 | 3 | 65.3 min |
-| full | 6 / 8 | 234 / 234 | 1 | 1 | 4 | 1 | 106.1 min |
+| control | 9 / 12 | 284 / 352 | 2 | 1 | 1 | 3 | 78.8 min |
+| full | 9 / 12 | 328 / 352 | 2 | 1 | 7 | 3 | 142.2 min |
 
 ### Why submissions fell short
 
@@ -45,6 +55,8 @@ Across all functional checks, the control passed **198/234** and Proofloop passe
 | [atlas](../fixtures/atlas.json) | full | 28/28 | no progress after changing strategy, no final submission, open checks failed, authored regression failed independent validation |
 | [lantern](../fixtures/lantern.json) | full | 25/25 | authored regression failed independent validation |
 | [panorama](../fixtures/panorama.json) | control | 0/36 | held-out behavior failed |
+| [harbor](../fixtures/harbor.json) | control | 0/32 | no progress after changing strategy, no final submission, open checks failed, held-out behavior failed, authored regression failed independent validation |
+| [harbor](../fixtures/harbor.json) | full | 8/32 | held-out behavior failed, authored regression failed independent validation |
 
 “First hidden” grades the first edited tree after freezing the entire block. “Final hidden” measures functional correctness. A task may still fail because the solver supplied an invalid regression test or never submitted the work. Neither arm sees hidden scores during a trial.
 

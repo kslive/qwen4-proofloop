@@ -100,7 +100,7 @@ string Turn::commit(Json files,bool run,const string& description){
     t["files"]=std::move(files);t["hash"]=revision;t["editPaths"]=modified;
     t["submitted"]=false;t["summary"]="";t["edits"]=num(t,"edits")+1;
     t["pendingRun"]=run||options.arm=="full";t["forecastRequired"]=false;
-    for(const string key:{"review","reconsider","candidate","coverage","forecast","forecastPlan","problem","tests","lookup","excerpt"})
+    for(const string key:{"review","reconsider","candidate","trialView","coverage","forecast","forecastPlan","problem","tests","lookup","excerpt"})
         t.erase(key);
     t["stalled"]=false;t["loop"]=false;
     if(!has(t,"first"))t["first"]=Json{{"hash",revision},{"files",t.at("files")},{"calls",num(t,"calls")}};
@@ -164,19 +164,33 @@ string Turn::calculate(const Json& op){
 }
 string Turn::experiment(const Json& op){
     auto& t=state;
-    require(options.guided&&!options.worker&&op.size()==1,"trial-or-adopt-must-stand-alone");
-    if(has(op,"adopt")||has(op,"inspect")){
+    const bool page=has(op,"inspect")&&only(op,{"inspect","start"});
+    require(options.guided&&!options.worker&&(op.size()==1||page),"trial-or-adopt-must-stand-alone");
+    if(has(op,"adopt")||has(op,"inspect")||has(op,"discardTrial")){
         const auto& old=field(t,"candidate");
-        require(old.is_object()&&text(old,"id")==text(op,has(op,"adopt")?"adopt":"inspect")&&text(old,"base")==text(t,"hash")&&
+        require(old.is_object()&&text(old,"id")==text(op,has(op,"adopt")?"adopt":has(op,"discardTrial")?"discardTrial":"inspect")&&text(old,"base")==text(t,"hash")&&
             text(old,"spec")==project.spec&&flag(old,"updated")==flag(t,"updated"),"stale-or-unknown-trial");
         auto next=changes(old.at("edits"),t.at("files"));
         require(fingerprint(next)==text(old,"after"),"trial-changed");
         auto identity=old;identity.erase("id");
         require(fingerprint(identity)==text(old,"id"),"trial-changed");
+        if(has(op,"discardTrial")){
+            t.erase("trialView");t.erase("candidate");t.erase("excerpt");t["submitted"]=false;
+            return "Discarded the scratch trial. The current files are unchanged.";
+        }
         if(has(op,"inspect")){
-            auto body=display_excerpt(old.at("edits").dump(),0);
-            t["excerpt"]=body;t["submitted"]=false;
-            return "Candidate edits only, current files unchanged. "+body;
+            require(!has(op,"start")||(op.at("start").is_number_integer()&&num(op,"start",-1)>=0),"invalid-trial-page");
+            const auto body=old.at("edits").dump();
+            auto start=size_t(num(op,"start",0));
+            require(start<body.size(),"offset-exceeds-length");
+            while(start>0&&(static_cast<unsigned char>(body[start])&192)==128)--start;
+            const auto part=clip(string_view(body).substr(start),12000);
+            auto view=Json{{"id",old.at("id")},{"start",start},{"end",start+part.size()},{"total",body.size()}};
+            const bool duplicate=same(view,field(t,"trialView"));
+            t["trialView"]=std::move(view);
+            const string page_text=display_excerpt(body,start);
+            t["excerpt"]=page_text;t["submitted"]=false;
+            return string(duplicate?"Already inspected this page. ":"")+"Candidate edits only, current files unchanged. "+page_text;
         }
         auto id=text(old,"id");
         auto result=commit(std::move(next),true,"Adopted a checked trial.");
@@ -194,13 +208,15 @@ string Turn::experiment(const Json& op){
     Json data={{"base",text(t,"hash")},{"spec",project.spec},{"updated",flag(t,"updated")},{"after",after},
         {"edits",field(trial,"changes")},{"inputs",fingerprint(field(trial,"inputs"))}};
     if(flag(trial,"contrast"))data["contrast"]=true;
-    auto id=fingerprint(data);data["id"]=id;
-    Json evidence={{"id",id}};
+    Json evidence=obj();
     if(edit){
         auto result=project.evaluate(env,next);
         require(text(result,"hash")==after&&text(result,"spec")==project.spec&&flag(result,"sealed"),"trial-receipt");
         evidence["open"]=pick(result,{"passed","count","pass","note"});
+        data["open"]=pick(result,{"passed","count","pass"});
     }
+    const auto id=fingerprint(data);data["id"]=id;
+    evidence["id"]=id;
     if(probe){
         const auto& inputs=trial.at("inputs");
         auto observed=project.probe(env,next,inputs);
@@ -210,7 +226,7 @@ string Turn::experiment(const Json& op){
         }
         evidence["observed"]=std::move(observed);
     }
-    if(edit)t["candidate"]=std::move(data);
+    if(edit){t["candidate"]=std::move(data);t.erase("trialView");}
     t["experiments"].push_back({{"id",id},{"checked",edit},{"probe",probe},{"evidence",fingerprint(evidence)}});
     t["submitted"]=false;t["excerpt"]=display_excerpt(evidence.dump(),0);
     return "Isolated trial. Current files unchanged. "+text(t,"excerpt");
@@ -232,6 +248,7 @@ string Turn::apply(const Json& op,const string& mode){
     if(mode=="coverage")return assess_coverage(op);
     if(mode=="forecast")return resolve_forecast(op);
     if(mode=="review"){
+        if(has(op,"check"))return inquire(op);
         assess_review(op);
         return "Independent review "+text(t["review"],"verdict")+". "+text(t["review"],"evidence");
     }
@@ -247,7 +264,7 @@ string Turn::apply(const Json& op,const string& mode){
     }
     if(has(op,"compute"))return compute(op);
     if(has(op,"query"))return calculate(op);
-    if(has(op,"trial")||has(op,"adopt")||has(op,"inspect"))return experiment(op);
+    if(has(op,"trial")||has(op,"adopt")||has(op,"inspect")||has(op,"discardTrial"))return experiment(op);
     if(has(op,"compare")||has(op,"restore"))return restore(op);
     require(only(op,{"read","find","changes","run","done","history","page","recall"}),"unsupported-action");
     require(!has(op,"run")||op.at("run").is_boolean(),"run-must-be-boolean");

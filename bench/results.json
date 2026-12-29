@@ -1480,6 +1480,467 @@
           "ms": 216130
         }
       ]
+    },
+    {
+      "label": "main-03",
+      "rows": [
+        {
+          "id": "sundial",
+          "arm": "control",
+          "group": "main",
+          "stack": "swift",
+          "first": {
+            "pass": 28,
+            "total": 28,
+            "legal": true,
+            "stage": "test",
+            "calls": 2
+          },
+          "accepted": true,
+          "ready": true,
+          "claimed": true,
+          "closed": true,
+          "functional": true,
+          "legal": true,
+          "pass": 28,
+          "total": 28,
+          "calls": 3,
+          "tokens": 21433,
+          "tests": 1,
+          "edits": 1,
+          "input": 5004,
+          "modelMs": 161069,
+          "protocolErrors": 0,
+          "compactions": 0,
+          "stop": "freeze",
+          "interruptions": 0,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": null,
+          "roles": {
+            "author": {
+              "calls": 3,
+              "tokens": 21433,
+              "ms": 161069
+            }
+          },
+          "cacheRead": 1392,
+          "cacheReported": 3,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 21671,
+          "ms": 177111
+        },
+        {
+          "id": "sundial",
+          "arm": "full",
+          "group": "main",
+          "stack": "swift",
+          "first": {
+            "pass": 28,
+            "total": 28,
+            "legal": false,
+            "stage": "test",
+            "calls": 3
+          },
+          "accepted": true,
+          "ready": true,
+          "claimed": true,
+          "closed": true,
+          "functional": true,
+          "legal": true,
+          "pass": 28,
+          "total": 28,
+          "calls": 8,
+          "tokens": 70185,
+          "tests": 2,
+          "edits": 2,
+          "input": 20856,
+          "modelMs": 546436,
+          "protocolErrors": 0,
+          "compactions": 0,
+          "stop": "freeze",
+          "interruptions": 0,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": "pass",
+          "roles": {
+            "author": {
+              "calls": 6,
+              "tokens": 46779,
+              "ms": 367656
+            },
+            "designer": {
+              "calls": 1,
+              "tokens": 5903,
+              "ms": 47195
+            },
+            "check": {
+              "calls": 1,
+              "tokens": 17503,
+              "ms": 131585
+            }
+          },
+          "cacheRead": 7276,
+          "cacheReported": 8,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 22855,
+          "ms": 579348
+        },
+        {
+          "id": "harbor",
+          "arm": "control",
+          "group": "main",
+          "stack": "kt",
+          "first": {
+            "pass": 0,
+            "total": 32,
+            "legal": false,
+            "stage": "test",
+            "calls": 2
+          },
+          "accepted": false,
+          "ready": false,
+          "claimed": false,
+          "closed": false,
+          "functional": false,
+          "legal": false,
+          "pass": 0,
+          "total": 32,
+          "calls": 5,
+          "tokens": 25004,
+          "tests": 1,
+          "edits": 1,
+          "input": 11579,
+          "modelMs": 199440,
+          "protocolErrors": 0,
+          "compactions": 0,
+          "stop": "stalled",
+          "interruptions": 0,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": null,
+          "roles": {
+            "author": {
+              "calls": 5,
+              "tokens": 25004,
+              "ms": 199440
+            }
+          },
+          "cacheRead": 4640,
+          "cacheReported": 5,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 3284,
+          "ms": 201760
+        },
+        {
+          "id": "harbor",
+          "arm": "full",
+          "group": "main",
+          "stack": "kt",
+          "first": {
+            "pass": 8,
+            "total": 32,
+            "legal": false,
+            "stage": "test",
+            "calls": 3
+          },
+          "accepted": false,
+          "ready": true,
+          "claimed": true,
+          "closed": true,
+          "functional": false,
+          "legal": false,
+          "pass": 8,
+          "total": 32,
+          "calls": 5,
+          "tokens": 32510,
+          "tests": 1,
+          "edits": 1,
+          "input": 10672,
+          "modelMs": 259531,
+          "protocolErrors": 0,
+          "compactions": 0,
+          "stop": "freeze",
+          "interruptions": 2,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": "pass",
+          "roles": {
+            "author": {
+              "calls": 3,
+              "tokens": 9917,
+              "ms": 73767
+            },
+            "designer": {
+              "calls": 1,
+              "tokens": 3532,
+              "ms": 31579
+            },
+            "check": {
+              "calls": 1,
+              "tokens": 19061,
+              "ms": 154185
+            }
+          },
+          "cacheRead": 750,
+          "cacheReported": 5,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 2919,
+          "ms": 261529
+        },
+        {
+          "id": "pollen",
+          "arm": "control",
+          "group": "main",
+          "stack": "rn",
+          "first": {
+            "pass": 24,
+            "total": 24,
+            "legal": false,
+            "stage": "test",
+            "calls": 2
+          },
+          "accepted": true,
+          "ready": true,
+          "claimed": true,
+          "closed": true,
+          "functional": true,
+          "legal": true,
+          "pass": 24,
+          "total": 24,
+          "calls": 4,
+          "tokens": 25082,
+          "tests": 2,
+          "edits": 2,
+          "input": 11643,
+          "modelMs": 194058,
+          "protocolErrors": 0,
+          "compactions": 0,
+          "stop": "freeze",
+          "interruptions": 0,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": null,
+          "roles": {
+            "author": {
+              "calls": 4,
+              "tokens": 25082,
+              "ms": 194058
+            }
+          },
+          "cacheRead": 3072,
+          "cacheReported": 4,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 2272,
+          "ms": 198823
+        },
+        {
+          "id": "pollen",
+          "arm": "full",
+          "group": "main",
+          "stack": "rn",
+          "first": {
+            "pass": 24,
+            "total": 24,
+            "legal": true,
+            "stage": "test",
+            "calls": 3
+          },
+          "accepted": true,
+          "ready": true,
+          "claimed": true,
+          "closed": true,
+          "functional": true,
+          "legal": true,
+          "pass": 24,
+          "total": 24,
+          "calls": 5,
+          "tokens": 57166,
+          "tests": 1,
+          "edits": 1,
+          "input": 13539,
+          "modelMs": 467296,
+          "protocolErrors": 0,
+          "compactions": 0,
+          "stop": "freeze",
+          "interruptions": 0,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": "pass",
+          "roles": {
+            "author": {
+              "calls": 3,
+              "tokens": 34695,
+              "ms": 272077
+            },
+            "designer": {
+              "calls": 1,
+              "tokens": 6381,
+              "ms": 52896
+            },
+            "check": {
+              "calls": 1,
+              "tokens": 16090,
+              "ms": 142323
+            }
+          },
+          "cacheRead": 2048,
+          "cacheReported": 5,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 2281,
+          "ms": 468772
+        },
+        {
+          "id": "switchyard",
+          "arm": "control",
+          "group": "main",
+          "stack": "js",
+          "first": {
+            "pass": 13,
+            "total": 34,
+            "legal": false,
+            "stage": "test",
+            "calls": 2
+          },
+          "accepted": true,
+          "ready": true,
+          "claimed": true,
+          "closed": true,
+          "functional": true,
+          "legal": true,
+          "pass": 34,
+          "total": 34,
+          "calls": 5,
+          "tokens": 31127,
+          "tests": 2,
+          "edits": 2,
+          "input": 14968,
+          "modelMs": 254162,
+          "protocolErrors": 0,
+          "compactions": 0,
+          "stop": "freeze",
+          "interruptions": 0,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": null,
+          "roles": {
+            "author": {
+              "calls": 5,
+              "tokens": 31127,
+              "ms": 254162
+            }
+          },
+          "cacheRead": 3368,
+          "cacheReported": 5,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 104,
+          "ms": 254350
+        },
+        {
+          "id": "switchyard",
+          "arm": "full",
+          "group": "main",
+          "stack": "js",
+          "first": {
+            "pass": 34,
+            "total": 34,
+            "legal": true,
+            "stage": "test",
+            "calls": 6
+          },
+          "accepted": true,
+          "ready": true,
+          "claimed": true,
+          "closed": true,
+          "functional": true,
+          "legal": true,
+          "pass": 34,
+          "total": 34,
+          "calls": 10,
+          "tokens": 112115,
+          "tests": 1,
+          "edits": 1,
+          "input": 28875,
+          "modelMs": 890489,
+          "protocolErrors": 3,
+          "compactions": 0,
+          "stop": "freeze",
+          "interruptions": 0,
+          "interruptedStreams": 0,
+          "reviewDisputes": 0,
+          "stage": "test",
+          "review": "pass",
+          "roles": {
+            "author": {
+              "calls": 7,
+              "tokens": 69759,
+              "ms": 528609
+            },
+            "designer": {
+              "calls": 1,
+              "tokens": 6949,
+              "ms": 60964
+            },
+            "check": {
+              "calls": 2,
+              "tokens": 35407,
+              "ms": 300916
+            }
+          },
+          "cacheRead": 12795,
+          "cacheReported": 10,
+          "countCache": {
+            "hits": 0,
+            "misses": 0,
+            "failures": 0,
+            "evictions": 0
+          },
+          "auditMs": 94,
+          "ms": 890579
+        }
+      ]
     }
   ],
   "blind": [
