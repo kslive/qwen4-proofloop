@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "seed": 731138312,
+  "cohort": "c6",
+  "cases": [
+    {
+      "task": "marquee",
+      "decision": "",
+      "available": false,
+      "prompts": 5,
+      "scale": {
+        "shows": 118,
+        "edits": 555,
+        "rooms": 12
+      },
+      "valid": 1,
+      "hidden": 2,
+      "defects": 6,
+      "passedOpen": 6,
+      "distinguished": 4
+    },
+    {
+      "task": "cairn",
+      "decision": "agree",
+      "available": true,
+      "prompts": 3,
+      "predictionCorrect": 3,
+      "implementationCorrect": 3,
+      "missed": 0,
+      "falseAlarms": 0,
+      "caught": 0,
+      "scale": {
+        "commands": 4414,
+        "observations": 911
+      },
+      "valid": 1,
+      "hidden": 28,
+      "defects": 7,
+      "passedOpen": 6,
+      "distinguished": 5
+    }
+  ]
+}

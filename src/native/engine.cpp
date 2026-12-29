@@ -12,7 +12,7 @@ Json binding(const Project& project,const Options& options){
     require(!options.relations||(options.assure&&options.guided&&options.arm=="full"&&!options.worker),
         "relations-require-an-assured-parent");
     return {{"schema",3},{"model",model},{"synthetic",true},{"pin",options.pin},{"arm",options.arm},
-        {"effort",options.effort},{"assisted",options.team},{"worker",options.worker},{"guided",options.guided},
+        {"effort",options.effort},{"qwenSampling",options.qwen_sampling},{"assisted",options.team},{"worker",options.worker},{"guided",options.guided},
         {"relations",options.relations},{"reviewTools",options.review_tools&&options.assure&&options.guided&&!options.worker&&options.arm=="full"},
         {"assurance",options.assure&&!options.worker&&options.arm=="full"},{"forecastEnabled",options.forecast},{"compact",options.force_compact},{"parallelism",options.parallelism},
         {"spec",project.spec},{"contractId",project.brief.identity()},{"modelChecks",project.model_checks},
@@ -48,6 +48,8 @@ Json validate_calls(const fs::path& directory,const Json& t){
         const auto& mode=text(m,"action");
         const auto& raw=text(result,"text");
         require(text(t.at("context")[i],"action")==mode,"reply-mode-mismatch");
+        if(mode=="decide")verify_scratch_call(t,m,t.at("context")[i],result);
+        else require(!has(m,"scratchChoice")&&!has(t.at("context")[i],"scratchChoice"),"unexpected-scratch-receipt");
         if(mode=="relations"&&!flag(m,"invalid"))verify_relation_call(t,m,result);
         const auto& review=field(t,"review");
         if(flag(t,"relations")&&num(review,"comparisonCall")==i64(i+1)){
@@ -161,9 +163,13 @@ void Turn::tick(const string& mode){
     const auto call=num(t,"calls")+1;
     const bool submitted=flag(t,"submitted");
     const auto file=directory/operation(t);
+    const bool deciding=mode=="decide";
+    const auto choice=deciding?scratch_decision():Json(nullptr);
+    if(deciding)require(choice.is_object(),"scratch-not-repeated");
     const auto q=question(mode);
     const auto ticket=fingerprint(q.request);
     Json card=q.receipt;
+    if(deciding)card["scratchChoice"]=choice;
     card["action"]=mode;card["call"]=call;card["request"]=ticket;
     if(flag(t,"waiting")){
         require(!t.at("context").empty()&&same(t.at("context").back(),card),"prompt-replay-diverged");
@@ -197,13 +203,13 @@ void Turn::tick(const string& mode){
         try{
             try{op=action(answer);}
             catch(const Error& ex){
-                if(!options.guided||options.worker||string_view(ex.what())!="return-one-json-action")throw;
+                if(deciding||!options.guided||options.worker||string_view(ex.what())!="return-one-json-action")throw;
                 frame=data_frame(mode,answer);
                 if(!frame)throw;
                 op=frame->value;
             }
             if(has(op,"delegate")){
-                require(!branching&&options.team&&!options.worker&&flag(t,"planOK")&&flag(t,"updated")&&
+                require(!deciding&&!branching&&options.team&&!options.worker&&flag(t,"planOK")&&flag(t,"updated")&&
                     mode!="relations"&&mode!="review"&&mode!="forecast"&&mode!="design"&&mode!="coverage"&&exactly(op,{"delegate"}),"delegation-not-available-here");
             }
         }catch(const Error& e){
@@ -236,7 +242,7 @@ void Turn::tick(const string& mode){
     }else if(!invalid&&!integrated){
         try{
             if(options.worker)require(only(op,{"done","changes","find","read","history","page","recall"}),"worker-scope");
-            message=branching?branch_action(op,mode):apply(op,mode);
+            message=deciding?select_scratch(op,choice):branching?branch_action(op,mode):apply(op,mode);
         }catch(const Error& e){invalid=true;reject(t,e.what(),message);}
     }
     if(!flag(t,"updated")){
@@ -251,6 +257,7 @@ void Turn::tick(const string& mode){
     meter["revision"]=before;meter["action"]=mode;meter["call"]=call;
     meter["invalid"]=invalid;meter["requestHash"]=ticket;meter["resultHash"]=fingerprint(reply);
     meter["outputBytes"]=answer.size();
+    if(deciding)meter["scratchChoice"]=choice;
     if(frame)meter["dataFrame"]=frame->receipt;
     t["meter"].push_back(std::move(meter));
     close_handoff(mode,invalid);
@@ -299,6 +306,11 @@ Json play(const Environment& env,const Project& project,const fs::path& path,con
         if(flag(t,"pendingRun")){
             require(!opts.worker,"worker-cannot-run-parent-checks");
             turn.test();turn.save();opts.on_event(stats(t));
+        }
+        // A scratch decision may change files but can never approve them.
+        if(turn.scratch_decision().is_object()){
+            if(!opts.can_start())return t;
+            turn.tick("decide");continue;
         }
         const auto next=state_gate(env,t,Json{{"investigate",turn.investigate()}});
         auto mode=text(next,"action");
@@ -362,7 +374,7 @@ Json grade(const Environment& env,const Project& project,const fs::path& path,co
     require(flag(hidden,"fresh")&&flag(hidden,"sealed"),"missing-independent-audit");
     project.unchanged();
     auto gate=state_gate(env,t,{{"frozen",true},{"audit",hidden}});
-    auto result=pick(t,{"spec","hash","model","pin","arm","effort","calls","tokens","spent","edits","testRuns","stop","submitted","formatErrors","compactions","build"});
+    auto result=pick(t,{"spec","hash","model","pin","arm","effort","qwenSampling","calls","tokens","spent","edits","testRuns","stop","submitted","formatErrors","compactions","build"});
     result["gate"]=gate;result["hidden"]=hidden;result["workers"]=workers;result["project"]=project.brief.id;
     result["allCalls"]=num(t,"calls")+num(workers,"calls");result["allTokens"]=num(t,"tokens")+num(workers,"tokens");
     result["local"]=flag(field(t,"tests"),"pass");result["review"]=text(field(t,"review"),"verdict");

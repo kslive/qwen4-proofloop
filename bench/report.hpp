@@ -45,6 +45,7 @@ struct Report {
         require(!files.contains(path),"duplicate-report-path");
         files[path]=trim(value)+"\n";
     }
+    void timing(const Json&);
     void paired(const Json&);
     void fields(const Json&);
     void pilots(const Json&);

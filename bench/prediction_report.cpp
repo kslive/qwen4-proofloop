@@ -135,6 +135,49 @@ build/bin/proofloop compare lantern second-look
 
 For new files, use [public inputs](../docs/projects.md#predict-an-answer-before-reading-the-work) and the `profile-work` and `compare-work` commands. The [calibration generator](questions/main.cpp) is compiled separately from the controller.
 )md";
+    if(pairs.size()==4){
+        auto audit=read_json("bench/probe-audit.json");
+        require(integer(audit,"format")==1&&text(audit,"cohort")=="c6"&&audit.at("cases").size()==2,"expected-blind-block");
+        const auto& samples=audit.at("cases");
+        const auto& editor=one(samples,"task","cairn");
+        const auto& schedule=one(samples,"task","marquee");
+        string report="## What the public questions caught\n\n"
+            "The two new projects were generated before any agent saw them. Both attempts on both projects were frozen before scoring. "
+            "One project reached the prediction stage. The other stopped earlier.\n\n"
+            "| Project | Hidden cases | Faulty controls | Passed open checks | Different probe answers | Correct forecasts |\n"
+            "|:--|--:|--:|--:|--:|--:|\n";
+        for(const auto& item:samples){
+            const auto& application=one(pairs,"task",text(item,"task"));
+            const auto& attempt=one(application.at("attempts"),"arm","forecast");
+            bool available=boolean(item,"available");
+            require(text(attempt,"outcome")==text(item,"decision")&&integer(item,"valid")==1&&
+                integer(item,"hidden")==integer(attempt,"total")&&integer(item,"prompts")>0&&
+                integer(item,"defects")>=integer(item,"passedOpen")&&integer(item,"passedOpen")>=integer(item,"distinguished")&&
+                available==(text(attempt,"outcome")=="agree"||text(attempt,"outcome")=="dispute"),"invalid-forecast-calibration");
+            if(available)require(integer(item,"predictionCorrect")<=integer(item,"prompts")&&
+                integer(item,"implementationCorrect")+integer(item,"missed")+integer(item,"caught")==integer(item,"prompts")&&
+                integer(item,"falseAlarms")<=integer(item,"implementationCorrect"),"invalid-probe-count");
+            report+=table({titlecase(text(item,"task")),number(num(item,"hidden")),number(num(item,"defects")),
+                number(num(item,"passedOpen")),number(num(item,"distinguished")),
+                available?ratio(num(item,"predictionCorrect"),num(item,"prompts")):"Not reached"});
+        }
+        require(!boolean(schedule,"available")&&num(editor,"predictionCorrect")==num(editor,"prompts")&&
+            text(editor,"decision")=="agree"&&num(editor,"falseAlarms")==0&&num(editor,"implementationCorrect")==num(editor,"prompts")&&
+            sum(one(pairs,"task","cairn").at("attempts"),"accepted")==2&&
+            !sum(one(pairs,"task","marquee").at("attempts"),"accepted"),"unexpected-outcome");
+        report+="\n**Cairn.** Both arms solved the editor task. The independent context predicted all "+
+            number(num(editor,"prompts"))+" outputs correctly after a cycle and a malformed reply. The oracle agreed with the predictions and the edited program. "
+            "The editor had "+number(num(editor.at("scale"),"commands"))+" operations in the separate audit.\n\n"
+            "**Marquee.** Neither arm applied the schedule to the working files. Repeated scratch versions passed the visible checks. "
+            "No forecast was made and both attempts failed. The workload contained "+number(num(schedule.at("scale"),"shows"))+
+            " shows and "+number(num(schedule.at("scale"),"edits"))+" amendments.\n\n"
+            "In calibration, public probes separated **"+fraction(sum(samples,"distinguished"),sum(samples,"passedOpen"))+
+            "** of the faulty controls that passed open checks from the reference. These counts measure the sensitivity of the chosen inputs. The model forecasts are evaluated separately. "
+            "There was no gain in tasks delivered in this block. [Audit counters](probe-audit.json)\n\n"
+            "To regenerate the calibration with the optional toolchains, use `build/questions --write new-cases "+
+            std::to_string(integer(audit,"seed"))+" --programs`. The command regenerates the tasks. Model replies can vary.\n\n";
+        page.insert(page.find("## Repeat a comparison"),report);
+    }
     save("bench/PREDICTION.md",page);
     save("art/prediction.svg",graph(pairs));
     front+="### Independent prediction\n\n[Stage diagram and attempt log](bench/PREDICTION.md) · [Raw counters](bench/prediction.json)\n\n"

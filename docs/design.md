@@ -101,3 +101,9 @@ A reviewer can ask for a [trace](../src/native/trace.cpp) over a complete, order
 The observation records where the two programs first differ on the page, the intervals where they return different outputs and the difference at the end. Intermediate differences can disappear and return. A page may cover only part of the sequence. A reviewer can request the next page without changing the full input. There is no assumption that a difference is a defect. The reviewer must reason from the public instructions and check the end state.
 
 The [diagnostic replay](../bench/CONTINUATIONS.md#the-cost-of-stopping-early) uses references only after the attempts have ended. During a task, neither the trace nor a model context can access these answers. A prefix cannot replace the authored regression case or clear an obligation.
+
+## Deciding on a repeated patch
+
+In a guided author turn, two scratch experiments may produce exactly the same patch, passing check counts and observations without changing the working files. The [decision step](../src/native/decision.cpp) presents the public request, the actual files and the proposed replacements in a fresh context. The author can apply the patch, discard it or defer the choice. This path is unavailable to workers and cannot call another agent, submit a result or waive a check.
+
+A decision is bound to the task, starting revision and proposed revision. Each such transition gets at most one focused decision. Identical read-only results, different observations, failed trials and an already verified working copy do not trigger it. Applying the patch requires the author's explicit choice. It invalidates former checks and opens the usual validation path. If an interruption occurs, the journal binds a saved choice to its exact request. See the [restart and rejection controls](../tests/native/decision.cpp), including a candidate that passes every visible check and still fails the independent audit.

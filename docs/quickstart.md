@@ -58,13 +58,30 @@ build/bin/proofloop status folio team
 
 A standalone `solve` freezes its project and immediately applies the external audit. Read the final `accepted` and `reason` fields. An orderly process exit can also mean a rejected candidate. With `--team`, a model can request any number of disjoint assignments. Add `--jobs=1` to serialize execution even on a server with several slots. The coordinator uses the same server and waits for proposals before resuming. See [subagent isolation](delegation.md).
 
-For a complete task starting from a manifest, use `work` instead of `solve`. Append `--assure` as the **last** flag to request a separate coverage review plus a fresh strategy after a stall. A successful single run exports the checked files. The final JSON records the decision. An orderly refusal to deliver a standalone result exits with code 3. The [brief-only path](brief.md) requires independent verification before delivery.
+For a complete task starting from a manifest, use `work` instead of `solve`. Append `--assure` after the team options to request a separate coverage review plus a fresh strategy after a stall. A successful single run exports the checked files. The final JSON records the decision. An orderly refusal to deliver a standalone result exits with code 3. The [brief-only path](brief.md) requires independent verification before delivery.
 
 ```sh
 build/bin/proofloop inspect examples/buoys
 build/bin/proofloop work examples/buoys verified 8080 "$PIN" --team --jobs=1 --assure
 build/bin/proofloop progress examples/buoys verified
 ```
+
+### Keep the model fixed and vary generation
+
+The standalone `work`, `solve` and `brief` commands accept two optional flags at the end of the command. Use a fresh run name for each comparison. The defaults are `--effort=high --sampling=greedy`. Explicit options apply to the coordinator and every delegated call. Resume a run with the original options.
+
+```sh
+build/bin/proofloop work examples/buoys sampled 8080 "$PIN" --assure --sampling=qwen
+build/bin/proofloop work examples/buoys deeper 8080 "$PIN" --assure --sampling=qwen --effort=xhigh
+```
+
+| Request | Temperature | Top p | Top k | Min p | Presence penalty | Repeat penalty |
+|:--|--:|--:|--:|--:|--:|--:|
+| Greedy | 0 | 1 | Server | Server | Server | Server |
+| Qwen with low, high or xhigh effort | 1 | 0.95 | 20 | 0 | 0 | 1 |
+| Qwen with effort off | 0.7 | 0.8 | 20 | 0 | 1.5 | 1 |
+
+Confirm the effective settings on your server before attributing a change to sampling or effort. These values describe the request. A backend can ignore unsupported options. The locked comparisons below reject these flags to protect the original controls. See the [experiment design](research.md#what-could-close-the-gap-to-a-stronger-agent).
 
 ## Compare two policies
 

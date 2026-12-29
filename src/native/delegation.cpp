@@ -10,7 +10,7 @@ Json request(const Project& p,const Json& files,const Json& jobs,i64 call){
 }
 Options worker_options(const Json& t){
     Options o;
-    o.pin=text(t,"pin");o.arm="control";o.effort=text(t,"effort");
+    o.pin=text(t,"pin");o.arm="control";o.effort=text(t,"effort");o.qwen_sampling=flag(t,"qwenSampling");
     o.forecast=false;o.worker=true;o.guided=false;o.force_compact=flag(t,"compact");
     return o;
 }

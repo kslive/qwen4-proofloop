@@ -121,5 +121,6 @@ void Report::paired(const Json& data){
     for(const auto& c:catalog)body+=table({link(text(c,"id")),text(c,"set"),text(c,"stack"),number(num(c,"initial")),
         number(num(c,"reference")),number(num(c,"held"))});
     save("bench/RESULTS.md",body);
+    timing(primary);
 }
 } // namespace report

@@ -27,6 +27,7 @@ struct Inference {
 Inference local_client(const Environment&,const string& route,bool team);
 struct Options {
     string pin,arm="full",effort="high";
+    bool qwen_sampling=false;
     bool team=false,guided=true,forecast=true,force_compact=false,worker=false,assure=false,review_tools=true,relations=false;
     size_t parallelism=1;
     std::function<bool()> can_start=[](){return !interrupted.load();};
@@ -53,6 +54,7 @@ void verify_relation_call(const Json&,const Json& tick,const Json& reply);
 void check_relation_review(const Brief&,const Json& t,const Json& op);
 Json relation_counts(const Json& state);
 void verify_inquiries(const Json& state);
+void verify_scratch_call(const Json&,const Json&,const Json&,const Json&);
 void verify_inquiry_call(const Json& state,const Json& tick,const Json& reply);
 Json inquiry_receipts(const Json& state);
 Json obligations(const Brief&);
@@ -98,6 +100,9 @@ struct Turn {
     string commit(Json files,bool run,const string& description);
     string experiment(const Json&);
     string pending_trial()const;
+    Json scratch_decision()const;
+    void scratch_prompt(string&,vector<Part>&,string&)const;
+    string select_scratch(const Json&,const Json&);
     optional<string> salvage(string_view raw);
     string calculate(const Json&);
     string compute(const Json&);

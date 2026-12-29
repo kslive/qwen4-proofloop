@@ -67,7 +67,8 @@ Question Turn::question(const string& mode){
     const bool predicted=mode=="forecast",reviewing=mode=="review",planning=mode=="design";
     const bool covering=mode=="coverage",comparing=mode=="relations";
     const bool branching=mode=="patch"||mode=="rebuild"||mode=="choose";
-    const bool fresh=comparing||branching||predicted||reviewing||planning||covering||mode=="investigate"||mode=="recover";
+    const bool deciding=mode=="decide";
+    const bool fresh=deciding||comparing||branching||predicted||reviewing||planning||covering||mode=="investigate"||mode=="recover";
     const auto role=role_for(mode);
     const auto revision=text(t,"hash");
     const bool ready=options.arm=="full"&&!flag(t,"submitted")&&flag(field(t,"tests"),"pass")&&
@@ -84,7 +85,9 @@ Question Turn::question(const string& mode){
     };
     gather(b.inputs,false);
     if(!predicted&&!comparing)gather(t.at("files"),true);
-    if(branching){
+    if(deciding){
+        scratch_prompt(system,parts,tail);
+    }else if(branching){
         branch_prompt(mode,system,parts,tail);
     }else if(comparing){
         relation_prompt(system,tail);
@@ -193,7 +196,7 @@ These exact files passed their open checks and review. Decide whether the origin
             }
         }
     }
-    if(!comparing&&!planning&&!reviewing&&!covering&&!predicted&&!branching&&mode!="explore"&&has(t,"candidate")&&!options.worker){
+    if(!deciding&&!comparing&&!planning&&!reviewing&&!covering&&!predicted&&!branching&&mode!="explore"&&has(t,"candidate")&&!options.worker){
         auto hint=pending_trial();
         if(!hint.empty()){
             if(has(t,"trialView")){
@@ -218,6 +221,7 @@ These exact files passed their open checks and review. Decide whether the origin
     bool simplify=retry&&text(meter.back(),"finish")!="stop";
     auto q=pack(env,client,t,system,role,base,parts,tail,options.force_compact);
     q.request["effort"]=simplify?"off":options.effort;
+    if(options.qwen_sampling)q.request["sampling"]="qwen";
     return q;
 }
 } // namespace proof

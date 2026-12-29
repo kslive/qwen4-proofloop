@@ -9,6 +9,7 @@ The **review** arm checks the work directly. The **predict** arm first asks a ne
 | Cohort | Review accepted | Predict accepted | Usable predictions | Review hidden | Predict hidden |
 |---|---:|---:|---:|---:|---:|
 | C2 · Prior failures | 1/2 | 0/2 | 0/2 | 53/53 | 53/53 |
+| C6 · New projects | 1/2 | 1/2 | 1/2 | 28/30 | 28/30 |
 
 A usable prediction means the host parsed at least one valid reply to the forecast request. A revision can still change after that reply. The hidden column counts functional examples. An authored regression test or another independent check may also fail. The same files label means all final outputs matched byte for byte.
 
@@ -20,6 +21,10 @@ A usable prediction means the host parsed at least one valid reply to the foreca
 | C2 | Atlas | Predict | 2 | Fail | 5/7 | No call | No call | 28/28 | Fail | No | 10 | 87,169 | 0 | 0 |
 | C2 | Lantern | Review | 2 | Pass | 5/5 | Off | Pass | 25/25 | Pass | Yes | 6 | 85,116 | 0 | 0 |
 | C2 | Lantern | Predict | 1 | Fail | 5/5 | Invalid | No call | 25/25 | Pass | No | 7 | 125,229 | 3 | 0 |
+| C6 | Marquee | Review | 2 | Fail | 0/3 | Off | No call | 0/2 | Fail | No | 10 | 46,002 | 2 | 0 |
+| C6 | Marquee | Predict | 1 | Fail | 0/3 | No call | No call | 0/2 | Fail | No | 9 | 27,353 | 1 | 0 |
+| C6 | Cairn | Review | 1 | Pass | 3/3 | Off | Pass | 28/28 | Pass | Yes | 9 | 33,363 | 2 | 0 |
+| C6 | Cairn | Predict | 2 | Pass | 3/3 | Agree | Pass | 28/28 | Pass | Yes | 9 | 45,987 | 2 | 0 |
 
 Invalid counts refused actions. Lost counts requests abandoned before a durable reply. The token total covers recorded responses. One endpoint served each attempt at high effort.
 
@@ -29,6 +34,23 @@ Invalid counts refused actions. Lost counts requests abandoned before a durable 
 * **Lantern** ended with identical files in both arms. Normal review accepted them. In the other arm all three prediction replies had an extra closing bracket and brace. That version of the parser rejected them. The work never reached review or submission.
 
 A later [data parser](../src/native/framing.cpp) isolated exactly one complete prediction in each of the three Lantern replies. When replayed offline, one agreed with the proposed expectation and two disputed it. That is a diagnostic on existing data. The original failed attempt stays failed. Neither the agreement nor a majority of predictions can prove the answer correct.
+
+## What the public questions caught
+
+The two new projects were generated before any agent saw them. Both attempts on both projects were frozen before scoring. One project reached the prediction stage. The other stopped earlier.
+
+| Project | Hidden cases | Faulty controls | Passed open checks | Different probe answers | Correct forecasts |
+|:--|--:|--:|--:|--:|--:|
+| Marquee | 2 | 6 | 6 | 4 | Not reached |
+| Cairn | 28 | 7 | 6 | 5 | 3/3 |
+
+**Cairn.** Both arms solved the editor task. The independent context predicted all 3 outputs correctly after a cycle and a malformed reply. The oracle agreed with the predictions and the edited program. The editor had 4,414 operations in the separate audit.
+
+**Marquee.** Neither arm applied the schedule to the working files. Repeated scratch versions passed the visible checks. No forecast was made and both attempts failed. The workload contained 118 shows and 555 amendments.
+
+In calibration, public probes separated **9 / 12** of the faulty controls that passed open checks from the reference. These counts measure the sensitivity of the chosen inputs. The model forecasts are evaluated separately. There was no gain in tasks delivered in this block. [Audit counters](probe-audit.json)
+
+To regenerate the calibration with the optional toolchains, use `build/questions --write new-cases 731138312 --programs`. The command regenerates the tasks. Model replies can vary.
 
 ## Repeat a comparison
 

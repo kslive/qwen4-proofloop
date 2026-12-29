@@ -227,7 +227,7 @@ string Turn::experiment(const Json& op){
         evidence["observed"]=std::move(observed);
     }
     if(edit){t["candidate"]=std::move(data);t.erase("trialView");}
-    t["experiments"].push_back({{"id",id},{"checked",edit},{"probe",probe},{"evidence",fingerprint(evidence)}});
+    t["experiments"].push_back({{"call",t.at("calls")},{"id",id},{"checked",edit},{"probe",probe},{"evidence",fingerprint(evidence)}});
     t["submitted"]=false;t["excerpt"]=display_excerpt(evidence.dump(),0);
     return "Isolated trial. Current files unchanged. "+text(t,"excerpt");
 }

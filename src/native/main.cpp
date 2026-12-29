@@ -31,6 +31,8 @@ constexpr string_view help=R"(Proofloop · synthetic local trials
 
 Run from the repository root. Every live trial uses a single local qwen4-local endpoint.
 Append --assure to work, solve or brief for an independent evidence check on every output.
+Use --relations for independent related inputs on work or solve.
+For standalone runs append --effort=off|low|high|xhigh and/or --sampling=greedy|qwen last.
 A standalone run can delegate when explicitly enabled. Scores of paired arms stay sealed until both freeze.
 )";
 fs::path location(const char* executable){
@@ -101,6 +103,21 @@ Json digest(const Json& verdict){
 }
 int run(const Environment& env,vector<string> a){
     auto cmd=a.at(0);
+    optional<string> effort,sampling;
+    while(a.size()>1){
+        const auto& option=a.back();
+        if(option.starts_with("--sampling=")){
+            require(!sampling,"duplicate-sampling-option");
+            sampling=option.substr(11);
+            require(*sampling=="qwen"||*sampling=="greedy","expected-qwen-or-greedy-sampling");
+        }else if(option.starts_with("--effort=")){
+            require(!effort,"duplicate-effort-option");
+            effort=option.substr(9);
+            require(*effort=="xhigh"||*effort=="high"||*effort=="low"||*effort=="off","unknown-effort");
+        }else break;
+        require(cmd=="solve"||cmd=="work"||cmd=="brief","generation-options-standalone-only");
+        a.pop_back();
+    }
     const bool relate=a.size()>1&&a.back()=="--relations";
     require(!relate||cmd=="solve"||cmd=="work","relations-require-a-project-or-catalog-entry");
     const bool evidence=relate||(a.size()>1&&a.back()=="--assure");
@@ -157,6 +174,8 @@ int run(const Environment& env,vector<string> a){
         identity["team"]=team;
         identity["parallelism"]=limit;identity["assurance"]=evidence;
         if(relate)identity["relations"]=true;
+        if(effort&&*effort!="high")identity["effort"]=*effort;
+        if(sampling&&*sampling=="qwen")identity["sampling"]="qwen";
         bind_file(header,identity);
     }else{
         require(present(header),"trial-not-started");
@@ -172,6 +191,11 @@ int run(const Environment& env,vector<string> a){
     const bool pair=mode.ends_with("-pair");
     if((brief||solve)&&pair)throw Error("standalone-trial-required");
     Options opts;
+    if(has(identity,"effort"))opts.effort=text(identity,"effort");
+    if(has(identity,"sampling")){
+        require(text(identity,"sampling")=="qwen","unexpected-sampling-policy");
+        opts.qwen_sampling=true;
+    }
     opts.pin=fingerprint(identity);
     opts.team=flag(identity,"team");opts.assure=flag(identity,"assurance");
     opts.relations=flag(identity,"relations");

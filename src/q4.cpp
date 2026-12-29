@@ -174,6 +174,9 @@ static void request(J x,J result,string path,bool counting=false,bool metrics=fa
   auto role=s(x,"role"),eff=s(x,"effort");
   insist(allowed(role)&&s(x,"model")==model&&s(x,"source")=="synthetic-v1","blocked-route");
   insist(eff=="off"||eff=="high"||eff=="xhigh"||eff=="low","unknown-effort");
+  J ignored=nullptr;
+  bool use_qwen=json_object_object_get_ex(x,"sampling",&ignored);
+  if(use_qwen)insist(!counting&&!metrics&&!capacity&&s(x,"sampling")=="qwen","unknown-sampling-recipe");
   if(capacity){
     insist(role=="probe","capacity-scope");
     auto check=decode(local(path,"models"));confirm(check.get());
@@ -217,7 +220,19 @@ static void request(J x,J result,string path,bool counting=false,bool metrics=fa
   }
   // Gufo resolves an omitted max_tokens to available context.
   auto req=hold(json_object_new_object());J o=req.get();prop(o,"model",model);
-  number(o,"temperature",0);number(o,"top_p",1);boolean(o,"stream",true);
+  if(use_qwen){
+    auto real=[&](const char* key,double value){json_object_object_add(o,key,json_object_new_double(value));};
+    const bool thinking=eff!="off";
+    real("temperature",thinking?1.0:0.7);
+    real("top_p",thinking?0.95:0.80);
+    number(o,"top_k",20);
+    real("min_p",0.0);
+    real("presence_penalty",thinking?0.0:1.5);
+    real("repeat_penalty",1.0);
+  }else{
+    number(o,"temperature",0);number(o,"top_p",1);
+  }
+  boolean(o,"stream",true);
   auto opts=json_object_new_object();boolean(opts,"include_usage",true);json_object_object_add(o,"stream_options",opts);
   auto kw=json_object_new_object();boolean(kw,"enable_thinking",eff!="off");
   if(eff!="off"){prop(o,"reasoning_effort",eff);prop(kw,"reasoning_effort",eff);}

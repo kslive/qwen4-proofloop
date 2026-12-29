@@ -51,3 +51,26 @@ Proofloop's [independent comparisons](projects.md#independent-comparisons) use a
 [Zeller and Hildebrandt](https://www.st.cs.uni-saarland.de/publications/files/zeller-tse-2002.pdf) study reducing a failing input while retaining the failure. Our [trace](design.md#tracing-a-stateful-example) addresses a narrower question. A reviewer can see where two revisions start producing different outputs without a trusted oracle. It looks at intact prefixes, preserves the full example and makes no claim of minimality or correctness.
 
 A separate issue concerned counting rows in temporary query results. The [SQLite authorizer](https://www.sqlite.org/c3ref/set_authorizer.html) can report a read without a named column. The [query tool](../src/query.cpp) recognizes a restricted set of declared common table expressions and excludes named [database objects](https://www.sqlite.org/c3ref/table_column_metadata.html) and registered modules before evaluating a read. The exception only applies to an empty column without a schema. Database metadata remains outside the query interface.
+
+## What could close the gap to a stronger agent?
+
+The target is reliable task completion with the original Qwen4 weights. [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) reports results on Terminal-Bench 4.0. The [Qwen4 model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) cites Terminal-Bench 4.1. The [maintainers changed the graders](https://www.tbench.ai/news/terminal-bench-4-1). The local benchmark has different projects, tools and acceptance rules. Comparing these three percentages would give a misleading estimate of the gap. A claim of parity needs the same tasks, environment, independent scoring and retry rules.
+
+### Four experiments worth separating
+
+| Change | Evidence that motivates it | What would count as success here |
+|:--|:--|:--|
+| Vary one generation setting at a time | The [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) recommends `xhigh` for difficult work and nonzero temperature in thinking mode. [The original client](../src/q4.cpp) used greedy decoding. | Keep weights, tasks, verifier and endpoint fixed. Check request handling, then compare greedy and recommended sampling at the same effort. Test effort in a separate contrast. |
+| Spend extra turns on a genuinely different decision | [Agentic coding at test time](https://arxiv.org/abs/2604.16529) describes comparing compact summaries of attempts. [A study of harness components](https://arxiv.org/abs/2609.20804) finds that planning and tool design interact with model capability. | When a patch repeats, show its contents and evidence once. Require an explicit decision before any edit. Measure accepted tasks, repeated transitions and lost passes. |
+| Cross-check candidates by execution | [CodeMonkeys](https://arxiv.org/abs/2501.14723) combines generated tests and selection. [TEX](https://arxiv.org/abs/2610.27290) shares execution outcomes across candidates. [The verification trap](https://arxiv.org/abs/2610.05170) explains how several contexts can inherit the same false premise. | Derive the expected outcome without showing the author’s proposal. Run the same check against competing solutions. Measure false complaints on valid alternatives and misses on independent defects. Preserve the final audit. |
+| Test the value of context recovery | [Matched context experiments](https://arxiv.org/abs/2608.26218) find larger effects under tight windows. [A component study](https://arxiv.org/abs/2609.32459) reports that generic delegation and compression can hurt on some tasks. | Force a real interruption and replay the pending action. Keep the latest request, artifact identity and unresolved obligations intact. Report stale checks, lost work and accidental repeats. |
+
+The cited effects come from different tasks and models. No improvement is transferable by assumption. In particular, [training a harness adapter](https://huggingface.co/blog/qwen4-harness-adapters) changes the effective model. These experiments keep the model weights fixed. No remote model writes, reviews or scores a solution.
+
+The [client options](quickstart.md#keep-the-model-fixed-and-vary-generation) request the model card's thinking or non-thinking settings. The client uses the [llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) spelling `repeat_penalty`. Transport tests check the request fields. Only a separate, matched trial can tell whether a configuration improves task completion.
+
+### Measure reliable delivery
+
+Following [Anthropic's evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), distinguish at least one successful attempt from success on every attempt. Keep the first attempt, every repeat, disagreements and any help from a human visible. A replay after diagnosing an error measures recoverability. Only a fresh run on an unseen task measures transfer. Count a failed attempt even if another attempt later solves the same problem.
+
+A solo controller can run separate contexts serially. If subagents are available, report actual calls, the evidence they produced and any regressions. Use the same tasks and permissions for the solo comparison. Do not treat available parallelism or context length as a quality result.

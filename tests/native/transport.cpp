@@ -28,6 +28,13 @@ void exercise(test::Suite& s,bool unix_only){
             auto effort=text(q,"effort");
             require((effort=="off"?!has(value,"reasoning_effort"):text(value,"reasoning_effort")==effort)&&
                 flag(value["chat_template_kwargs"],"enable_thinking")==(effort!="off"),"effort");
+            if(text(q,"sampling")=="qwen"){
+                bool thinking=effort!="off";
+                require(value.at("temperature")==Json(thinking?1.0:0.7)&&
+                    value.at("top_p")==Json(thinking?0.95:0.80)&&num(value,"top_k")==20&&
+                    value.at("min_p")==Json(0.0)&&value.at("presence_penalty")==Json(thinking?0.0:1.5)&&
+                    value.at("repeat_penalty")==Json(1.0)&&!has(value,"sampling"),"qwen-sampling-values");
+            }else require(num(value,"temperature")==0&&num(value,"top_p")==1&&!has(value,"top_k"),"greedy-default");
             if(mode=="cycle"||mode=="varied"){
                 string payload;
                 for(int i=0;i<2600;i++)payload+=part({{"reasoning_content","block "+std::to_string(mode=="cycle"?i%16:i)}});
@@ -69,6 +76,10 @@ void exercise(test::Suite& s,bool unix_only){
         auto alt=request;alt["effort"]=effort;
         s.check(text(ok("ok","infer",alt),"effort")==effort,"effort-supported");
     }
+    for(const string effort:{"off","low","high","xhigh"}){
+        auto alt=request;alt["effort"]=effort;alt["sampling"]="qwen";
+        s.check(text(ok("ok","infer",alt),"effort")==effort,"fixed-recipe-"+effort);
+    }
     auto stats=ok("ok","metrics");
     s.check(num(stats,"cached")==80&&num(stats,"total")==102&&num(stats,"busy")==0&&num(stats,"queued")==0,"metrics");
     s.check(num(ok("ok","count"),"tokens")==3,"token-count");
@@ -83,7 +94,7 @@ void exercise(test::Suite& s,bool unix_only){
         s.check(r.status==2&&r.out.empty(),"rejected-"+name);
     }
     Server dummy([](const string&,const Json&)->Reply{return {"",400};},true);
-    for(const auto& [key,v]:Json::object_t{{"role","system"},{"source","external"},{"model","other"},{"effort","invalid"}}){
+    for(const auto& [key,v]:Json::object_t{{"role","system"},{"source","external"},{"model","other"},{"effort","invalid"},{"sampling","custom"}}){
         auto bad=request;bad[key]=v;
         auto r=execute(s.env.bin/"controller",{"infer",dummy.route},bad.dump(),5000);
         s.check(r.status==2,"invalid-"+key);

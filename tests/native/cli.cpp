@@ -45,7 +45,7 @@ void exercise(test::Suite& s){
     auto spawn=parse(R"({"delegate":[{"goal":"Organize the items.","write":["manifest.json"]},{"goal":"Review exclusions.","write":[]}]})");
     Json worker=manifest;worker.erase("run");worker["done"]="Arrange in input order";
     auto deployment=sha("standard-model");
-    for(const string name:{"pair","solo","sequential","concurrent","drain","assure"}){
+    for(const string name:{"pair","solo","sequential","concurrent","drain","assure","sampled","deeper"}){
         std::promise<pid_t> child;
         auto future=child.get_future();
         const bool pair=name=="pair",team=name=="concurrent"||name=="sequential";
@@ -66,6 +66,10 @@ void exercise(test::Suite& s){
                 return {"",404};
             }
             require(path=="/v1/chat/completions"&&q.at("messages").size()==2,"cli-endpoint");
+            bool recipe=name=="sampled"||name=="sequential";
+            require(text(q,"reasoning_effort")==string(name=="deeper"?"xhigh":"high"),"selected-effort");
+            require(recipe?num(q,"top_k")==20&&q.at("temperature")==Json(1.0):
+                num(q,"temperature")==0&&!has(q,"top_k"),"selected-recipe");
             const auto i=calls++;
             if(name=="drain"&&!i){
                 auto pid=future.get();
@@ -82,6 +86,8 @@ void exercise(test::Suite& s){
                                  vector<string>{"solve","postcards",name,port,deployment};
         if(team)args.push_back("--team");
         if(name=="assure")args.push_back("--assure");
+        if(name=="sampled"||name=="sequential")args.push_back("--sampling=qwen");
+        if(name=="deeper")args.push_back("--effort=xhigh");
         auto root=s.dir/"runs"/name/"postcards";
         auto status=[&](){return cli({"status","postcards",name});};
         if(name=="drain"){
@@ -108,6 +114,17 @@ void exercise(test::Suite& s){
             cli({"solve","postcards",name,port+","+port,deployment,"--team"},2);
             auto result=cli(args).back();
             s.check(flag(result,"accepted")&&num(result,"allCalls")==calls&&num(result,"allTokens")==13*calls,"accepted-"+name);
+            if(name=="sampled"||name=="sequential"||name=="deeper"){
+                auto stable=calls.load();
+                auto altered=args;altered.pop_back();
+                cli(altered,2);
+                altered=args;altered.push_back(args.back());cli(altered,2);
+                altered=args;altered.push_back("--effort=unsupported");cli(altered,2);
+                s.check(calls==stable,"sampling-is-part-of-run-identity");
+                const auto work=read_json(root/(team?"team":"solo")/"state.json");
+                s.check(flag(work,"qwenSampling")==(name!="deeper")&&
+                    text(work,"effort")==string(name=="deeper"?"xhigh":"high"),"settings-on-disk");
+            }
             if(name=="assure"){
                 s.check(flag(result,"assurance")&&num(result["evidence"],"covered")==4,"all-requirements");
                 auto unsafe=args;unsafe.pop_back();cli(unsafe,2);

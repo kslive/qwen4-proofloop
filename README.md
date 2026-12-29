@@ -62,6 +62,8 @@ Every chart below comes from the same checked input as its table. The fixed base
 
 Across all functional checks, the control passed **284/352** and Proofloop passed **328/352**. A whole task also needs a successful submission and every required check. These pairs use the original frozen build. Later changes have separate evaluations. [Scorecard](bench/RESULTS.md) · [Method](docs/method.md) · [Data](bench/results.json)
 
+**Active time per project** · 4:00 control and 7:23 full loop (median minutes and seconds). [Times and outcomes](bench/TIMING.md)
+
 ### Native development runs
 
 ![Every recorded C++ pilot, with workers, calls, hidden results and delivery](art/native.svg)
@@ -89,6 +91,7 @@ The coordinator used subagents on 0 of 6 team attempts.
 | Cohort | Review accepted | Predict accepted | Usable predictions | Review hidden | Predict hidden |
 |---|---:|---:|---:|---:|---:|
 | C2 · Prior failures | 1/2 | 0/2 | 0/2 | 53/53 | 53/53 |
+| C6 · New projects | 1/2 | 1/2 | 1/2 | 28/30 | 28/30 |
 
 The predict arm derives an answer in a fresh context before review. Cases that never reached that stage remain in the denominator.
 
