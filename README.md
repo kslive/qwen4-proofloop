@@ -2,9 +2,9 @@
 
 ![Proofloop — a mechanical hare carrying a loop of film across the mountains](art/cover.png)
 
-**An experimental C++20 harness for one local Qwen4 35B A3B.** The model edits files, runs checks and answers review findings. A separate verifier decides whether the exact version submitted meets the task contract.
+**A C++20 agent harness for local Qwen4 35B A3B.** Run a project on a single endpoint. Planning, editing and review use separate contexts on the same model. The host checks the submitted files against the task contract before accepting them.
 
-[Run it](#run-it) · [Results](#results) · [Recovery](#recovery) · [Android](#android) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
+[Run it](#run-it) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
 
 ![Scope, plan, edit, check, review and freeze. A failure sends the task back for repair.](art/workflow.svg)
 
@@ -21,7 +21,7 @@ node bin/proofloop.mjs demo
 
 [Dependencies and live inference](docs/quickstart.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
-The native tools handle admission, streaming, context selection, durable checkpoints and pixel samples. Node.js hosts the task adapters and CLI. Code execution uses an isolated macOS runner. The offline demo and JSON projects need no mobile SDK.
+The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI. One local endpoint is sufficient for the full loop. Independent trials can run on separate endpoints.
 
 ## Results
 
@@ -48,16 +48,19 @@ A project counts once. One failed hidden check rejects it. A pass in one arm doe
 
 [Context packing](src/compact.cpp) · [Transactional journal](src/ledger.cpp) · [Cache boundaries](docs/design.md#cache-boundaries)
 
-## Android
+## Projects
 
-The compact screen exposes clipped text and small touch targets. The two captures below come from separate builds of a synthetic app. Run the [frame test](tests/visual.mjs) to check the PNGs against view geometry and sampled pixels.
+The same controller works with different validators. Each adapter describes what can change, which evidence the task needs and how to check the delivered files.
 
-<table>
-<tr><th>Seeded defects</th><th>Corrected layout</th></tr>
-<tr><td align="center"><img src="art/before.png" width="270" alt="Compact screen with clipped labels and small buttons"></td><td align="center"><img src="art/after.png" width="270" alt="The same synthetic route list with larger touch targets and readable labels"></td></tr>
-</table>
+| Area | Example project | What the verifier checks |
+|---|---|---|
+| Swift | [Text editing](fixtures/atlas.mjs) | Selection ranges, emoji edits and undo |
+| Kotlin/JVM | [Booking changes](fixtures/cabin.mjs) | Atomic moves and recovery on failure |
+| React Native | [Live search](fixtures/lantern.mjs) | Interaction traces, network changes and stale results |
+| JavaScript | [Build scheduler](fixtures/switchyard.mjs) | Dependency ordering and build waves |
+| Structured data | [Ledger reconciliation](fixtures/mosaic.mjs) | Agreement between records and a report |
 
-The final device retest passed **2 / 2 flows** across **21 / 21 frames**. A separate image-only probe classified **7 / 7 screenshots** correctly. The controller reconciled a crash after a save before deciding whether another tap was needed. [What the model saw and what the tests checked](docs/android.md)
+The [device experiment](docs/android.md) is a separate check of screen reading, input and recovery. It contributes no points to the paired benchmark.
 
 ---
 

@@ -46,6 +46,7 @@ if(BUILD_TESTING)
   if(PROOFLOOP_PIXELS)
     list(APPEND PROOF_TESTS visual)
   endif()
+  add_test(NAME overview COMMAND "${NODE_EXE}" "${CMAKE_CURRENT_SOURCE_DIR}/bench/render.mjs" --check)
   foreach(name IN LISTS PROOF_TESTS)
     add_test(NAME "${name}" COMMAND "${NODE_EXE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/${name}.mjs")
     set_tests_properties("${name}" PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"

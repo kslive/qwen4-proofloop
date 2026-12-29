@@ -2,6 +2,15 @@
 
 [Project](../README.md) · [Device measurements](../bench/RESULTS.md#android) · [Kotlin fixture](../ui/template/src/) · [C++ sampler](../src/pixels.cpp)
 
+## Compact screen comparison
+
+<table>
+<tr><th>Seeded defects</th><th>Corrected layout</th></tr>
+<tr><td align="center"><img src="../art/before.png" width="270" alt="Compact screen with clipped labels and small buttons"></td><td align="center"><img src="../art/after.png" width="270" alt="The same synthetic route list with larger touch targets and readable labels"></td></tr>
+</table>
+
+The Russian labels belong to the original synthetic test. Retaining the source pixels makes the checks reproducible. The image pair is a visual regression fixture, separate from the main project benchmark.
+
 ## How the interaction worked
 
 A dedicated Android emulator ran a synthetic parcel list. The local Qwen4 endpoint received the current screenshot and a numbered view of the available controls. It could request tap, focused text entry, keyboard dismissal, scrolling or completion. The host converted a valid operation to a specific input action using [target geometry](../ui/targets.mjs).

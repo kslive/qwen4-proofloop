@@ -85,7 +85,7 @@ Each request changes its nonce. The head mutation changes the session near the s
 
 ## Android
 
-The model operates a synthetic fixture on an isolated Android emulator. Each attempt reports local persisted state and a separate visual decision. A passing edit may still have a bad frame. The first protocol repeated an unchanged action. A subsequent run exposed stale geometry after scrolling.
+The model operates a synthetic fixture on an isolated Android emulator. The final retest passed **2 / 2 flows**, with **21 / 21 frames** passing layout checks. The independent image-only probe scored **7 / 7**. Each attempt reports local persisted state and a separate visual decision. A passing edit may still have a bad frame. The first protocol repeated an unchanged action. A subsequent run exposed stale geometry after scrolling.
 
 | Run | Case | Persisted | Good frames | Crash injected | Reconciled | Accepted | Calls | Output tokens |
 |---|---|---|---:|---|---|---|---:|---:|

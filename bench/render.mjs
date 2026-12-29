@@ -1,5 +1,6 @@
 // One dataset drives the index, both score tables and all inline charts.
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
@@ -105,9 +106,9 @@ const preview=`# Proofloop
 
 ![Proofloop — a mechanical hare carrying a loop of film across the mountains](art/cover.png)
 
-**An experimental C++20 harness for one local Qwen4 35B A3B.** The model edits files, runs checks and answers review findings. A separate verifier decides whether the exact version submitted meets the task contract.
+**A C++20 agent harness for local Qwen4 35B A3B.** Run a project on a single endpoint. Planning, editing and review use separate contexts on the same model. The host checks the submitted files against the task contract before accepting them.
 
-[Run it](#run-it) · [Results](#results) · [Recovery](#recovery) · [Android](#android) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
+[Run it](#run-it) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
 
 ![Scope, plan, edit, check, review and freeze. A failure sends the task back for repair.](art/workflow.svg)
 
@@ -126,7 +127,7 @@ ${fence}
 
 [Dependencies and live inference](docs/quickstart.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
-The native tools handle admission, streaming, context selection, durable checkpoints and pixel samples. Node.js hosts the task adapters and CLI. Code execution uses an isolated macOS runner. The offline demo and JSON projects need no mobile SDK.
+The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI. One local endpoint is sufficient for the full loop. Independent trials can run on separate endpoints.
 
 ## Results
 
@@ -150,20 +151,40 @@ A project counts once. One failed hidden check rejects it. A pass in one arm doe
 
 [Context packing](src/compact.cpp) · [Transactional journal](src/ledger.cpp) · [Cache boundaries](docs/design.md#cache-boundaries)
 
-## Android
+## Projects
 
-The compact screen exposes clipped text and small touch targets. The two captures below come from separate builds of a synthetic app. Run the [frame test](tests/visual.mjs) to check the PNGs against view geometry and sampled pixels.
+The same controller works with different validators. Each adapter describes what can change, which evidence the task needs and how to check the delivered files.
 
-<table>
-<tr><th>Seeded defects</th><th>Corrected layout</th></tr>
-<tr><td align="center"><img src="art/before.png" width="270" alt="Compact screen with clipped labels and small buttons"></td><td align="center"><img src="art/after.png" width="270" alt="The same synthetic route list with larger touch targets and readable labels"></td></tr>
-</table>
+| Area | Example project | What the verifier checks |
+|---|---|---|
+| Swift | [Text editing](fixtures/atlas.mjs) | Selection ranges, emoji edits and undo |
+| Kotlin/JVM | [Booking changes](fixtures/cabin.mjs) | Atomic moves and recovery on failure |
+| React Native | [Live search](fixtures/lantern.mjs) | Interaction traces, network changes and stale results |
+| JavaScript | [Build scheduler](fixtures/switchyard.mjs) | Dependency ordering and build waves |
+| Structured data | [Ledger reconciliation](fixtures/mosaic.mjs) | Agreement between records and a report |
 
-The final device retest passed **${flows} flows** across **${uiFrames} frames**. A separate image-only probe classified **${obs} screenshots** correctly. The controller reconciled a crash after a save before deciding whether another tap was needed. [What the model saw and what the tests checked](docs/android.md)
+The [device experiment](docs/android.md) is a separate check of screen reading, input and recovery. It contributes no points to the paired benchmark.
 
 ---
 
 Synthetic research only. These experiments do not establish reliability on arbitrary codebases. The repository excludes model weights, user sessions, raw prompts from runs, credentials, signing files and deployment settings. [Rebuild the figures](bench/render.mjs) · [License](LICENSE)`
+// Keep localized evidence in the individual experiment reports.
+function checkFrontPage(md){
+ assert(!/\p{Script=Cyrillic}/u.test(md),'Non-English text in the overview')
+ const poster=createHash('sha256').update(fs.readFileSync(join(root,'art/cover.png'))).digest('hex')
+ assert.equal(poster,'e150fea811a306f1391a83fe5465b861c339c0a9234a34b6c2f401cfeeb173b7','Review the replacement cover for visible text')
+ const allowed=new Set(['art/cover.png','art/workflow.svg','art/quality.svg','art/recovery.svg'])
+ const refs=[...md.matchAll(/(?:!\[[^\]]*\]\(|<img\b[^>]*\bsrc=")([^)" ]+)/g)].map(v=>v[1])
+ assert.deepEqual(new Set(refs),allowed,'Review all new inline images before publishing')
+ for(const src of refs){
+  if(src.endsWith('.svg')){
+   const svg=read(src)
+   assert(!/\p{Script=Cyrillic}/u.test(svg),'Localized graphic on the overview')
+   assert(!/<(?:image|script|foreignObject)\b/i.test(svg))
+  }
+ }
+}
+checkFrontPage(readme)
 write('README.md',readme)
 
 const mdRows=(rows,f)=>rows.map(f).join('\n')
@@ -252,7 +273,7 @@ Each request changes its nonce. The head mutation changes the session near the s
 
 ## Android
 
-The model operates a synthetic fixture on an isolated Android emulator. Each attempt reports local persisted state and a separate visual decision. A passing edit may still have a bad frame. The first protocol repeated an unchanged action. A subsequent run exposed stale geometry after scrolling.
+The model operates a synthetic fixture on an isolated Android emulator. The final retest passed **${flows} flows**, with **${uiFrames} frames** passing layout checks. The independent image-only probe scored **${obs}**. Each attempt reports local persisted state and a separate visual decision. A passing edit may still have a bad frame. The first protocol repeated an unchanged action. A subsequent run exposed stale geometry after scrolling.
 
 | Run | Case | Persisted | Good frames | Crash injected | Reconciled | Accepted | Calls | Output tokens |
 |---|---|---|---:|---|---|---|---:|---:|
