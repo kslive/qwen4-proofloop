@@ -1,6 +1,51 @@
 #include "script.hpp"
 using namespace proof;
 namespace {
+void hints(test::Suite& s){
+    auto p=test::example(s.env);
+    const string literal="Plain café\n     with white\tspace";
+    const string approx="Plain café with white space";
+    p.visible[0]["equals"]=literal;p.hidden[0]["equals"]=literal;p.seal(s.env);
+    auto opts=s.opts;opts.assure=true;
+    auto ready=parse(R"({"decision":"ready","items":[
+        {"ids":["R1","C1","F1"],"path":"one.txt","quote":"","why":"private reviewer reason"},
+        {"ids":["F2"],"path":"two.txt","quote":"Pine","why":"Correct second name"}
+    ]})");
+    ready["items"][0]["quote"]=literal;
+    auto wrong=ready;wrong["items"][0]["quote"]=approx;
+    auto fill=test::solve;fill["changes"][0]["content"]=literal;
+    Json files={{"one.txt",literal},{"two.txt","Pine"}};
+    auto tips=citation_hints(p.brief,files,wrong);
+    s.check(tips.size()==1&&text(tips[0],"literal")==literal&&num(tips[0],"offset")==0&&text(tips[0],"file")=="F1","literal-only");
+    s.check(citation_hints(p.brief,files,ready).empty(),"already-exact");
+    for(string modified:{literal+" "+literal,string("unknown"),string("Plain cafe with white space"),string("Plain caféwith white space")}){
+        files["one.txt"]=modified;
+        s.check(citation_hints(p.brief,files,wrong).empty(),"no-ambiguous-normalization");
+    }
+    auto forged=wrong;forged["items"][0]["path"]="other.txt";
+    files["other.txt"]=literal;
+    s.check(citation_hints(p.brief,files,forged).empty(),"only-declared-output");
+    test::Script tape({test::plan,fill,test::pass,wrong,ready});
+    auto dir=s.dir/"quotes";
+    auto t=play(s.env,p,dir,opts,tape.client());
+    s.check(flag(t,"submitted")&&num(t,"formatErrors")==1&&num(t,"edits")==1&&num(t,"calls")==5,"strict-refusal-then-retry");
+    auto prompt=text(tape.requests.at(4),"user");
+    s.check(prompt.find("copy-exact-bytes-from-F1-for-item-1")!=string::npos&&prompt.find("Possible near matches")!=string::npos&&
+        prompt.find("private reviewer reason")==string::npos&&prompt.find("tool-failed")==string::npos,"feedback-no-inherited-opinion");
+    s.check(same(t.at("coverage").at("response"),ready)&&text(grade(s.env,p,dir,opts).at("gate"),"action")=="accept","exact-replacement");
+    auto bad=t;bad["coverage"]["response"]=wrong;
+    s.rejects([&](){verify_coverage(p,bad);},"near-match-not-proof");
+    auto missing=ready;missing["items"].erase(missing["items"].begin());
+    auto wrong_path=ready;wrong_path["items"][0]["path"]="untrusted/../name";
+    auto unknown=ready;unknown["items"][0]["ids"][0]="untrusted/id";
+    test::Script retry({test::plan,fill,test::pass,missing,wrong_path,unknown,ready});
+    auto q=play(s.env,p,s.dir/"mistakes",opts,retry.client());
+    s.check(num(q,"formatErrors")==3&&flag(q,"frozen"),"all-errors-visible");
+    for(size_t i=4;i<7;++i){
+        auto request=text(retry.requests.at(i),"user");
+        s.check(request.find("untrusted/")==string::npos&&request.find("tool-failed")==string::npos,"no-injected-diagnostic");
+    }
+}
 void exercise(test::Suite& s){
     auto p=test::example(s.env);
     auto opts=s.opts;opts.assure=true;
@@ -76,7 +121,7 @@ void exercise(test::Suite& s){
 int main(int,char** argv){
     try{
         test::Suite s(argv[0]);
-        exercise(s);
+        exercise(s);hints(s);
         std::cout<<s.passed<<" coverage checks passed\n";
     }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }

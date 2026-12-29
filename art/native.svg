@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="738" viewBox="0 0 1200 738" role="img" aria-labelledby="heading">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="804" viewBox="0 0 1200 804" role="img" aria-labelledby="heading">
 <title id="heading">C++ pilot submissions. Each attempt stays visible.</title>
 <defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#10172e" opacity=".23"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="738" fill="#ffeed5"/>
+<rect x="0" y="0" width="1200" height="804" fill="#ffeed5"/>
 <rect x="0" y="0" width="1200" height="155" fill="#064cb9"/>
 <rect x="865" y="0" width="335" height="155" fill="url(#dots)"/>
 <text x="52" y="47" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">03   /   NATIVE PILOTS</text>
 <text x="51" y="111" font-size="57" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">From checks to delivery</text>
 <rect x="876" y="0" width="324" height="155" fill="#10172e"/>
-<text x="911" y="90" font-size="62" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">4 / 7</text>
+<text x="911" y="90" font-size="62" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">5 / 8</text>
 <text x="914" y="125" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">ACCEPTED ATTEMPTS</text>
 <path d="M1092 85L1104 65" fill="none" stroke="#fc481b" stroke-width="5"/>
 <path d="M1113 85L1125 65" fill="none" stroke="#fc481b" stroke-width="5"/>
@@ -96,14 +96,25 @@
 <circle cx="1093" cy="640" r="18" fill="#064cb9"/>
 <path d="M1084 639L1090 646" fill="none" stroke="#ffeed5" stroke-width="4"/>
 <path d="M1089 646L1102 633" fill="none" stroke="#ffeed5" stroke-width="4"/>
-<rect x="0" y="679" width="1200" height="59" fill="#10172e"/>
-<text x="52" y="715" font-size="21" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">7 of 7 passed all hidden cases. A delivery also needs a valid submission and review.</text>
+<path d="M52 674L1147 674" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="689" width="64" height="36" fill="#10172e"/>
+<text x="84" y="713" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C4</text>
+<text x="171" y="716" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Pagination</text>
+<text x="388" y="716" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Solo</text>
+<text x="619" y="716" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">0</text>
+<text x="772" y="716" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">26</text>
+<text x="947" y="716" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">2 / 2</text>
+<circle cx="1093" cy="706" r="18" fill="#064cb9"/>
+<path d="M1084 705L1090 712" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M1089 712L1102 699" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<rect x="0" y="745" width="1200" height="59" fill="#10172e"/>
+<text x="52" y="781" font-size="21" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">8 of 8 passed all hidden cases. A delivery also needs a valid submission and review.</text>
 <path d="M16 24L32 24" fill="none" stroke="#10172e" stroke-width="1"/>
 <path d="M24 16L24 32" fill="none" stroke="#10172e" stroke-width="1"/>
-<path d="M16 714L32 714" fill="none" stroke="#10172e" stroke-width="1"/>
-<path d="M24 706L24 722" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M16 780L32 780" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 772L24 788" fill="none" stroke="#10172e" stroke-width="1"/>
 <path d="M1168 24L1184 24" fill="none" stroke="#10172e" stroke-width="1"/>
 <path d="M1176 16L1176 32" fill="none" stroke="#10172e" stroke-width="1"/>
-<path d="M1168 714L1184 714" fill="none" stroke="#10172e" stroke-width="1"/>
-<path d="M1176 706L1176 722" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 780L1184 780" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 772L1176 788" fill="none" stroke="#10172e" stroke-width="1"/>
 </svg>

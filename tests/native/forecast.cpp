@@ -1,6 +1,32 @@
 #include "script.hpp"
 using namespace proof;
 namespace {
+void shapes(test::Suite& s){
+    Json input=Json::array({"put x","get x"});
+    for(const string driver:{"cpp","kt","swift"}){
+        for(const auto& ok:{arr(),Json::array({"x",""}),Json::array({"other"})}){
+            check_prediction_shape(driver,input,ok);
+            s.check(true,"strings-do-not-imply-correctness");
+        }
+        for(const auto& bad:{obj(),Json::array({4}),Json("x")})
+            s.rejects([&](){check_prediction_shape(driver,input,bad);},"command-shape");
+    }
+    const auto request=parse(R"({"init":{},"ops":[["press","more"]]})");
+    const auto frame=parse(R"({"text":{"count":"1"},"enabled":["more"],"events":[]})");
+    const auto trace=Json::array({frame,frame});
+    check_prediction_shape("rn",request,trace);
+    for(const auto& bad:{Json{{"src/demo.tsx","source"}},arr(),Json::array({frame}),Json::array({frame,frame,frame})})
+        s.rejects([&](){check_prediction_shape("rn",request,bad);},"snapshot-count");
+    for(auto raw:{R"({"extra":"x"})",R"({"text":{"count":9}})",R"({"enabled":[1]})",R"({"events":{}})",R"({"text":true})"}){
+        auto bad=trace;bad[1].update(parse(raw));
+        s.rejects([&](){check_prediction_shape("rn",request,bad);},"snapshot-fields");
+    }
+    for(auto& flexible:{obj(),arr(),Json("answer"),Json(12),nil}){
+        check_prediction_shape("js",request,flexible);
+        check_prediction_shape("artifact",request,flexible);
+        s.check(true,"unknown-structure-remains-open");
+    }
+}
 void exercise(test::Suite& s){
     auto& e=s.env;
     auto opts=s.opts;auto p=test::example(e);
@@ -82,7 +108,7 @@ void exercise(test::Suite& s){
 int main(int,char** argv){
     try{
         test::Suite s(argv[0]);
-        exercise(s);
+        exercise(s);shapes(s);
         std::cout<<s.passed<<" prediction assertions passed\n";
     }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }

@@ -1,5 +1,25 @@
 #include "engine.hpp"
 namespace proof {
+// These shapes follow the public drivers. The check takes no expected value,
+// user assertion, reference implementation, or hidden result.
+void check_prediction_shape(const string& stack,const Json& input,const Json& answer){
+    auto strings=[](const Json& list){
+        return list.is_array()&&std::all_of(list.begin(),list.end(),[](const auto& e){return e.is_string();});
+    };
+    if(stack=="cpp"||stack=="swift"||stack=="kt"){
+        require(strings(answer),"predict-an-array-of-output-strings-for-each-input");
+    }else if(stack=="rn"){
+        const auto& ops=field(input,"ops");
+        require(ops.is_array()&&answer.is_array()&&answer.size()==ops.size()+1,
+                "predict-one-initial-snapshot-and-one-after-each-operation");
+        for(const auto& row:answer){
+            require(exactly(row,{"text","enabled","events"})&&row.at("text").is_object()&&
+                strings(row.at("enabled"))&&row.at("events").is_array()&&
+                std::all_of(row.at("text").begin(),row.at("text").end(),[](const Json& v){return v.is_string();}),
+                "each-snapshot-needs-a-text-map-of-strings-enabled-names-and-events");
+        }
+    }
+}
 namespace {
 Json make_plan(const Project& project,const Json& files,const Json& report){
     const auto claims=project.claims(files,report);
@@ -23,6 +43,7 @@ Json judge(const Project& project,const Json& files,const Json& report,const Jso
         for(size_t i=0;i<claims.size();++i){
             require(exactly(guesses[i],{"value"}),"each-prediction-needs-value");
             const auto& actual=guesses[i].at("value");
+            if(project.code())check_prediction_shape(project.brief.stack,claims[i].stimulus,actual);
             if(!same(actual,claims[i].expected))
                 disputed.push_back({{"index",i},{"group",claims[i].group},{"difference",compare_case(claims[i].expected,actual)}});
         }
@@ -100,7 +121,7 @@ string Turn::resolve_forecast(const Json& op){
 void Turn::assess_review(const Json& op){
     auto& t=state;
     string verdict=text(op,"verdict");
-    require(only(op,{"verdict","evidence","citation"})&&(verdict=="pass"||verdict=="issue")&&
+    require(only(op,{"verdict","evidence","citation","resolutions"})&&(verdict=="pass"||verdict=="issue")&&
         nonempty(field(op,"evidence")),"review-needs-pass-or-issue-and-evidence");
     const auto& forecast=field(t,"forecast");
     auto resolved=resolve_source(project.brief,field(op,"citation"));
@@ -110,7 +131,14 @@ void Turn::assess_review(const Json& op){
         require(has(forecast,"receipt"),"missing-independent-expectation");
         require(verdict!="pass"||text(forecast,"outcome")=="agree"||cited,"cite-source-to-resolve-uncertainty");
     }
+    check_relation_review(project.brief,t,op);
     auto review=op;
+    if(flag(t,"relations")){
+        if(has(op,"resolutions"))require(!t.at("context").empty()&&
+            field(t.at("context").back(),"archived").empty(),"comparison-resolution-requires-complete-evidence");
+        review["relationReceipt"]=t.at("relationReport").at("receipt");
+        review["comparisonCall"]=num(t,"calls");
+    }
     if(cited)review["resolvedSource"]=resolved;
     review["recorded"]=true;review["grounded"]=cited;
     if(flag(t,"reviewTools"))review["inquiries"]=inquiry_receipts(t);

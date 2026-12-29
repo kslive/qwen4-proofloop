@@ -146,3 +146,17 @@ A candidate must fix at least one named result, retain all previous passes and k
 Independent checks come from the project author. Their definitions are absent from model requests. The same local Qwen4 supplies the optional planning, delegated work and review. A second context can repeat the same mistake. The outside audit remains essential.
 
 The format and restart tests use scripted responses. See the [scorecard](../bench/RESULTS.md) for measurements on a real model. The fixed benchmark uses `run` for comparable experiments. The newer tools in `work` and `solve` do not retroactively change its scores.
+
+## Independent comparisons
+
+The optional [comparison pass](../src/native/relations.cpp) asks a separate context of the same model for a relationship that follows from the user's instructions. It sees the final brief and immutable inputs. It cannot inspect candidate outputs, edit files, delegate, see past decisions or obtain the hidden evaluator's answers.
+
+For example, consider a program that sorts names and retains duplicates. Reversing the input should preserve the full output. Adding a second copy of an existing name should change it. The second check helps catch an implementation that always returns an empty list. Neither observation establishes that the names were sorted correctly.
+
+* A program hypothesis contains two valid inputs. A document hypothesis contains two read-only queries over the same files. Use deterministic row order. For documents, two empty result sets are inconclusive.
+* Each hypothesis names a public source, quotes it verbatim, states the expected relationship and explains it. Matching words establish provenance. The reviewer still has to check the inference.
+* The runner compares whole results, the last element, or the value at a JSON pointer under either selection. Missing values and tool failures are recorded separately. Two reversed copies of the same comparison count once at most. A model may explicitly give a reason for proposing none.
+* A conflict goes to the reviewer with the two observations. To pass anyway, the reviewer must address every contradiction and missing observation, with a specific reason and a source quotation for each. An issue returns to the author. A match never overrides the task's own checks.
+* The proposal survives a restart. An edit invalidates all observations and review decisions for the old files. The runner repeats the original pairs on the new revision. Before scoring, it reruns the measurements and checks the result against the saved record.
+
+This is an experimental control for correlated mistakes. A plausible comparison can still be irrelevant or wrong. A reviewer can overlook a conflict even when it quotes a relevant instruction. The hidden task evaluator remains independent. Use [the paired protocol](quickstart.md#compare-related-inputs) to measure the effect on complete submissions.

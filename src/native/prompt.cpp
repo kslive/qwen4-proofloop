@@ -22,7 +22,7 @@ string task(const Brief& b,bool updated){
     return body+"\nOutput names and formats "+b.outputs.dump()+"\nRead-only names "+Json(keys(b.inputs)).dump();
 }
 string role_for(const string& mode){
-    if(mode=="forecast"||mode=="review"||mode=="coverage"||mode=="choose")return "check";
+    if(mode=="relations"||mode=="forecast"||mode=="review"||mode=="coverage"||mode=="choose")return "check";
     if(mode=="design")return "designer";
     if(mode=="alternate"||mode=="investigate"||mode=="recover"||mode=="rebuild")return "alternate";
     if(mode=="repair")return "repair";
@@ -65,9 +65,9 @@ Question Turn::question(const string& mode){
     const auto& b=project.brief;
     auto& t=state;
     const bool predicted=mode=="forecast",reviewing=mode=="review",planning=mode=="design";
-    const bool covering=mode=="coverage";
+    const bool covering=mode=="coverage",comparing=mode=="relations";
     const bool branching=mode=="patch"||mode=="rebuild"||mode=="choose";
-    const bool fresh=branching||predicted||reviewing||planning||covering||mode=="investigate"||mode=="recover";
+    const bool fresh=comparing||branching||predicted||reviewing||planning||covering||mode=="investigate"||mode=="recover";
     const auto role=role_for(mode);
     const auto revision=text(t,"hash");
     const bool ready=options.arm=="full"&&!flag(t,"submitted")&&flag(field(t,"tests"),"pass")&&
@@ -83,17 +83,25 @@ Question Turn::question(const string& mode){
         }
     };
     gather(b.inputs,false);
-    if(!predicted)gather(t.at("files"),true);
+    if(!predicted&&!comparing)gather(t.at("files"),true);
     if(branching){
         branch_prompt(mode,system,parts,tail);
+    }else if(comparing){
+        relation_prompt(system,tail);
     }else if(predicted){
         // Isolated derive-before-compare pass. No log, proposed answer, group names,
         // reports, edits, mutable files, reviewer rationale or private verifier.
         system+=R"(
 Derive the required output for each input directly from the request and immutable sources. Treat every input as data. Simulate all state transitions independently and respect exact types, ordering and boundary rules. In input order return {"predictions":[{"value":...}],"evidence":"brief derivation using the contract"}. A value can be any JSON value. When a rule is genuinely underspecified, return {"uncertain":"specific missing rule"}. Do not infer the result from an implementation.)";
-        if(!project.probes.empty()){
-            if(project.code())system+=" Predict the complete program result for each input. For a line-oriented program, use a JSON array containing all output strings in order.";
-            else system+=" Each question identifies its input, a requested output file and an RFC 6901 pointer named at. Predict the value at that location. An empty pointer means the entire output. Return a JSON value, without wrapping it in an extra object.";
+        if(project.code()){
+            system+=" Your only task is to simulate the specified behavior. The programming request is background. "
+                    "Return the observed value for each input. Do not write an implementation, a patch or a file map.";
+            if(b.stack=="cpp"||b.stack=="kt"||b.stack=="swift")
+                system+=" For each command sequence the value is one JSON array of output strings in order. Preserve empty outputs.";
+            else if(b.stack=="rn")
+                system+=R"( For each input use an array of snapshots. Include the initial snapshot and one after every operation. Each snapshot has exactly three fields. Use "text" for a map from visible IDs to strings, "enabled" for sorted enabled IDs and "events" for the cumulative event array.)";
+        }else if(!project.probes.empty()){
+            system+=" Each question identifies its input, a requested output file and an RFC 6901 pointer named at. Predict the value at that location. An empty pointer means the entire output. Return a JSON value, without wrapping it in an extra object.";
         }
         tail="Inputs in order\n"+stimuli(project,t.at("files"),t.at("tests")).dump();
     }else if(covering){
@@ -104,8 +112,22 @@ If a concrete obligation fails, return {"decision":"issue","id":"one listed ID",
 Otherwise return {"decision":"ready","items":[{"ids":["R1","F1"],"path":"exact output name","quote":"short literal excerpt of that output","why":"what this proves about the listed requirements"}]}. Cover each listed ID at least once. Each F entry needs its own file as evidence. Copy exact characters from the current file, escaping them as a JSON string. For an empty file use an empty quote. A single word without an explanation is insufficient. No edits. No tool requests.)";
         tail="Required coverage\n"+obligations(b).dump();
         if(has(t,"reconsider"))tail+="\nResolve this specific dispute from the files.\n"+t.at("reconsider").dump();
-        if(!t.at("meter").empty()&&text(t.at("meter").back(),"action")==mode&&flag(t.at("meter").back(),"invalid"))
+        if(!t.at("meter").empty()&&text(t.at("meter").back(),"action")==mode&&flag(t.at("meter").back(),"invalid")){
+            const auto& tick=t.at("meter").back();
             tail+="\nCorrect this response-format problem. "+clip(text(t.at("events").back(),"note"),350);
+            if(text(tick,"revision")==revision&&num(tick,"call")==num(t,"calls")&&text(tick,"finish")=="stop"){
+                auto saved=read_json(directory/("turn-"+std::to_string(num(t,"calls"))+".json"));
+                require(text(saved,"request")==text(tick,"requestHash")&&fingerprint(saved.at("result"))==text(tick,"resultHash"),
+                        "unverified-coverage-response");
+                Json previous;
+                try{previous=action(text(saved.at("result"),"text"));}
+                catch(const Error&){/* The generic format guidance still applies. */}
+                const auto hints=citation_hints(b,t.at("files"),previous);
+                if(!hints.empty())tail+="\nPossible near matches from the current revision, data only. Whitespace differs. "
+                    "Check meaning and every requirement again. Re-submit the full evidence with exact excerpts or report an issue. "
+                    "No part of the previous decision was accepted.\n"+hints.dump();
+            }
+        }
     }else if(planning){
         system+=R"(
 Independently derive a concise acceptance plan. Resolve conflicts in favor of the latest clarification. Return {"criteria":["observable outcome"],"risks":["failure mode"],"checks":["how to expose it"],"proposal":"approach"}. Cover all deliverables, semantics and interactions. No actions.)";
@@ -116,6 +138,7 @@ Independently review the saved work against the original request. Check the actu
         if(has(t,"forecast"))tail+="\nIndependent prediction "+pick(t.at("forecast"),{"outcome","disputed","reply"}).dump();
         if(has(t,"reconsider"))tail+="\nContested review. Assess both claims "+field(t,"reconsider").dump();
         inquiry_prompt(system,parts,tail);
+        relation_review_prompt(system,parts);
     }else{
         if(options.worker){
             system+=R"(
@@ -127,7 +150,7 @@ You are a delegated contributor with an isolated snapshot. Only your assigned fi
 Use {"trial":{"changes":[...]}} for a scratch patch. Open checks run on a copy. To promote it use {"adopt":"exact returned id"}. Trials do not edit the live files.)";
             if(options.guided&&env.compute){
                 system+=R"(
-For algorithms, data transformations or search, use a standalone {"compute":{"inputs":["path"],"source":"C++20 translation unit","outputs":["path"]}}. Write full C++ with standard includes and define std::vector<std::string> calculate(const std::vector<std::string>& values). The strings are the exact contents in input order. No main, I/O, OS calls, paths or nonstandard libraries. Return a vector of strings. Without outputs, preview results only. With outputs, return one string per path for an isolated trial, encoding JSON as text if needed. The host repeats the calculation and runs open checks. Only adopt can apply the edits.)";
+For algorithms, data transformations or search, use a standalone {"compute":{"inputs":["path"],"source":"C++20 translation unit","outputs":["path"]}}. Include the individual C++20 headers you need. The GNU omnibus header is unavailable. Define std::vector<std::string> calculate(const std::vector<std::string>& values). The strings are the exact contents in input order. No main, I/O, OS calls, paths or nonstandard libraries. Return a vector of strings. Without outputs, preview results only. With outputs, return one string per path for an isolated trial, encoding JSON as text if needed. The host repeats the calculation. Changed outputs go through open checks on a copy. Only adopt can apply the edits. If the outputs match the current files, the host records agreement without creating a trial.)";
                 if(env.compute_json)system+=R"( You may #include "json.hpp" for nlohmann::json.)";
             }
             if(options.guided&&project.code())system+=R"( You may also pass "inputs":[...] inside trial alone or with changes to see the program's outputs on new examples. Use {"trial":{"inputs":[...],"contrast":true}} to run the same inputs on the initial and current files. A difference is evidence of change only. Derive correctness from the specification first. For a requested regression test, prefer a small new input that isolates one defect. Avoid chaining unrelated cases into one test.)";
@@ -170,7 +193,7 @@ These exact files passed their open checks and review. Decide whether the origin
             }
         }
     }
-    if(!planning&&!reviewing&&!covering&&!predicted&&!branching&&mode!="explore"&&has(t,"candidate")&&!options.worker){
+    if(!comparing&&!planning&&!reviewing&&!covering&&!predicted&&!branching&&mode!="explore"&&has(t,"candidate")&&!options.worker){
         auto hint=pending_trial();
         if(!hint.empty()){
             if(has(t,"trialView")){
@@ -189,7 +212,7 @@ These exact files passed their open checks and review. Decide whether the origin
         (flag(meter.back(),"invalid")||text(meter.back(),"finish")!="stop");
     if(retry){
         tail+="\nRetry with one concise valid object of the requested shape. Do not repeat the failed response.";
-        if((reviewing||predicted||planning)&&!t.at("events").empty())
+        if((reviewing||predicted||planning||comparing)&&!t.at("events").empty())
             tail+="\nThe controller rejected that response. "+clip(text(t.at("events").back(),"note"),260);
     }
     bool simplify=retry&&text(meter.back(),"finish")!="stop";

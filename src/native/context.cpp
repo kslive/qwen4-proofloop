@@ -93,6 +93,7 @@ Json stats(const Json& t){
     }
     r["recoveries"]=field(t,"recoveries").size();
     r["inquiries"]=field(t,"inquiries").size();
+    if(flag(t,"relations"))r["comparisons"]=relation_counts(t);
     r["dataFrames"]=frame_count(t);r["searches"]=field(t,"searches").size();
     size_t probes=0;
     for(const auto& item:field(t,"searches"))probes+=field(field(item,"isolation"),"attempts").size();

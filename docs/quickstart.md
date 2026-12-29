@@ -97,6 +97,24 @@ build/bin/proofloop review-score examples/buoys reviewers
 
 A successful command during the paired study means the proposal is recorded. Inspect `accepted` in the offline score. An `inquiries` count of zero means the reviewer never used the additional tools.
 
+## Compare related inputs
+
+With `--relations`, a fresh context reads the public task without seeing the edited files. It proposes pairs of observations and explains why they should match or differ. The host checks both sides and passes any contradictions to review. This includes `--assure`. Use a source project on macOS or a document project with the SQLite helper.
+
+```sh
+build/bin/proofloop work examples/buoys linked 8080 "$PIN" --relations
+```
+
+For a controlled comparison, keep the same reviewer tools and coverage requirements on both arms. Run the paired commands below in either order. The final command requires two frozen attempts.
+
+```sh
+build/bin/proofloop relation-study examples/buoys observations assured 8080 "$PIN"
+build/bin/proofloop relation-study examples/buoys observations relations 8080 "$PIN"
+build/bin/proofloop relation-score examples/buoys observations
+```
+
+Read `comparisons` for the count of proposed, checked, conflicting and unavailable observations. An empty plan means the model explicitly declined to propose a pair. A match provides evidence for that relationship alone. The [comparison protocol](projects.md#independent-comparisons) describes the separate acceptance checks.
+
 Each arm writes beneath `runs/<trial>/<project>/<arm>/`. The SQLite journal owns progress. `frozen.json` contains the proposed tree. Paired verdicts are generated only by the separate scoring command. Send `SIGUSR1` to request a checkpoint at the next safe boundary. Exit 75 means the work yielded. Restart with the identical command. A frozen tree can still be rejected. Keep this directory private.
 
 ## Optional code projects on macOS

@@ -39,3 +39,9 @@ A candidate needs independent evaluation with the same model, tools and inputs a
 [VeriHarness](https://veriharness.com/assets/paper.pdf) distinguishes resolving explicit disagreements from looking for errors in apparently unanimous results. Here the second question is whether every requirement has evidence in the exact files being submitted. Agreement between contexts alone cannot settle it.
 
 [Anthropic's long-running application experiments](https://www.anthropic.com/research/harness-design-long-running-apps) describe restarting context and changing direction when iterations stop helping. The local experiment retains measured revisions so a new attempt can inspect regressions without inheriting the entire previous conversation. See the [evaluation rules](autonomy.md).
+
+## Comparing behaviors without answer keys
+
+[Spec-Driven PBT](https://arxiv.org/abs/2611.15920) motivates deriving properties from a specification before inspecting an implementation. [PBT-Bench](https://arxiv.org/abs/2605.15229) motivates checking the properties themselves against defective implementations. [MR-Coupler](https://arxiv.org/abs/2604.10126) studies relations between executions.
+
+Proofloop's [independent comparisons](projects.md#independent-comparisons) use a separate context and a deliberately small vocabulary of matching or differing observations. The same mechanism supports executable inputs and read-only document queries. A hypothesis can fail, be irrelevant or yield no observable result. These are design influences. The papers' performance numbers do not transfer to local Qwen4.

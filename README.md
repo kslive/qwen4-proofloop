@@ -66,7 +66,7 @@ Across all functional checks, the control passed **284/352** and Proofloop passe
 
 ![Every recorded C++ pilot, with workers, calls, hidden results and delivery](art/native.svg)
 
-**4 / 7 accepted.** 7 / 7 passed every hidden case. 3 passed the hidden cases without a submission. 0 claimed completion and failed the independent decision.
+**5 / 8 accepted.** 8 / 8 passed every hidden case. 3 passed the hidden cases without a submission. 0 claimed completion and failed the independent decision.
 
 These runs cover diagnostics and retries on different builds. [Attempt log and setup](bench/NATIVE.md) · [Scoring rules](docs/autonomy.md) · [C++ and assembly measurements](bench/KERNELS.md)
 

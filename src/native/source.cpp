@@ -92,6 +92,8 @@ void check_cpp(const string& name,string_view content){
         auto line=string_view(headers).substr(start,end-start);
         auto off=line.find_first_not_of(" \t\v\f");
         if(off!=string::npos&&(line[off]=='#'||line.substr(off,2)=="%:")){
+            if(line.find("<bits/stdc++.h>")!=string_view::npos)
+                throw Error("nonportable-GNU-header-use-individual-standard-headers-such-as-vector-string-algorithm-and-limits");
             if(!std::regex_match(trim(line),directive))
                 throw Error("unsupported Cpp directive in "+joined.location(name,start+off));
             clear(start,end,false);

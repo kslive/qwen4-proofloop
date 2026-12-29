@@ -194,6 +194,47 @@ void exercise(test::Suite& s){
             flag(read_json(dir/"verify"/"state.json"),"reviewTools"),"pinned-capability");
         s.check(!present(dir/"verify"/"delivery")&&!present(dir/"reason"/"delivery"),"no-export-on-review-pair");
     }
+    if(s.env.calculator){
+        auto pairs=parse(R"json({"pairs":[{
+            "left":"SELECT lower(content) FROM files WHERE path='one.txt'",
+            "right":"SELECT substr(content,1,5) FROM files WHERE path='trees'",
+            "view":"whole","expect":"same","why":"First name in input order.",
+            "citation":{"source":"request","quote":"in that order"}}]})json");
+        vector<Json> tape={test::plan,test::solve,pairs,test::pass,cover,
+            test::plan,test::solve,test::pass,cover,test::plan,test::solve,pairs,test::pass,cover};
+        std::atomic_int calls=0;
+        Server server([&](const string& path,const Json& q)->Reply{
+            if(path=="/v1/models")return {identity};
+            if(path=="/props")return {R"({"total_slots":2})"};
+            if(path=="/tokenize")return {R"({"tokens":[1,2,3]})"};
+            require(path=="/v1/chat/completions"&&q.dump().find("protected-first")==string::npos,"no-audit-leak");
+            auto n=calls++;
+            if(n==2||n==11)require(q.dump().find("Cedar")==string::npos,"no-output-leak");
+            return {answer(tape.at(n))};
+        });
+        vector<string> args={"relation-study","bundle","paired-tests","relations",server.route,deployment};
+        cli(args);
+        auto dir=s.dir/"runs"/"paired-tests"/"trees";
+        auto progress=cli({"progress","bundle","paired-tests"});
+        s.check(progress.size()==2&&calls==5&&text(progress[0],"stage")=="unstarted"&&
+            text(progress[1],"stage")=="frozen","test-first");
+        cli({"relation-score","bundle","paired-tests"},2);
+        cli({"review-score","bundle","paired-tests"},2);
+        s.check(!present(dir/"relations"/"verdict.json"),"no-early-score");
+        args[3]="assured";cli(args);cli(args);
+        auto scored=cli({"relation-score","bundle","paired-tests"});
+        s.check(calls==9&&scored.size()==2&&flag(scored[0],"accepted")&&flag(scored[1],"accepted")&&
+            !has(scored[0],"comparisons")&&num(scored[1].at("comparisons"),"checked")==1,"comparison-pair");
+        for(string name:{"assured","relations"}){
+            auto state=read_json(dir/name/"state.json");
+            s.check(flag(state,"reviewTools")&&flag(state,"assurance")&&
+                flag(state,"relations")==(name=="relations")&&!present(dir/name/"delivery"),"same-baseline-capabilities");
+        }
+        auto solo=cli({"work","bundle","pairing-team",server.route,deployment,"--team","--jobs=1","--relations"});
+        s.check(calls==14&&flag(solo.back(),"accepted")&&num(solo.back()["comparisons"],"checked")==1,"optional-delegation");
+        cli({"work","bundle","pairing-team",server.route,deployment,"--team","--jobs=1","--assure"},2);
+        server.finish();
+    }
     private_dir("probes");
     durable("probes/trees",text(b.inputs,"trees"),false);
     auto probed=manifest_doc;

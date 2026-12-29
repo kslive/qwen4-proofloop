@@ -79,6 +79,30 @@ vector<string> calculate(const vector<string>& input){
     turn.apply({{"adopt",id}},"work");
     s.check(num(t,"edits")==1&&flag(t,"pendingRun")&&!flag(t,"submitted")&&t["files"]["two.txt"]=="Pine","explicit-promotion");
     s.rejects([&](){turn.apply({{"adopt",id}},"work");},"cannot-adopt-again");
+    auto installed=t;
+    t["submitted"]=true;t["pendingRun"]=false;
+    t["review"]={{"verdict","issue"},{"evidence","plausible alternate"}};
+    auto report=action({{"outputs",Json::array({"one.txt","two.txt"})},{"source",src}});
+    auto receipt=t.at("computations").back();
+    s.check(report.find("match the current bytes")!=string::npos&&flag(receipt,"matchesCurrent")&&
+        num(receipt,"executions")==2&&!has(receipt,"trial")&&!has(t,"candidate"),"already-correct-result");
+    s.check(!flag(t,"submitted")&&!flag(t,"pendingRun")&&text(t.at("review"),"verdict")=="issue"&&
+        num(t,"edits")==1&&t["hash"]==installed["hash"]&&same(t["files"],installed["files"]),"match-not-authority");
+    s.check(same(t["experiments"],installed["experiments"])&&same(t["adoptions"],installed["adoptions"]),"no-trial");
+    auto identical=t;
+    t["files"]["two.txt"]="Birch";t["hash"]=fingerprint(t.at("files"));
+    action({{"outputs",Json::array({"one.txt","two.txt"})},{"source",src}});
+    s.check(!flag(t.at("computations").back(),"matchesCurrent")&&has(t,"candidate")&&
+            t["files"]["two.txt"]=="Birch","all-outputs-need-to-agree");
+    auto other=t["candidate"];
+    t["files"]=identical.at("files");t["hash"]=identical.at("hash");
+    t["candidate"]=other;
+    action({{"outputs",Json::array({"one.txt","two.txt"})},{"source",src}});
+    s.check(same(t.at("candidate"),other),"independent-trial-untouched");
+    s.rejects([&](){turn.apply({{"adopt",other.at("id")}},"work");},"cannot-adopt-stale-trial");
+    try{check_cpp("calculate.cpp","#include <bits/stdc++.h>\n");throw Error("accepted-unsupported-header");}
+    catch(const Error& ex){s.check(clean_message(ex.what()).find("individual-standard-headers")!=string::npos,"header-feedback");}
+    check_cpp("calculate.cpp","// #include <bits/stdc++.h>\n");
     t=before;t["hash"]=sha("different");
     s.rejects([&](){turn.apply({{"adopt",id}},"work");},"outdated-base");
     t=before;t["candidate"]["edits"][0]["content"]="Elm";

@@ -91,7 +91,7 @@ Json status(const Environment& env,const fs::path& dir,const string& name){
     return report;
 }
 Json digest(const Json& verdict){
-    auto r=pick(verdict,{"project","allCalls","allTokens","arm","model","stop","forecast","local","review","formatErrors","compactions","assurance","evidence","recoveries","dataFrames","searches","inquiries","sourceProbes"});
+    auto r=pick(verdict,{"project","allCalls","allTokens","arm","model","stop","forecast","local","review","formatErrors","compactions","assurance","evidence","recoveries","dataFrames","searches","inquiries","sourceProbes","comparisons"});
     r["decision"]=text(verdict.at("gate"),"action");r["reason"]=text(verdict.at("gate"),"reason");
     r["accepted"]=r["decision"]=="accept";r["workers"]=num(field(verdict,"workers"),"workers");
     const auto& audit=verdict.at("hidden");
@@ -101,7 +101,9 @@ Json digest(const Json& verdict){
 }
 int run(const Environment& env,vector<string> a){
     auto cmd=a.at(0);
-    const bool evidence=a.size()>1&&a.back()=="--assure";
+    const bool relate=a.size()>1&&a.back()=="--relations";
+    require(!relate||cmd=="solve"||cmd=="work","relations-require-a-project-or-catalog-entry");
+    const bool evidence=relate||(a.size()>1&&a.back()=="--assure");
     if(evidence){
         require(cmd=="solve"||cmd=="work"||cmd=="brief","assurance-requires-a-standalone-trial");
         a.pop_back();
@@ -117,19 +119,21 @@ int run(const Environment& env,vector<string> a){
     }
     const bool study=cmd=="study"||cmd=="evaluate";
     const bool tools=cmd=="review-study"||cmd=="review-score";
-    const bool paired=cmd=="run"||cmd=="profile"||cmd=="profile-work"||cmd=="study"||cmd=="review-study";
-    const bool score=cmd=="score"||cmd=="compare"||cmd=="compare-work"||cmd=="evaluate"||cmd=="review-score";
+    const bool comparisons=cmd=="relation-study"||cmd=="relation-score";
+    const bool paired=cmd=="relation-study"||cmd=="run"||cmd=="profile"||cmd=="profile-work"||cmd=="study"||cmd=="review-study";
+    const bool score=cmd=="relation-score"||cmd=="score"||cmd=="compare"||cmd=="compare-work"||cmd=="evaluate"||cmd=="review-score";
     const bool solve=cmd=="solve"||cmd=="work"||cmd=="brief";
     const bool check=cmd=="status"||cmd=="progress"||cmd=="brief-status";
     const bool confirm=cmd=="verify-brief";
     const bool brief=cmd=="brief"||cmd=="brief-status"||confirm;
     const bool external=cmd=="profile-work"||cmd=="compare-work";
-    const bool project=brief||cmd=="work"||cmd=="progress"||study||external||tools;
+    const bool project=brief||cmd=="work"||cmd=="progress"||study||external||tools||comparisons;
     require((solve&&a.size()>=5&&a.size()<=7)||(paired&&(a.size()==6||(study&&a.size()==7)))||((score||check)&&a.size()==3)||
             (confirm&&a.size()==4),"invalid-arguments");
     auto p=project?load_project(env,a[1],brief):example(env,a[1]);
     const bool variant=cmd=="profile"||cmd=="compare"||external;
     require(!variant||p.forecastable(),"prediction-inputs-required");
+    require(!(relate||comparisons)||p.code()||env.calculator,"comparisons-require-read-only-observations");
     const auto root=env.run(a[2],p.brief.id);
     const auto header=root/"pin.json";
     const string source=brief?"brief":project?"project":"catalog";
@@ -137,7 +141,8 @@ int run(const Environment& env,vector<string> a){
     vector<string> arms=variant?vector<string>{"review","forecast"}:vector<string>{"control","full"};
     if(study)arms={"standard","assured"};
     if(tools)arms={"reason","verify"};
-    const string comparison=tools?"review-pair":study?"assurance-pair":variant?"prediction-pair":"baseline-pair";
+    if(comparisons)arms={"assured","relations"};
+    const string comparison=comparisons?"relation-pair":tools?"review-pair":study?"assurance-pair":variant?"prediction-pair":"baseline-pair";
     if(solve||paired){
 #ifndef __APPLE__
         require(!p.code(),"source-target-requires-macos-sandbox");
@@ -151,6 +156,7 @@ int run(const Environment& env,vector<string> a){
         identity["deployment"]=deployment;identity["mode"]=paired?comparison:(team?"team":"solo");
         identity["team"]=team;
         identity["parallelism"]=limit;identity["assurance"]=evidence;
+        if(relate)identity["relations"]=true;
         bind_file(header,identity);
     }else{
         require(present(header),"trial-not-started");
@@ -162,18 +168,20 @@ int run(const Environment& env,vector<string> a){
         identity=previous;
     }
     auto mode=text(identity,"mode");
-    require(mode=="solo"||mode=="team"||mode=="baseline-pair"||mode=="prediction-pair"||mode=="assurance-pair"||mode=="review-pair","bad-trial-mode");
+    require(mode=="solo"||mode=="team"||mode=="baseline-pair"||mode=="prediction-pair"||mode=="assurance-pair"||mode=="review-pair"||mode=="relation-pair","bad-trial-mode");
     const bool pair=mode.ends_with("-pair");
     if((brief||solve)&&pair)throw Error("standalone-trial-required");
     Options opts;
     opts.pin=fingerprint(identity);
     opts.team=flag(identity,"team");opts.assure=flag(identity,"assurance");
+    opts.relations=flag(identity,"relations");
     opts.parallelism=size_t(num(identity,"parallelism",1));
     opts.can_start=[](){return !drain.load()&&!interrupted.load();};
     opts.on_event=[](const Json& s){emit(s);};
     auto arm_options=[&](const string& arm){
         auto o=opts;o.arm=arm=="control"?"control":"full";o.forecast=arm!="review";o.guided=arm!="control";
         if(study)o.assure=arm=="assured";
+        if(comparisons){o.assure=true;o.relations=arm=="relations";}
         if(tools){o.assure=true;o.review_tools=arm=="verify";}
         return o;
     };
@@ -182,6 +190,7 @@ int run(const Environment& env,vector<string> a){
         else if(pair){
             if(mode=="prediction-pair")arms={"review","forecast"};
             if(mode=="assurance-pair")arms={"standard","assured"};
+            if(mode=="relation-pair")arms={"assured","relations"};
             if(mode=="review-pair")arms={"reason","verify"};
             for(const auto& k:arms)emit(status(env,root/k,k));
         }else emit(status(env,root/mode,mode));

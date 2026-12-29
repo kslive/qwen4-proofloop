@@ -100,7 +100,7 @@ string Turn::commit(Json files,bool run,const string& description){
     t["files"]=std::move(files);t["hash"]=revision;t["editPaths"]=modified;
     t["submitted"]=false;t["summary"]="";t["edits"]=num(t,"edits")+1;
     t["pendingRun"]=run||options.arm=="full";t["forecastRequired"]=false;
-    for(const string key:{"review","reconsider","candidate","trialView","coverage","forecast","forecastPlan","problem","tests","lookup","excerpt"})
+    for(const string key:{"review","reconsider","candidate","trialView","relationReport","coverage","forecast","forecastPlan","problem","tests","lookup","excerpt"})
         t.erase(key);
     t["stalled"]=false;t["loop"]=false;
     if(!has(t,"first"))t["first"]=Json{{"hash",revision},{"files",t.at("files")},{"calls",num(t,"calls")}};
@@ -245,6 +245,7 @@ string Turn::apply(const Json& op,const string& mode){
         t["planOK"]=true;t["submitted"]=false;
         return "Recorded a separate plan.";
     }
+    if(mode=="relations")return set_relations(op);
     if(mode=="coverage")return assess_coverage(op);
     if(mode=="forecast")return resolve_forecast(op);
     if(mode=="review"){

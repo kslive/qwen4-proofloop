@@ -108,13 +108,27 @@ string Turn::compute(const Json& op){
     }else{
         require(writes.size()==output.size(),"one-string-per-output-required");
         Json edits=arr();
-        for(size_t i=0;i<writes.size();++i)
+        bool matches=true;
+        for(size_t i=0;i<writes.size();++i){
+            if(output[i]!=t.at("files").at(writes[i]))matches=false;
             edits.push_back({{"path",writes[i]},{"content",output[i]}});
-        // Use the ordinary scratch path, including output validation, open
-        // checks, stale revision rejection and explicit promotion.
-        message=experiment({{"trial",{{"changes",std::move(edits)}}}});
-        receipt["trial"]=t.at("candidate").at("id");
-        message+=" Inspect this trial or adopt it explicitly.";
+        }
+        receipt["matchesCurrent"]=matches;
+        if(matches){
+            // A second derivation may confirm the current answer. It is not
+            // an edit, a trial, or a reason to clear a reviewer's objection.
+            require(fingerprint(t.at("files"))==text(t,"hash"),"stale-calculation");
+            t["submitted"]=false;
+            t["excerpt"]=display_excerpt(Json{{"unchanged",writes},{"equalBytes",true},{"executions",2}}.dump(),0);
+            message="Both executions match the current bytes of every requested output. No change or new trial. "
+                "This checks agreement, not correctness. Address any open objection with the derivation or a distinct check. "+
+                text(t,"excerpt");
+        }else{
+            // The ordinary scratch path handles validation and explicit adoption.
+            message=experiment({{"trial",{{"changes",std::move(edits)}}}});
+            receipt["trial"]=t.at("candidate").at("id");
+            message+=" Inspect this trial or adopt it explicitly.";
+        }
     }
     t["computations"].push_back(receipt);
     return message;

@@ -85,3 +85,11 @@ If unchanged actions repeat, the full loop asks for a different hypothesis. Repe
 ## Extend the harness
 
 Start with [the JSON adapter](../examples/dawn/proofloop.json). Define a deterministic specification identifier, a set of initial files, readable resources and two disjoint lists of required checks. Keep verification and any effectful tools under trusted host control. Never embed credentials in a manifest. The model only sees data exposed by the adapter. The supplied interface supports synthetic, scoped projects. Adapting a real workspace requires a separate isolation and permission design.
+
+## Retrying a verification error
+
+A reviewer can mistype a citation even when the file is correct. The host identifies the output and item number. When a long snippet matches a single location after collapsing spaces, tabs or line breaks, the next independent review receives the exact source bytes as a hint. It must check the meaning again and return a complete, exact set of citations. Spacing can be significant. A hint cannot satisfy an obligation.
+
+For program predictions, the host enforces the public interface before comparing values. Line-oriented programs return an array of output strings. A component trace includes an initial snapshot and one snapshot after each operation. The shape check receives the stimulus and the proposed result. It cannot see the expected answer. JavaScript and document values retain their unrestricted JSON types.
+
+When a repeated C++ calculation reproduces every requested file byte for byte, the host records the match and leaves the workspace, independent review and any pending draft intact. Matching outputs require no adoption. A second calculation can share the same wrong assumption. It never grants acceptance.

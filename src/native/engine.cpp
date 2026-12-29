@@ -9,9 +9,11 @@ Json binding(const Project& project,const Options& options){
     require(options.effort=="high"||options.effort=="low"||options.effort=="xhigh"||options.effort=="off","unknown-effort");
     require(!options.team||(options.arm=="full"&&!options.worker),"invalid-coordination-mode");
     require(options.parallelism>0,"invalid-parallelism");
+    require(!options.relations||(options.assure&&options.guided&&options.arm=="full"&&!options.worker),
+        "relations-require-an-assured-parent");
     return {{"schema",3},{"model",model},{"synthetic",true},{"pin",options.pin},{"arm",options.arm},
         {"effort",options.effort},{"assisted",options.team},{"worker",options.worker},{"guided",options.guided},
-        {"reviewTools",options.review_tools&&options.assure&&options.guided&&!options.worker&&options.arm=="full"},
+        {"relations",options.relations},{"reviewTools",options.review_tools&&options.assure&&options.guided&&!options.worker&&options.arm=="full"},
         {"assurance",options.assure&&!options.worker&&options.arm=="full"},{"forecastEnabled",options.forecast},{"compact",options.force_compact},{"parallelism",options.parallelism},
         {"spec",project.spec},{"contractId",project.brief.identity()},{"modelChecks",project.model_checks},
         {"required",project.required},{"finalChecks",project.final_checks}};
@@ -29,6 +31,7 @@ void ensure_bound(const Environment& env,const Project& project,const Options& o
     verify_forecast(project,t);
     verify_coverage(project,t);
     verify_inquiries(t);
+    verify_relations(project,t);
 }
 Json validate_calls(const fs::path& directory,const Json& t){
     i64 tokens=0;
@@ -45,6 +48,14 @@ Json validate_calls(const fs::path& directory,const Json& t){
         const auto& mode=text(m,"action");
         const auto& raw=text(result,"text");
         require(text(t.at("context")[i],"action")==mode,"reply-mode-mismatch");
+        if(mode=="relations"&&!flag(m,"invalid"))verify_relation_call(t,m,result);
+        const auto& review=field(t,"review");
+        if(flag(t,"relations")&&num(review,"comparisonCall")==i64(i+1)){
+            require(mode=="review"&&!flag(m,"invalid")&&text(m,"revision")==text(t,"hash")&&
+                text(result,"role")=="check"&&text(result,"finish")=="stop"&&
+                same(action(raw),pick(review,{"verdict","evidence","citation","resolutions"})),
+                "comparison-verdict-reply-mismatch");
+        }
         if(mode=="review"&&!flag(m,"invalid")&&flag(t,"reviewTools"))verify_inquiry_call(t,m,result);
         if(has(m,"dataFrame")){
             auto recovered=data_frame(mode,raw);
@@ -70,7 +81,7 @@ Json validate_calls(const fs::path& directory,const Json& t){
 void remember(Json& t,const string& mode,const string& answer,const string& message,const string& before){
     const auto after=text(t,"hash");
     const bool pivot=mode=="alternate"||mode=="investigate";
-    const bool auxiliary=mode=="design"||mode=="forecast"||mode=="review"||mode=="coverage";
+    const bool auxiliary=mode=="relations"||mode=="design"||mode=="forecast"||mode=="review"||mode=="coverage";
     const bool control=text(t,"arm")=="control";
     const bool success=(!flag(t,"assurance")||has(t,"coverage"))&&flag(t,"submitted")&&(control||(flag(field(t,"tests"),"pass")&&text(field(t,"review"),"verdict")=="pass"));
     if(before!=after){
@@ -193,7 +204,7 @@ void Turn::tick(const string& mode){
             }
             if(has(op,"delegate")){
                 require(!branching&&options.team&&!options.worker&&flag(t,"planOK")&&flag(t,"updated")&&
-                    mode!="review"&&mode!="forecast"&&mode!="design"&&mode!="coverage"&&exactly(op,{"delegate"}),"delegation-not-available-here");
+                    mode!="relations"&&mode!="review"&&mode!="forecast"&&mode!="design"&&mode!="coverage"&&exactly(op,{"delegate"}),"delegation-not-available-here");
             }
         }catch(const Error& e){
             invalid=true;reject(t,e.what(),message);
@@ -235,7 +246,7 @@ void Turn::tick(const string& mode){
         message+=" A clarification arrived. Reassess the complete task.";
     }
     // A malformed independent opinion cannot retract or grant the author's submission.
-    if(invalid&&(mode=="forecast"||mode=="review"||mode=="coverage"))t["submitted"]=submitted;
+    if(invalid&&(mode=="forecast"||mode=="review"||mode=="coverage"||mode=="relations"))t["submitted"]=submitted;
     auto meter=reply;meter.erase("text");
     meter["revision"]=before;meter["action"]=mode;meter["call"]=call;
     meter["invalid"]=invalid;meter["requestHash"]=ticket;meter["resultHash"]=fingerprint(reply);
@@ -293,12 +304,26 @@ Json play(const Environment& env,const Project& project,const fs::path& path,con
         auto mode=text(next,"action");
         if(has(t,"handoff")&&(mode=="work"||mode=="repair"||mode=="alternate"))mode="recover";
         require(mode!="block"&&mode!="pause"&&!mode.empty(),"invalid-engine-transition");
+        if(mode=="review"&&flag(t,"relations")){
+            if(!has(t,"relationPlan"))mode="relations";
+            else if(!has(t,"relationReport")){
+                require(!flag(t,"waiting"),"pending-before-relation-check");
+                if(!opts.can_start())return t;
+                auto result=run_relations(env,project,t.at("files"),t.at("relationPlan"));
+                t["relationReport"]=std::move(result);
+                record(t,"compare","Checked independent hypotheses on the current revision.");
+                turn.save();opts.on_event(stats(t));continue;
+            }
+        }
         if(mode=="freeze"||mode=="stalled"){
             if(!opts.worker&&text(field(t,"tests"),"hash")!=text(t,"hash")){
                 turn.test();turn.save();
             }
             if(mode=="stalled"&&turn.handoff()){turn.save();opts.on_event(stats(t));continue;}
             project.unchanged();
+            if(mode=="freeze"&&flag(t,"relations"))
+                require(has(t,"relationReport")&&text(field(t,"review"),"relationReceipt")==text(t.at("relationReport"),"receipt"),
+                        "required-comparisons-unreviewed");
             t["frozen"]=true;t["stop"]=mode;
             record(t,mode,text(next,"reason"));
             require(!log.pending&&!flag(t,"waiting")&&!has(t,"batch"),"pending-before-freeze");
@@ -329,6 +354,10 @@ Json grade(const Environment& env,const Project& project,const fs::path& path,co
         const auto measured=project.observe_probes(env,t.at("files"));
         require(same(measured,field(field(t,"tests"),"probeResults")),"non-reproducible-public-probe");
     }
+    if(has(t,"relationReport")){
+        auto repeat=run_relations(env,project,t.at("files"),t.at("relationPlan"));
+        require(same(repeat,t.at("relationReport")),"non-reproducible-observations");
+    }
     auto hidden=project.evaluate(env,t.at("files"),true);
     require(flag(hidden,"fresh")&&flag(hidden,"sealed"),"missing-independent-audit");
     project.unchanged();
@@ -343,6 +372,7 @@ Json grade(const Environment& env,const Project& project,const fs::path& path,co
     result["searches"]=field(t,"searches").size();
     result["sourceProbes"]=num(stats(t),"sourceProbes");
     result["inquiries"]=field(t,"inquiries").size();
+    if(flag(t,"relations"))result["comparisons"]=relation_counts(t);
     result["assurance"]=flag(t,"assurance");
     if(has(t,"coverage"))result["evidence"]=pick(t.at("coverage"),{"covered","required","decision"});
     result["firstHash"]=text(field(t,"first"),"hash");
