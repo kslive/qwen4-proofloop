@@ -93,3 +93,11 @@ A reviewer can mistype a citation even when the file is correct. The host identi
 For program predictions, the host enforces the public interface before comparing values. Line-oriented programs return an array of output strings. A component trace includes an initial snapshot and one snapshot after each operation. The shape check receives the stimulus and the proposed result. It cannot see the expected answer. JavaScript and document values retain their unrestricted JSON types.
 
 When a repeated C++ calculation reproduces every requested file byte for byte, the host records the match and leaves the workspace, independent review and any pending draft intact. Matching outputs require no adoption. A second calculation can share the same wrong assumption. It never grants acceptance.
+
+## Tracing a stateful example
+
+A reviewer can ask for a [trace](../src/native/trace.cpp) over a complete, ordered input. The runner compares the starting program to the candidate after each prefix and always runs the full input on the same page. It repeats both sets in reverse order. A failure to run, inconsistent results or missing observations make that comparison unavailable. The entire trace stays outside the agent's writable files.
+
+The observation records where the two programs first differ on the page, the intervals where they return different outputs and the difference at the end. Intermediate differences can disappear and return. A page may cover only part of the sequence. A reviewer can request the next page without changing the full input. There is no assumption that a difference is a defect. The reviewer must reason from the public instructions and check the end state.
+
+The [diagnostic replay](../bench/CONTINUATIONS.md#the-cost-of-stopping-early) uses references only after the attempts have ended. During a task, neither the trace nor a model context can access these answers. A prefix cannot replace the authored regression case or clear an obligation.

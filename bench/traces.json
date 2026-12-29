@@ -1,0 +1,58 @@
+{
+  "protocol": "prefix-inspection-v1",
+  "diagnostic": true,
+  "rows": [
+    {
+      "task": "lantern",
+      "sample": "d3",
+      "arm": "replay",
+      "steps": 16,
+      "firstChange": 1,
+      "firstError": 8,
+      "matchingChanges": 7,
+      "wrongChanges": 9,
+      "repeated": true,
+      "unchanged": true,
+      "submittedMatchesEdit": true
+    },
+    {
+      "task": "lantern",
+      "sample": "main-02",
+      "arm": "full",
+      "steps": 18,
+      "firstChange": 1,
+      "firstError": 14,
+      "matchingChanges": 13,
+      "wrongChanges": 5,
+      "repeated": true,
+      "unchanged": true,
+      "submittedMatchesEdit": true
+    },
+    {
+      "task": "harbor",
+      "sample": "main-03",
+      "arm": "full",
+      "steps": 33,
+      "firstChange": 5,
+      "firstError": 25,
+      "matchingChanges": 20,
+      "wrongChanges": 9,
+      "repeated": true,
+      "unchanged": true,
+      "submittedMatchesEdit": true
+    },
+    {
+      "task": "atlas",
+      "sample": "main-01",
+      "arm": "control",
+      "steps": 18,
+      "firstChange": 5,
+      "firstError": 15,
+      "matchingChanges": 10,
+      "wrongChanges": 4,
+      "repeated": true,
+      "unchanged": true,
+      "submittedMatchesEdit": true
+    }
+  ]
+}

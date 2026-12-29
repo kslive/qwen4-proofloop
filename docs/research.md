@@ -45,3 +45,9 @@ A candidate needs independent evaluation with the same model, tools and inputs a
 [Spec-Driven PBT](https://arxiv.org/abs/2611.15920) motivates deriving properties from a specification before inspecting an implementation. [PBT-Bench](https://arxiv.org/abs/2605.15229) motivates checking the properties themselves against defective implementations. [MR-Coupler](https://arxiv.org/abs/2604.10126) studies relations between executions.
 
 Proofloop's [independent comparisons](projects.md#independent-comparisons) use a separate context and a deliberately small vocabulary of matching or differing observations. The same mechanism supports executable inputs and read-only document queries. A hypothesis can fail, be irrelevant or yield no observable result. These are design influences. The papers' performance numbers do not transfer to local Qwen4.
+
+## Following a change through a long input
+
+[Zeller and Hildebrandt](https://www.st.cs.uni-saarland.de/publications/files/zeller-tse-2002.pdf) study reducing a failing input while retaining the failure. Our [trace](design.md#tracing-a-stateful-example) addresses a narrower question. A reviewer can see where two revisions start producing different outputs without a trusted oracle. It looks at intact prefixes, preserves the full example and makes no claim of minimality or correctness.
+
+A separate issue concerned counting rows in temporary query results. The [SQLite authorizer](https://www.sqlite.org/c3ref/set_authorizer.html) can report a read without a named column. The [query tool](../src/query.cpp) recognizes a restricted set of declared common table expressions and excludes named [database objects](https://www.sqlite.org/c3ref/table_column_metadata.html) and registered modules before evaluating a read. The exception only applies to an empty column without a schema. Database metadata remains outside the query interface.

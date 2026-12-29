@@ -11,6 +11,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <vector>
 #include <sys/resource.h>
 
 namespace {
@@ -34,12 +35,99 @@ string text(json_object* v){
 void execute(sqlite3 *db,const char* trusted){
  need(sqlite3_exec(db,trusted,nullptr,nullptr,nullptr)==SQLITE_OK,"scratch setup");
 }
-int allow(void*,int code,const char* name,const char* value,const char*,const char*){
+// SQLite can report COUNT(*) on a transient WITH result as a read of
+// an empty column with no schema. Names alone cannot distinguish this
+// from a real table. Limit that case to unqualified top-level CTEs,
+// excluding all database objects and registered table modules up front.
+struct QueryScope {
+ vector<string> tables;
+ bool has(const char* key)const noexcept{
+  for(const auto& item:tables)if(!sqlite3_stricmp(item.c_str(),key))return true;
+  return false;
+ }
+ static bool ident(char c){
+  return (c>='a'&&c<='z')||(c>='A'&&c<='Z')||c=='_'||(c>='0'&&c<='9');
+ }
+ static vector<string> declared(const string& sql){
+  size_t i=0;
+  auto space=[&](){while(i<sql.size()&&strchr(" \t\r\n\f",sql[i]))++i;};
+  auto word=[&](const char* key){
+   space();size_t n=strlen(key);
+   if(i+n>sql.size()||sqlite3_strnicmp(sql.data()+i,key,int(n))||
+       (i+n<sql.size()&&ident(sql[i+n])))return false;
+   i+=n;return true;
+  };
+  auto group=[&](){
+   space();
+   if(i==sql.size()||sql[i]!='(')return false;
+   int depth=0;
+   while(i<sql.size()){
+    char c=sql[i++];
+    if(c=='(')++depth;
+    else if(c==')'){if(--depth==0)return true;}
+    else if(c=='\''||c=='"'||c=='['||c=='`'){
+     auto end=c=='['?']':c;
+     for(;;){
+      auto z=sql.find(end,i);if(z==string::npos)return false;
+      i=z+1;
+      if(c=='['||i==sql.size()||sql[i]!=end)break;
+      ++i;
+     }
+    }else if(i<sql.size()&&((c=='-'&&sql[i]=='-')||(c=='/'&&sql[i]=='*')))return false;
+   }
+   return false;
+  };
+  vector<string> names;
+  if(!word("WITH"))return names;
+  word("RECURSIVE");
+  do{
+   space();auto start=i;
+   while(i<sql.size()&&ident(sql[i]))++i;
+   if(start==i||i-start>128||names.size()>=256)return names;
+   auto key=sql.substr(start,i-start);space();
+   if(i<sql.size()&&sql[i]=='('&&!group())return names;
+   if(!word("AS"))return names;
+   if(word("NOT")){if(!word("MATERIALIZED"))return names;}
+   else word("MATERIALIZED");
+   if(!group())return names;
+   names.push_back(std::move(key));
+   space();
+  }while(i<sql.size()&&sql[i++]==',');
+  return names;
+ }
+ QueryScope(sqlite3* db,const string& sql){
+  auto candidates=declared(sql);
+  if(candidates.empty())return;
+  // This is a fixed host query executed before the authorization callback.
+  // Leave the exception disabled on builds without module introspection.
+  sqlite3_stmt* p=nullptr;
+  int rc=sqlite3_prepare_v2(db,"PRAGMA module_list",-1,&p,nullptr);
+  Statement list(p,sqlite3_finalize);
+  if(rc!=SQLITE_OK||!p)return;
+  QueryScope modules;
+  while((rc=sqlite3_step(p))==SQLITE_ROW){
+   const auto* key=sqlite3_column_text(p,0);
+   if(!key)return;
+   modules.tables.emplace_back(reinterpret_cast<const char*>(key));
+  }
+  if(rc!=SQLITE_DONE||!modules.has("json_each")||!modules.has("json_tree"))return;
+  for(const auto& candidate:candidates){
+   const auto* key=candidate.c_str();
+   if(!sqlite3_strnicmp(key,"sqlite_",7)||!sqlite3_strnicmp(key,"pragma_",7)||modules.has(key))continue;
+   if(sqlite3_table_column_metadata(db,nullptr,key,nullptr,nullptr,nullptr,nullptr,nullptr,nullptr)==SQLITE_ERROR)
+    tables.push_back(candidate);
+  }
+ }
+ QueryScope()=default;
+};
+int allow(void* context,int code,const char* name,const char* value,const char* schema,const char*){
  switch(code){
   case SQLITE_SELECT:
   case SQLITE_RECURSIVE: return SQLITE_OK;
   case SQLITE_READ:
    if(name&&(!sqlite3_stricmp(name,"files")||!sqlite3_stricmp(name,"json_each")||!sqlite3_stricmp(name,"json_tree")))return SQLITE_OK;
+   if(!schema&&value&&!*value&&name&&*name&&context&&
+      static_cast<const QueryScope*>(context)->has(name))return SQLITE_OK;
    break;
   case SQLITE_FUNCTION:{
    static const char *const allowed[]={
@@ -132,6 +220,7 @@ void run(){
  auto docs=field(arg.get(),"files",json_type_array);
  auto sql=text(field(arg.get(),"sql",json_type_string));
  need(!sql.empty()&&sql.size()<=MiB,"query size");
+ QueryScope scope;
  sqlite3 *raw=nullptr;
  int rc=sqlite3_open_v2(":memory:",&raw,SQLITE_OPEN_READWRITE|SQLITE_OPEN_CREATE|SQLITE_OPEN_MEMORY|SQLITE_OPEN_PRIVATECACHE,nullptr);
  DB db(raw,sqlite3_close);
@@ -173,7 +262,8 @@ void run(){
  execute(raw,"SELECT key,value FROM json_each('[]'); SELECT key,value FROM json_tree('{}'); PRAGMA query_only=ON;");
  auto end=Clock::now()+chrono::seconds(8);
  sqlite3_progress_handler(raw,4000,interrupt,&end);
- need(sqlite3_set_authorizer(raw,allow,nullptr)==SQLITE_OK,"authorizer unavailable");
+ scope=QueryScope(raw,sql);
+ need(sqlite3_set_authorizer(raw,allow,&scope)==SQLITE_OK,"authorizer unavailable");
  auto q=compile(raw,sql);
  const int cols=sqlite3_column_count(q.get());
  need(cols>0,"empty projection");

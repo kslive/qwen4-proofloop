@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="heading">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="786" viewBox="0 0 1200 786" role="img" aria-labelledby="heading">
 <title id="heading">Recovery diagnostics. Each row begins with a recorded sequence of actions.</title>
 <defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffeed5" opacity=".23"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="660" fill="#10172e"/>
+<rect x="0" y="0" width="1200" height="786" fill="#10172e"/>
 <rect x="0" y="0" width="1200" height="148" fill="#ffeed5"/>
 <text x="52" y="47" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">06   /   RECOVERY     +     DIAGNOSTIC ONLY</text>
 <text x="51" y="109" font-size="55" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#10172e" letter-spacing="-1.6">From a saved state</text>
 <rect x="787" y="0" width="413" height="148" fill="#064cb9"/>
 <rect x="1060" y="0" width="140" height="148" fill="url(#dots)"/>
-<text x="828" y="70" font-size="43" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">17</text>
+<text x="828" y="70" font-size="43" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">23</text>
 <text x="830" y="109" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">NEW QWEN4 CALLS</text>
 <path d="M1089 93L1101 73" fill="none" stroke="#fc481b" stroke-width="5"/>
 <path d="M1110 93L1122 73" fill="none" stroke="#fc481b" stroke-width="5"/>
@@ -106,14 +106,46 @@
 <path d="M1078 502L1090 514" fill="none" stroke="#10172e" stroke-width="4"/>
 <path d="M1078 514L1090 502" fill="none" stroke="#10172e" stroke-width="4"/>
 <text x="1084" y="554" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">REJECT</text>
-<rect x="0" y="593" width="1200" height="67" fill="#064cb9"/>
-<text x="52" y="635" font-size="23" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">The first row of squares shows the starting checks. The second shows the final files.</text>
+<path d="M52 588L1148 588" fill="none" stroke="#41547a" stroke-width="1"/>
+<rect x="52" y="610" width="54" height="30" fill="#fc481b"/>
+<text x="79" y="632" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#10172e" letter-spacing="1">D4</text>
+<text x="120" y="635" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#ffeed5">Atlas</text>
+<text x="52" y="680" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">C9   /   ISOLATE</text>
+<text x="280" y="633" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#9ecbff">13</text>
+<text x="331" y="633" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">REPLAY</text>
+<text x="280" y="680" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">6</text>
+<text x="331" y="679" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">LIVE</text>
+<rect x="494" y="616" width="14" height="18" fill="#9ecbff"/>
+<rect x="512" y="616" width="14" height="18" fill="#9ecbff"/>
+<rect x="530" y="616" width="14" height="18" fill="#9ecbff"/>
+<rect x="548" y="616" width="14" height="18" fill="#9ecbff"/>
+<rect x="566" y="616" width="14" height="18" fill="#9ecbff"/>
+<rect x="584" y="616" width="14" height="18" fill="#374466"/>
+<rect x="602" y="616" width="14" height="18" fill="#374466"/>
+<text x="700" y="634" font-size="23" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">5/7</text>
+<rect x="494" y="662" width="14" height="18" fill="#ffeed5"/>
+<rect x="512" y="662" width="14" height="18" fill="#ffeed5"/>
+<rect x="530" y="662" width="14" height="18" fill="#ffeed5"/>
+<rect x="548" y="662" width="14" height="18" fill="#ffeed5"/>
+<rect x="566" y="662" width="14" height="18" fill="#ffeed5"/>
+<rect x="584" y="662" width="14" height="18" fill="#ffeed5"/>
+<rect x="602" y="662" width="14" height="18" fill="#ffeed5"/>
+<text x="700" y="680" font-size="23" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">7/7</text>
+<text x="741" y="646" font-size="29" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">28/28</text>
+<text x="741" y="677" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">CASES</text>
+<text x="910" y="656" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Yes</text>
+<circle cx="1084" cy="634" r="18" fill="#064cb9"/>
+<path d="M1075 633L1081 640" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M1080 640L1093 627" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<text x="1084" y="680" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">ACCEPT</text>
+<rect x="0" y="719" width="1200" height="67" fill="#064cb9"/>
+<text x="52" y="761" font-size="23" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">The first row of squares shows the starting checks. The second shows the final files.</text>
 <path d="M16 24L32 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
 <path d="M24 16L24 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M16 636L32 636" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M24 628L24 644" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M16 762L32 762" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 754L24 770" fill="none" stroke="#ffeed5" stroke-width="1"/>
 <path d="M1168 24L1184 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
 <path d="M1176 16L1176 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M1168 636L1184 636" fill="none" stroke="#ffeed5" stroke-width="1"/>
-<path d="M1176 628L1176 644" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 762L1184 762" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 754L1176 770" fill="none" stroke="#ffeed5" stroke-width="1"/>
 </svg>

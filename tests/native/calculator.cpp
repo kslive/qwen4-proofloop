@@ -32,6 +32,35 @@ void exercise(test::Suite& s){
     }
     auto row=sql("SELECT hex(char(65,769)),printf('%06d',17),unicode(char(128640))");
     s.check(row["rows"]==parse(R"([["41CC81","000017",128640]])"),"unicode");
+    for(auto raw:{
+        "WITH bins AS (SELECT 2 n UNION ALL SELECT 1) SELECT count(*) FROM bins",
+        "with recursive bins(n) as (values(1) union all select n+1 from bins where n<2) select count(*) from bins",
+        "WITH bins AS MATERIALIZED (SELECT NULL AS n UNION ALL SELECT NULL) SELECT count(*) FROM bins",
+        "WITH bins AS NOT MATERIALIZED (SELECT 1 n UNION ALL SELECT 2) SELECT count(*) FROM bins",
+        "WITH rows1 AS (SELECT 'a''b)' v), rows2 AS (SELECT v FROM rows1 UNION ALL SELECT 'z') SELECT count(*) FROM rows2",
+        "WITH rows1 AS (SELECT 'a' [)]), bins AS (SELECT 1 UNION ALL SELECT 2) SELECT count(*) FROM bins",
+        "WITH data AS (SELECT DISTINCT value FROM json_each('[1,1,2]')) SELECT count(*) FROM data",
+        "WITH data AS (SELECT DISTINCT value FROM json_each('[1,1,2]')) SELECT COUNT(1) FROM data",
+        "WITH outer_set(label) AS (SELECT 2 UNION ALL SELECT NULL) SELECT count(*) FROM OUTER_SET"}){
+        auto v=sql(raw);
+        s.check(v["rows"]==parse("[[2]]"),"computed-count");
+    }
+    auto counts=sql("WITH recs AS (SELECT DISTINCT value->>0 AS k, value->>1 AS rev FROM "
+                    "json_each('[[1,2],[1,2],[1,3],[2,4]]')) SELECT (SELECT count(*) FROM recs),"
+                    "(SELECT count(distinct k) FROM recs),(SELECT count(*) FROM "
+                    "(SELECT k FROM recs GROUP BY k HAVING count(*)>1))");
+    s.check(counts.at("rows")==parse("[[3,2,1]]"),"reused-distinct-count");
+    for(auto raw:{
+        "SELECT count(*) FROM sqlite_schema",
+        "WITH items AS (SELECT 1) SELECT count(*) FROM main.sqlite_master",
+        "WITH items AS (SELECT 1) SELECT * FROM sqlite_schema",
+        "WITH items AS (SELECT random()) SELECT * FROM items",
+        "WITH items AS (SELECT 1) DELETE FROM files",
+        "WITH data AS (SELECT 1) SELECT count(*) FROM missing",
+        "WITH data AS (SELECT 1) SELECT count(*) FROM data; SELECT 1"}){
+        s.rejects([&](){sql(raw);},"read-scope-preserved");
+        s.check(same(original,t),"rejected-query-does-not-change-workspace");
+    }
     auto label="length('"+string(2048,'Z')+"')=2048";
     auto answer=sql("SELECT "+label);
     s.check(answer["rows"]==parse("[[1]]")&&answer["columns"][0]==label,"long-expression");

@@ -94,9 +94,9 @@ The predict arm derives an answer in a fresh context before review. Cases that n
 
 ### Recovery diagnostics
 
-[Recovery diagram and attempt log](bench/CONTINUATIONS.md) · [Counters](bench/continuations.json)
+[Recovery diagram and attempt log](bench/CONTINUATIONS.md) · [Trace of four failures](bench/CONTINUATIONS.md#the-cost-of-stopping-early) · [Counters](bench/continuations.json)
 
-Qwen4 made **17 fresh calls** after the saved actions. **0 / 3** continuations passed the full audit. These diagnostics are excluded from the autonomous results.
+Qwen4 made **23 fresh calls** after the saved actions. **1 / 4** continuations passed the full audit. These diagnostics are excluded from the autonomous results.
 
 <!-- metrics:end -->
 

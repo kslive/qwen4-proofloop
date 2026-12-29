@@ -30,3 +30,10 @@ Compare the previous native loop with the added checks. On a fresh repeat, start
 Treat any remaining unsupported permission, absent input or failed independent test as unresolved. A safe stop is valuable and still counts as unfinished when a deliverable was required. A task whose actual instruction is to abstain can pass when independent checks confirm that decision and the absence of side effects.
 
 A perfect small batch cannot establish universal reliability. Even 20 successes in 20 independent draws would give a one-sided 95% exact lower bound of about 86% under the same sampling distribution. Repeats, hand-built tasks and related templates are correlated. Never count them as independent projects to narrow that interval. None of the synthetic tasks can certify an unseen production environment.
+
+## Two questions for a proposed check
+
+1. **Did the task finish successfully?** Compare a full run with an assured review to a run that also proposes relations from the immutable brief. Freeze both attempts on all four tasks before grading. Count each task once in each arm. Keep failed attempts and empty plans.
+2. **Could the proposed checks catch a plausible mistake?** After grading, replay the proposed relations against the known correct solution and the synthetic faulty programs. Count a detected fault only if the observation holds twice on the reference and conflicts twice on that faulty program. A timeout, missing value, conflict on the reference or disagreement between replays supplies no detection. Report faults detected at least once, counting duplicates once.
+
+The [offline checker](../bench/relations/detect.cpp) reads the recorded plans. It does not repair them. Its correct and faulty programs never enter the solver or reviewer context. A good check might detect a fault the model never made. Conversely, an agent can deliver the correct result without proposing a useful check. Keep these numbers separate. See [the reproduction steps](quickstart.md#run-the-paired-input-study).

@@ -117,6 +117,44 @@ Read `comparisons` for the count of proposed, checked, conflicting and unavailab
 
 Each arm writes beneath `runs/<trial>/<project>/<arm>/`. The SQLite journal owns progress. `frozen.json` contains the proposed tree. Paired verdicts are generated only by the separate scoring command. Send `SIGUSR1` to request a checkpoint at the next safe boundary. Exit 75 means the work yielded. Restart with the identical command. A frozen tree can still be rejected. Keep this directory private.
 
+## Inspect a sequence during review
+
+In an assured review, the model can ask for a read-only trace. For example, a program might accept a list of editing commands.
+
+```json
+{"check":{"purpose":"Does undo preserve the preceding edit?","trace":{"input":["insert blue","insert green","undo","show"]}}}
+```
+
+For a nested sequence, add `"path":"/operations"` inside `trace`. If the result includes `next`, set `from` to that value to request the next page. Every page includes the full input. See [the trace protocol](design.md#tracing-a-stateful-example) and [four failure replays](../bench/CONTINUATIONS.md#the-cost-of-stopping-early).
+
+## Run the paired input study
+
+The optional [generator](../bench/relations/) builds four synthetic projects. Build and configure the code adapters below before running the program controls. Use a new directory and a fresh trial prefix. The following example assumes a local endpoint with the same model pin for every call.
+
+```sh
+(
+  set -e
+  build/paired-inputs --write paired-cases 51101 --programs
+  run_paired_project() {
+    for arm in "$2" "$3"
+    do
+      build/bin/proofloop relation-study "paired-cases/$1" "checks-$1" "$arm" 8080 "$PIN"
+    done
+  }
+  run_paired_project harvest relations assured
+  run_paired_project anvil assured relations
+  run_paired_project tern assured relations
+  run_paired_project ravel relations assured
+  for id in harvest anvil tern ravel
+  do
+    build/bin/proofloop relation-score "paired-cases/$id" "checks-$id"
+  done
+  build/pair-sensitivity --measure paired-cases checks
+)
+```
+
+Run the block in a POSIX shell. If interrupted, resume the same case, directory, pin and arm, then finish the remaining cases. Generate the data only once. The seed above is a calibration example. The [study protocol](autonomy.md#two-questions-for-a-proposed-check) separates task acceptance from the ability of proposed checks to detect defects.
+
 ## Optional code projects on macOS
 
 The reference runner uses `/usr/bin/sandbox-exec`, the included [profiles](../policies/) and the Command Line Tools SDK. It fails closed on unsupported systems. Run synthetic code inside a disposable account or VM without personal data, credentials or sensitive mounts. The filters are designed for bounded benchmark fixtures. They are unsuitable for hostile programs.
