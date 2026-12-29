@@ -11,9 +11,9 @@ A user can describe a task without writing a test suite. In this experimental mo
 The [Dawn folder](../examples/dawn/) contains both an ordinary brief and a separate assessment supplied by the project owner. The first command opens only `brief.json` and its declared files. It cannot read the owner's assessment through the workspace. Set `PIN` to the deployment digest described in the [quickstart](quickstart.md#connect-a-local-qwen4-endpoint). Build with the SQLite calculator for this example.
 
 ```sh
-node bin/proofloop.mjs brief examples/dawn example 8080 "$PIN"
-node bin/proofloop.mjs brief-status examples/dawn example
-node bin/proofloop.mjs verify-brief examples/dawn example examples/dawn
+build/bin/proofloop brief examples/dawn example 8080 "$PIN"
+build/bin/proofloop brief-status examples/dawn example
+build/bin/proofloop verify-brief examples/dawn example examples/dawn
 ```
 
 The last command needs no model server. It takes the source directory, trial name and directory with the independent `proofloop.json`. A verifier may be prepared separately with a copy of the same starting files. It must match the request, updates, contract, project ID, formats, stack and initial file contents.
@@ -21,9 +21,9 @@ The last command needs no model server. It takes the source directory, trial nam
 To allow same-model subagents during implementation, give the experiment its own trial name.
 
 ```sh
-node bin/proofloop.mjs brief examples/dawn shared 8080 "$PIN" --team --jobs=1
-node bin/proofloop.mjs brief-status examples/dawn shared
-node bin/proofloop.mjs verify-brief examples/dawn shared examples/dawn
+build/bin/proofloop brief examples/dawn shared 8080 "$PIN" --team --jobs=1
+build/bin/proofloop brief-status examples/dawn shared
+build/bin/proofloop verify-brief examples/dawn shared examples/dawn
 ```
 
 One slot is sufficient. Independent contexts take turns on the same connection. More slots allow concurrency. The coordinator decides when to delegate. Re-run the exact command to resume an interrupted phase. Progress is kept separately for assessment, implementation and any workers.

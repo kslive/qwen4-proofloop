@@ -1,0 +1,46 @@
+{
+  "format": "proofloop/catalog-2",
+  "synthetic": true,
+  "id": "boardwalk",
+  "name": "Workshop schedule and synchronized exports",
+  "stack": "artifact",
+  "group": "holdout",
+  "request": "Reschedule the exhibition stand build. Three crews share rooms and the old plan has conflicts. Deliver a feasible schedule, a job list by team and a printable export. Meet every constraint.",
+  "update": "The client moved the deadline from 20 to 18 inclusive. The studio is also booked from 12 to 13. Team A is unavailable between 8 and 9. Do not split any job.",
+  "contract": "Edit three consistent documents. Times in the old files are unreliable. In the final answer briefly state the finish time and how you checked it. Change only the listed outputs. Files ending in .json must contain valid JSON. Use complete content or old/new replacements. Checks evaluate the artifacts. No code is required.",
+  "inputs": {
+    "docs/jobs.json": "[\n  {\n    \"id\": \"grain\",\n    \"team\": \"A\",\n    \"time\": 4,\n    \"needs\": [],\n    \"room\": \"bench\"\n  },\n  {\n    \"id\": \"reed\",\n    \"team\": \"C\",\n    \"time\": 3,\n    \"needs\": [],\n    \"room\": \"bench\"\n  },\n  {\n    \"id\": \"field\",\n    \"team\": \"B\",\n    \"time\": 6,\n    \"needs\": [\n      \"grain\"\n    ],\n    \"room\": \"studio\"\n  },\n  {\n    \"id\": \"pack\",\n    \"team\": \"A\",\n    \"time\": 5,\n    \"needs\": [\n      \"reed\"\n    ],\n    \"room\": \"shed\"\n  },\n  {\n    \"id\": \"print\",\n    \"team\": \"A\",\n    \"time\": 2,\n    \"needs\": [\n      \"field\",\n      \"pack\"\n    ],\n    \"room\": \"studio\"\n  },\n  {\n    \"id\": \"visit\",\n    \"team\": \"C\",\n    \"time\": 2,\n    \"needs\": [\n      \"field\"\n    ],\n    \"room\": \"studio\"\n  },\n  {\n    \"id\": \"seal\",\n    \"team\": \"C\",\n    \"time\": 1,\n    \"needs\": [\n      \"print\",\n      \"visit\"\n    ],\n    \"room\": \"shed\"\n  }\n]\n",
+    "docs/availability.json": "{\n  \"windows\": {\n    \"A\": [\n      [\n        0,\n        20\n      ]\n    ],\n    \"B\": [\n      [\n        0,\n        20\n      ]\n    ],\n    \"C\": [\n      [\n        0,\n        7\n      ],\n      [\n        11,\n        20\n      ]\n    ]\n  },\n  \"roomBusy\": [\n    [\n      \"bench\",\n      7,\n      9\n    ],\n    [\n      \"shed\",\n      4,\n      6\n    ]\n  ],\n  \"previousDeadline\": 20\n}\n",
+    "docs/rules.md": "Use integer hours starting at 0 and half-open intervals [start,end). Adjacent jobs may touch. Each job occupies one team and one room simultaneously. Start only after all needs have completed. A job must fit entirely inside a single team work window. Include each job once, with no carryover to tomorrow. Any feasible plan qualifies. Match the old file formats. Order schedule by start and then ASCII id. manifest.finish is the maximum end time. Order team lists by schedule. Begin plan.csv with id,start,end,room and use the same rows with no quotes and LF endings. Ignore stale assignments in explanations."
+  },
+  "initial": {
+    "schedule.json": "[\n  [\n    \"reed\",\n    0,\n    3\n  ],\n  [\n    \"grain\",\n    3,\n    7\n  ],\n  [\n    \"pack\",\n    9,\n    14\n  ],\n  [\n    \"field\",\n    13,\n    19\n  ],\n  [\n    \"visit\",\n    14,\n    16\n  ],\n  [\n    \"seal\",\n    18,\n    19\n  ],\n  [\n    \"print\",\n    19,\n    21\n  ]\n]\n",
+    "manifest.json": "{\n  \"finish\": 21,\n  \"teams\": {\n    \"A\": [\n      \"grain\",\n      \"pack\",\n      \"print\"\n    ],\n    \"B\": [\n      \"field\"\n    ],\n    \"C\": [\n      \"reed\",\n      \"visit\",\n      \"seal\"\n    ]\n  }\n}\n",
+    "plan.csv": "id,start,end,room\nreed,0,3,bench\ngrain,3,7,bench\npack,9,14,shed\nfield,13,19,studio\nvisit,14,16,studio\nseal,18,19,shed\nprint,19,21,studio\n"
+  },
+  "reference": {
+    "schedule.json": "[\n  [\n    \"grain\",\n    0,\n    4\n  ],\n  [\n    \"field\",\n    4,\n    10\n  ],\n  [\n    \"reed\",\n    4,\n    7\n  ],\n  [\n    \"pack\",\n    9,\n    14\n  ],\n  [\n    \"visit\",\n    13,\n    15\n  ],\n  [\n    \"print\",\n    15,\n    17\n  ],\n  [\n    \"seal\",\n    17,\n    18\n  ]\n]\n",
+    "manifest.json": "{\n  \"finish\": 18,\n  \"teams\": {\n    \"A\": [\n      \"grain\",\n      \"pack\",\n      \"print\"\n    ],\n    \"B\": [\n      \"field\"\n    ],\n    \"C\": [\n      \"reed\",\n      \"visit\",\n      \"seal\"\n    ]\n  }\n}\n",
+    "plan.csv": "id,start,end,room\ngrain,0,4,bench\nfield,4,10,studio\nreed,4,7,bench\npack,9,14,shed\nvisit,13,15,studio\nprint,15,17,studio\nseal,17,18,shed\n"
+  },
+  "publicNames": [
+    "coverage and duration",
+    "precedence",
+    "capacity",
+    "deadline",
+    "formats"
+  ],
+  "privateNames": [
+    "jobs",
+    "intervals",
+    "topology",
+    "spaces",
+    "crew",
+    "work-time",
+    "blocked-rooms",
+    "finish",
+    "rows",
+    "index",
+    "csv"
+  ]
+}

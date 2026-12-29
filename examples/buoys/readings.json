@@ -1,0 +1,86 @@
+[
+  {
+    "id": "e3",
+    "coast": "east",
+    "reading": 6,
+    "calibration": false
+  },
+  {
+    "id": "w7",
+    "coast": "west",
+    "reading": 17,
+    "calibration": false
+  },
+  {
+    "id": "e1",
+    "coast": "east",
+    "reading": 8,
+    "calibration": false
+  },
+  {
+    "id": "w8",
+    "coast": "west",
+    "reading": 0,
+    "calibration": false
+  },
+  {
+    "id": "e2",
+    "coast": "east",
+    "reading": 9,
+    "calibration": false
+  },
+  {
+    "id": "w9",
+    "coast": "west",
+    "reading": 12,
+    "calibration": false
+  },
+  {
+    "id": "e6",
+    "coast": "east",
+    "reading": null,
+    "calibration": false
+  },
+  {
+    "id": "w4",
+    "coast": "west",
+    "reading": 7,
+    "calibration": false
+  },
+  {
+    "id": "e2",
+    "coast": "east",
+    "reading": 3,
+    "calibration": true
+  },
+  {
+    "id": "e3",
+    "coast": "east",
+    "reading": 8,
+    "calibration": false
+  },
+  {
+    "id": "w7",
+    "coast": "west",
+    "reading": null,
+    "calibration": false
+  },
+  {
+    "id": "w5",
+    "coast": "west",
+    "reading": 7,
+    "calibration": false
+  },
+  {
+    "id": "e4",
+    "coast": "east",
+    "reading": 0,
+    "calibration": false
+  },
+  {
+    "id": "w3",
+    "coast": "west",
+    "reading": 9,
+    "calibration": true
+  }
+]

@@ -10,18 +10,18 @@
 
 ## Run it
 
-Build the controller, context selector, journal and screenshot sampler. The included replay is offline and scripted. Its first completion claim fails and triggers repair.
+The demo runs a scripted task offline. An early completion claim fails, the author repairs the work, and the verifier grades the new files. Install the [build dependencies](docs/quickstart.md) first.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-node bin/proofloop.mjs demo
+build/bin/proofloop demo
 ```
 
-[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Start without tests](docs/brief.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
+[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Start without tests](docs/brief.md) · [Read the project loader](src/native/project.cpp) · [Browse the fixtures](fixtures/)
 
-The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI.
+The CLI, model client, planner, editing tools, verifier, journal, context manager and benchmark renderer use C++20. ARM64 and x86-64 builds can use assembly for byte comparison. Node.js is needed only to execute JavaScript or React Native code under test.
 
 ## Subagents
 
@@ -29,38 +29,60 @@ A solo run keeps planning, edits and review in one loop. Enable delegation and t
 
 ```sh
 # Use a verified local deployment digest as described in the quickstart.
-node bin/proofloop.mjs solve folio solo-run 8080 "$PIN"
-node bin/proofloop.mjs solve folio team-run 8080 "$PIN" --team
+build/bin/proofloop solve folio solo-run 8080 "$PIN"
+build/bin/proofloop solve folio team-run 8080 "$PIN" --team
 ```
 
 ![One Qwen4 endpoint serves both the solo and delegated Folio workflows.](art/contexts.svg)
 
 The same Qwen4 endpoint handled both runs. Two subagents reviewed rights and audio takes in separate contexts, one at a time. The coordinator edited all three files. The two frozen file trees were identical. The solo run took **5 calls** and the delegated run **10**. One project cannot establish which mode is more reliable.
 
-On **Estuary**, the coordinator assigned two modules to subagents. The first merged version passed 60/90 withheld checks. The first solo version passed 69/90. Both finished at **90/90**. The solo run used 8 calls and the delegated run used 14. [See the integration checks](bench/RESULTS.md#integrating-two-worker-edits)
+On **Estuary**, the coordinator assigned two modules to subagents. The first merged version passed 60/90 withheld checks. The first solo version passed 69/90. Both finished at **90/90**. The solo run used 8 calls and the delegated run used 14. [See the integration checks](bench/ARCHIVE.md#integrating-two-worker-edits)
 
-[Isolation and restart](docs/delegation.md) · [Study details](bench/RESULTS.md#one-endpoint-study) · [Research notes](docs/research.md)
+[Isolation and restart](docs/delegation.md) · [Study details](bench/ARCHIVE.md#one-endpoint-study) · [Research notes](docs/research.md)
 
 ## Results
 
-The benchmark covers **20 synthetic projects** with 626 checks, including 519 held out from the agent. Each arm uses the same standard Qwen4 weights, task files and editing tools. No cloud model grades the work.
+[Fixed baseline](bench/RESULTS.md) · [Native attempts](bench/NATIVE.md) · [Field tests](bench/FIELD.md) · [Microbenchmarks](bench/KERNELS.md) · [Earlier studies](bench/ARCHIVE.md)
+
+Every chart below comes from the same checked input as its table. The fixed baseline predates the C++ port. [Input language and revisions](docs/method.md#input-language-and-revision)
+
+<!-- metrics:start -->
+
+### Fixed baseline study
 
 **8 of 20 projects scored.** Proofloop passed **6 / 8** and control passed **6 / 8**. Both passed 5. Only Proofloop passed 1, only control passed 1, and neither passed 1. These are interim results.
 
-![Accepted projects by stack. Proofloop 6 of 8, control 6 of 8](art/quality.svg)
+![Accepted projects by stack on 8 matched pairs](art/quality.svg)
 
 | Cohort | Pairs scored | Control passes | Proofloop passes | Held-out checks per arm |
 |---|---:|---:|---:|---:|
 | Main | 8 / 12 | 6 | 6 | 234 |
-| Transfer | 0 / 8 | — | — | — |
+| Holdout | 0 / 8 | — | — | — |
 
-A project counts once. It must pass the hidden checks and meet every delivery requirement, including a valid regression test where requested. The paired study uses a fixed controller. Later features have separate evaluations. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
+Across all functional checks, the control passed **198/234** and Proofloop passed **234/234**. A whole task also needs a successful submission and every required check. These pairs use the original frozen build. Later changes have separate evaluations. [Scorecard](bench/RESULTS.md) · [Method](docs/method.md) · [Data](bench/results.json)
 
-### Follow-up tests
+### Native development runs
 
-![Six short requests in three modes. Each column represents one complete task.](art/field.svg)
+![Every recorded C++ pilot, with workers, calls, hidden results and delivery](art/native.svg)
 
-**All three modes passed all 6 short requests.** The coordinator never delegated. The revised solo mode used 43 calls, compared with 31 for the earlier engine. These tasks show no quality gain from the extra work. [Attempts and scoring rules](bench/FIELD.md)
+**4 / 7 accepted.** 7 / 7 passed every hidden case. 3 passed the hidden cases without a submission. 0 claimed completion and failed the independent decision.
+
+These runs cover diagnostics and retries on different builds. [Attempt log and setup](bench/NATIVE.md) · [Scoring rules](docs/autonomy.md) · [C++ and assembly measurements](bench/KERNELS.md)
+
+### New tasks under frozen rules
+
+![Short requests in three modes. Each column represents one complete task.](art/field.svg)
+
+**Short requests**
+
+Earlier solo **6/6** · Revised solo **6/6** · Optional team **6/6**
+
+The coordinator used subagents on 0 of 6 team attempts.
+
+[All attempts, seeded defects and task files](bench/FIELD.md)
+
+<!-- metrics:end -->
 
 ## Recovery
 
@@ -79,22 +101,22 @@ A project counts once. It must pass the hidden checks and meet every delivery re
 **No test suite yet?** [Start with a brief](docs/brief.md). Qwen4 can draft checks in a separate context. Its own checks can produce a candidate. Only independent checks can approve delivery.
 
 ```sh
-node bin/proofloop.mjs inspect examples/dawn
-node bin/proofloop.mjs work examples/dawn first-run 8080 "$PIN"
+build/bin/proofloop inspect examples/dawn
+build/bin/proofloop work examples/dawn first-run 8080 "$PIN"
 ```
 
 The [Dawn example](examples/dawn/proofloop.json) uses the optional SQLite calculator. The same project also supports `--team`. The catalog below uses the same controller with different validators.
 
 | Area | Example project | What the verifier checks |
 |---|---|---|
-| Swift | [Text editing](fixtures/atlas.mjs) | Selection ranges, emoji edits and undo |
-| Kotlin/JVM | [Booking changes](fixtures/cabin.mjs) | Atomic moves and recovery on failure |
-| React Native | [Live search](fixtures/lantern.mjs) | Interaction traces, network changes and stale results |
-| JavaScript | [Build scheduler](fixtures/switchyard.mjs) | Dependency ordering and build waves |
-| Structured data | [Ledger reconciliation](fixtures/mosaic.mjs) | Agreement between records and a report |
+| Swift | [Text editing](fixtures/atlas.json) | Selection ranges, emoji edits and undo |
+| Kotlin/JVM | [Booking changes](fixtures/cabin.json) | Atomic moves and recovery on failure |
+| React Native | [Live search](fixtures/lantern.json) | Interaction traces, network changes and stale results |
+| JavaScript | [Build scheduler](fixtures/switchyard.json) | Dependency ordering and build waves |
+| Structured data | [Ledger reconciliation](fixtures/mosaic.json) | Agreement between records and a report |
 
 The [device experiment](docs/android.md) is a separate check of screen reading, input and recovery. It contributes no points to the paired benchmark.
 
 ---
 
-Synthetic research only. These experiments do not establish reliability on arbitrary codebases. The repository excludes model weights, user sessions, raw prompts from runs, credentials, signing files and deployment settings. [Rebuild the figures](bench/render.mjs) · [License](LICENSE)
+Synthetic research only. These experiments do not establish reliability on arbitrary codebases. The repository excludes model weights, user sessions, raw prompts from runs, credentials, signing files and deployment settings. [Rebuild the figures](bench/report.cpp) · [License](LICENSE)

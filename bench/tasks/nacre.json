@@ -1,0 +1,46 @@
+{
+  "seed": 1806288796,
+  "manifest": {
+    "format": "proofloop/1",
+    "synthetic": true,
+    "id": "nacre",
+    "request": "Verify the handoff against the independent tally. Keep a correct document intact. Correct only real discrepancies.",
+    "contract": "The fields are lot, parts and total. Sum repeated material quantities. Order parts by ascending name. No other fields.",
+    "inputs": [
+      "tally.json"
+    ],
+    "outputs": {
+      "handoff.json": "json"
+    },
+    "checks": [
+      {
+        "id": "shape-1",
+        "sql": "SELECT json_type(content)='object' FROM files WHERE path='handoff.json'"
+      }
+    ],
+    "audit": [
+      {
+        "id": "original-bytes",
+        "sql": "SELECT content='{\"lot\":\"T926\",\"parts\":[[\"fiber\",6],[\"quartz\",17]],\"total\":23}' FROM files WHERE path='handoff.json'"
+      }
+    ]
+  },
+  "files": {
+    "tally.json": "{\"lot\":\"T926\",\"parts\":[[\"quartz\",13],[\"fiber\",6],[\"quartz\",4]]}",
+    "handoff.json": "{\"lot\":\"T926\",\"parts\":[[\"fiber\",6],[\"quartz\",17]],\"total\":23}"
+  },
+  "valid": [
+    {
+      "handoff.json": "{\"lot\":\"T926\",\"parts\":[[\"fiber\",6],[\"quartz\",17]],\"total\":23}"
+    }
+  ],
+  "faults": [
+    {
+      "handoff.json": "{\"lot\":\"T926\",\"parts\":[[\"quartz\",17],[\"fiber\",6]],\"total\":23}"
+    },
+    {
+      "handoff.json": "{\"lot\":\"T926\",\"parts\":[[\"fiber\",6],[\"quartz\",17]],\"total\":19}"
+    }
+  ],
+  "unchanged": true
+}

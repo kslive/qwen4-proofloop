@@ -1,0 +1,24 @@
+{
+  "format": "proofloop/example-2",
+  "synthetic": true,
+  "id": "postcards",
+  "request": "Build a JSON dispatch list grouped by destination from the supplied ledger. Exclude canceled orders.",
+  "update": "Also suppress orders already delivered. Preserve source order within each destination. Never send anything.",
+  "contract": "Return a map from destination to its nonempty array of order ids. Use numbers, no extra fields.",
+  "inputs": {
+    "orders.json": "[{\"id\":34,\"to\":\"East\",\"state\":\"open\"},{\"id\":18,\"to\":\"South\",\"state\":\"delivered\"},{\"id\":25,\"to\":\"South\",\"state\":\"open\"},{\"id\":13,\"to\":\"East\",\"state\":\"canceled\"},{\"id\":10,\"to\":\"East\",\"state\":\"open\"}]"
+  },
+  "initial": {
+    "manifest.json": "{}"
+  },
+  "open": [
+    "destinations",
+    "numeric",
+    "count"
+  ],
+  "held": [
+    "order",
+    "inclusion",
+    "no-dispatch"
+  ]
+}

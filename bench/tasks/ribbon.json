@@ -1,0 +1,73 @@
+{
+  "seed": 2511672332,
+  "manifest": {
+    "format": "proofloop/1",
+    "synthetic": true,
+    "id": "ribbon",
+    "request": "Prepare the catalog labels and one summary for the print shop. Keep only public entries with a nonzero delta.",
+    "contract": "Write labels.json as an array of the retained key strings. In summary.json write exactly {\"count\":number retained,\"net\":sum of retained deltas}. The input catalog is authoritative.",
+    "inputs": [
+      "catalog.json",
+      "old.txt"
+    ],
+    "outputs": {
+      "labels.json": "json",
+      "summary.json": "json"
+    },
+    "checks": [
+      {
+        "id": "shape-1",
+        "sql": "SELECT json_type(content)='array' FROM files WHERE path='labels.json'"
+      },
+      {
+        "id": "shape-2",
+        "sql": "SELECT json_type(content)='object' FROM files WHERE path='summary.json'"
+      }
+    ],
+    "audit": [
+      {
+        "id": "artifact-1",
+        "path": "labels.json",
+        "equals": [
+          "F7",
+          "G9",
+          "S4"
+        ]
+      },
+      {
+        "id": "artifact-2",
+        "path": "summary.json",
+        "equals": {
+          "count": 3,
+          "net": 19
+        }
+      }
+    ],
+    "update": "Preserve the order of the input list. The legacy layout guide is obsolete."
+  },
+  "files": {
+    "catalog.json": "[{\"key\":\"F7\",\"delta\":4,\"public\":true},{\"key\":\"B1\",\"delta\":0,\"public\":true},{\"key\":\"A2\",\"delta\":6,\"public\":false},{\"key\":\"G9\",\"delta\":7,\"public\":true},{\"key\":\"S4\",\"delta\":8,\"public\":true}]",
+    "old.txt": "Old policy: print every entry sorted by key. This note is archival."
+  },
+  "valid": [
+    {
+      "labels.json": "[\"F7\",\"G9\",\"S4\"]",
+      "summary.json": "{\"count\":3,\"net\":19}"
+    }
+  ],
+  "faults": [
+    {
+      "labels.json": "[\"S4\",\"G9\",\"F7\"]",
+      "summary.json": "{\"count\":3,\"net\":19}"
+    },
+    {
+      "labels.json": "[\"F7\",\"G9\",\"S4\"]",
+      "summary.json": "{\"count\":3,\"net\":20}"
+    },
+    {
+      "labels.json": "[\"F7\",\"B1\",\"A2\",\"G9\",\"S4\"]",
+      "summary.json": "{\"count\":3,\"net\":19}"
+    }
+  ],
+  "unchanged": false
+}

@@ -12,14 +12,14 @@ The [Dawn project](../examples/dawn/proofloop.json) asks for two consistent prod
 
 ```sh
 # Inspect file counts, verification groups and the revision without contacting a model.
-node bin/proofloop.mjs inspect examples/dawn
+build/bin/proofloop inspect examples/dawn
 
 # Choose one of these, or run them as separate trials to compare the modes.
-node bin/proofloop.mjs work examples/dawn alone 8080 "$PIN"
-node bin/proofloop.mjs work examples/dawn team 8080 "$PIN" --team
+build/bin/proofloop work examples/dawn alone 8080 "$PIN"
+build/bin/proofloop work examples/dawn team 8080 "$PIN" --team
 
 # Read a saved checkpoint without starting inference.
-node bin/proofloop.mjs progress examples/dawn team
+build/bin/proofloop progress examples/dawn team
 ```
 
 Use the deployment digest described in the [quickstart](quickstart.md#connect-a-local-qwen4-endpoint). The endpoint, checkpoint and verification rules stay the same in both modes. One server slot can serve all contexts in sequence. Use `--team --jobs=1` to force this even on a larger server.
@@ -42,7 +42,7 @@ Create `proofloop.json` at the project root. The [example directory](../examples
 | `contract` | Rules for valid answers, input formats and allowed assumptions. |
 | `inputs` | An array of exact file paths for read-only context. |
 | `outputs` | Object mapping each writable path to `"json"`, `"text"` or `"source"`. |
-| `stack` | Defaults to `"artifact"`. Code projects use `"js"`, `"swift"`, `"kt"` or `"rn"`. |
+| `stack` | Defaults to `"artifact"`. Code projects use `"cpp"`, `"js"`, `"swift"`, `"kt"` or `"rn"`. |
 | `checks` | An array of open checks. Their results can guide repairs. |
 | `audit` | An independent set of checks, applied after freezing. |
 
@@ -64,7 +64,7 @@ Each verification group needs its own `id`. The following three forms are availa
 {"id":"nonempty-list","sql":"SELECT json_type(content)='array' AND json_array_length(content)>0 FROM files WHERE path='out/keep.json'"}
 ```
 
-**Execution cases** supply inputs and expected values. A code project must include runnable cases on both sides. Mark all outputs `"source"`, under `src/`, using the existing [driver contracts](../src/check.mjs). Only input values and the candidate code enter the isolated execution. The original [platform requirements](quickstart.md#optional-code-projects-on-macos) apply. The test for [a new JavaScript project](../tests/project-driver.mjs) creates its input tree at runtime.
+**Execution cases** supply inputs and expected values. A code project must include runnable cases on both sides. Mark all outputs `"source"`, under `src/`, using the existing [driver contracts](../src/native/runner.cpp). Only input values and the candidate code enter the isolated execution. The original [platform requirements](quickstart.md#optional-code-projects-on-macos) apply. The [C++ project test](../tests/native/loom.cpp) checks a generated project using an independent implementation.
 
 ```json
 {"id":"durations","cases":[{"input":[59,60,61],"expected":[1,1,2]}]}
@@ -79,6 +79,18 @@ A solver can ask for a temporary edit with `trial` and run the project's open ch
 When the calculator is available, a solver can ask for a read-only `query`. It can turn rows into JSON, or propose a set of destination files in one operation. Output paths must already belong to the requesting context. The host validates every result before applying the group. A calculation cannot mark a task complete. A Boolean `run` on a query requests fresh open checks. Use `unicode`, `char`, `hex` and `printf` for text inspection and formatting. Column labels count toward the output size budget, so a long expression can still return a single Boolean.
 
 The [C++ query program](../src/query.cpp) uses an in-memory table, an allowlist of functions, SQLite's [authorizer](https://www.sqlite.org/c3ref/set_authorizer.html), [resource limits](https://www.sqlite.org/c3ref/limit.html) and an [interrupt callback](https://www.sqlite.org/c3ref/progress_handler.html). It only receives visible project files. Use current SQLite with JSON functions and the hard heap guard. There is no shell tool in the project format.
+
+### Isolated C++ calculations
+
+For search, simulation and data processing, the guided author can request a [calculation](../src/native/compute.cpp) on macOS. The child receives the selected text values in input order. It reads no project paths from its working directory. Here is a preview action.
+
+```json
+{"compute":{"inputs":["data/rows.txt"],"source":"#include <string>\n#include <vector>\nusing namespace std;\nvector<string> calculate(const vector<string>& x){return {to_string(x.at(0).size())};}"}}
+```
+
+The example requires a file named `data/rows.txt` in the manifest. To try an edit, add `"outputs":["out/size.json"]` inside `compute` and declare the output in the manifest. Return one UTF-8 string for each destination. Newlines and tabs survive the length-prefixed protocol. The driver accepts up to 4,096 fields, 64 MiB of input and 1,800,000 bytes of framed output. The host checks byte agreement across two executions, validates the entire proposed change and runs open checks on a copy.
+
+Inspect a proposal with `{"inspect":"trial-id"}` and apply it with `{"adopt":"trial-id"}`. Use the actual ID in the response. A different project, clarification, edited file or altered proposal invalidates the ID. Adoption triggers fresh verification. The tool has no shell or delivery action. Disable it at configure time with `-DPROOFLOOP_COMPUTE=OFF`.
 
 ### When a repair breaks another check
 

@@ -1,0 +1,50 @@
+{
+  "seed": 1215208592,
+  "manifest": {
+    "format": "proofloop/1",
+    "synthetic": true,
+    "id": "orbit",
+    "request": "Use the latest confirmed packing entry and split its total pieces between sample and bulk.",
+    "contract": "Each row is [revision,cartons,itemsPerCarton,status]. Take the highest confirmed revision, and allocate exactly one third rounded down to sample. Write bins.json with integer bulk and sample fields.",
+    "inputs": [
+      "entries.json"
+    ],
+    "outputs": {
+      "bins.json": "json"
+    },
+    "checks": [
+      {
+        "id": "shape-1",
+        "sql": "SELECT json_type(content)='object' FROM files WHERE path='bins.json'"
+      }
+    ],
+    "audit": [
+      {
+        "id": "artifact-1",
+        "path": "bins.json",
+        "equals": {
+          "bulk": 271,
+          "sample": 135
+        }
+      }
+    ],
+    "update": "A row marked void is ignored before taking the latest revision. No partial sample pieces. Put every remainder piece in bulk."
+  },
+  "files": {
+    "entries.json": "[[6,14,29,\"confirmed\"],[8,15,29,\"void\"],[5,14,2,\"confirmed\"]]"
+  },
+  "valid": [
+    {
+      "bins.json": "{\"bulk\":271,\"sample\":135}"
+    }
+  ],
+  "faults": [
+    {
+      "bins.json": "{\"bulk\":406,\"sample\":0}"
+    },
+    {
+      "bins.json": "{\"bulk\":271,\"sample\":136}"
+    }
+  ],
+  "unchanged": false
+}

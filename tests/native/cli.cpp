@@ -1,0 +1,174 @@
+#include "loopback.hpp"
+#include <future>
+#include <sstream>
+#include <spawn.h>
+#include <sys/wait.h>
+
+using namespace proof;
+namespace {
+int spawn_paused(vector<string> args,std::promise<pid_t>& promise){
+    std::vector<char*> argv;
+    for(auto& a:args)argv.push_back(a.data());
+    argv.push_back(nullptr);
+    string path="PATH=/usr/bin:/bin";
+    char* envp[]={path.data(),nullptr};
+    posix_spawn_file_actions_t actions;
+    require(posix_spawn_file_actions_init(&actions)==0,"test-spawn");
+    for(int fd:{0,1,2})require(posix_spawn_file_actions_addopen(&actions,fd,"/dev/null",fd==0?O_RDONLY:O_WRONLY,0)==0,"test-redirect");
+    pid_t pid=-1;
+    auto err=posix_spawn(&pid,argv[0],&actions,nullptr,argv.data(),envp);
+    posix_spawn_file_actions_destroy(&actions);
+    require(!err&&pid>0,"test-start");
+    promise.set_value(pid);
+    int status=0;
+    pid_t got;
+    do got=::waitpid(pid,&status,0);while(got<0&&errno==EINTR);
+    require(got==pid&&WIFEXITED(status),"test-wait");
+    return WEXITSTATUS(status);
+}
+void exercise(test::Suite& s){
+    using namespace test;
+    auto program=s.env.bin/"proofloop";
+    struct Return {fs::path prev=fs::current_path();~Return(){fs::current_path(prev);}} back;
+    fs::create_directory(s.dir/"examples");
+    fs::copy_file(s.env.root/"examples"/"postcards.json",s.dir/"examples"/"postcards.json");
+    fs::current_path(s.dir);
+    auto cli=[&](vector<string> args,int code=0){
+        auto r=execute(program,args,"",20000);
+        require(r.status==code,"cli-"+args.at(0)+"-"+std::to_string(r.status)+"-"+clean_message(r.err));
+        std::istringstream input(r.out);string line;Json events=arr();
+        while(std::getline(input,line))if(!line.empty())events.push_back(parse(line));
+        return events;
+    };
+    auto manifest=parse(R"({"changes":[{"path":"manifest.json","content":{"East":[34,10],"South":[25]}}],"run":true})");
+    auto wrong=manifest;wrong["changes"][0]["content"]["East"]=Json::array({10,34});
+    auto spawn=parse(R"({"delegate":[{"goal":"Organize the items.","write":["manifest.json"]},{"goal":"Review exclusions.","write":[]}]})");
+    Json worker=manifest;worker.erase("run");worker["done"]="Arrange in input order";
+    auto deployment=sha("standard-model");
+    for(const string name:{"pair","solo","sequential","concurrent","drain","assure"}){
+        std::promise<pid_t> child;
+        auto future=child.get_future();
+        const bool pair=name=="pair",team=name=="concurrent"||name=="sequential";
+        vector<Json> tape={test::read,test::plan};
+        if(pair)tape.push_back(test::done);
+        if(team)tape.insert(tape.end(),{spawn,"worker","worker"});
+        else tape.push_back(manifest);
+        tape.insert(tape.end(),{test::pass,test::done});
+        if(pair)tape.insert(tape.end(),{test::read,wrong,test::done});
+        if(name=="assure")tape.push_back(parse(R"({"decision":"ready","items":[{"ids":["R1","C1","F1","U1"],"path":"manifest.json","quote":"East","why":"Two nonempty destinations with the eligible order IDs in the source order."}]})"));
+        std::atomic_int calls=0,probes=0;
+        Server server([&](const string& path,const Json& q)->Reply{
+            if(path=="/v1/models")return {identity};
+            if(path=="/tokenize")return {R"({"tokens":[1,2,3]})"};
+            if(path=="/props"){
+                probes++;
+                if(name=="concurrent")return {R"({"total_slots":3})"};
+                return {"",404};
+            }
+            require(path=="/v1/chat/completions"&&q.at("messages").size()==2,"cli-endpoint");
+            const auto i=calls++;
+            if(name=="drain"&&!i){
+                auto pid=future.get();
+                require(pid>0&&::kill(pid,SIGUSR1)==0,"test-drain");
+            }
+            require(size_t(i)<tape.size(),"extra-inference");
+            auto value=tape[i];
+            if(value=="worker")value=text(q.at("messages")[1],"content").find("Organize the items.")!=string::npos?
+                worker:Json{{"done","Exclude canceled and delivered orders."}};
+            return {answer(value)};
+        });
+        auto port=server.route;
+        vector<string> args=pair?vector<string>{"run","postcards",name,"full",port,deployment}:
+                                 vector<string>{"solve","postcards",name,port,deployment};
+        if(team)args.push_back("--team");
+        if(name=="assure")args.push_back("--assure");
+        auto root=s.dir/"runs"/name/"postcards";
+        auto status=[&](){return cli({"status","postcards",name});};
+        if(name=="drain"){
+            auto command=args;command.insert(command.begin(),program.string());
+            s.check(spawn_paused(command,child)==75,"soft-exit");
+            s.check(calls==1&&num(status().back(),"calls")==1&&present(root/"solo"/"turn-1.json"),"saved-turn");
+        }
+        if(pair){
+            auto full=cli(args);
+            s.check(text(full.back(),"stage")=="frozen"&&calls==6,"arm-ready");
+            auto snapshot=status();
+            s.check(snapshot.dump().find("manifest.json")==string::npos&&snapshot.dump().find("orders.json")==string::npos,"no-content");
+            cli({"score","postcards",name},2);
+            s.check(!present(root/"full"/"verdict.json"),"withheld-until-both");
+            cli(args);
+            args[3]="control";args[5]=sha("different");
+            cli(args,2);
+            s.check(calls==6,"no-duplicate");
+            args[5]=deployment;
+            cli(args);
+            auto scores=cli({"score","postcards",name});
+            s.check(scores.size()==2&&!flag(scores[0],"accepted")&&flag(scores[1],"accepted"),"independent-scoring");
+        }else{
+            cli({"solve","postcards",name,port+","+port,deployment,"--team"},2);
+            auto result=cli(args).back();
+            s.check(flag(result,"accepted")&&num(result,"allCalls")==calls&&num(result,"allTokens")==13*calls,"accepted-"+name);
+            if(name=="assure"){
+                s.check(flag(result,"assurance")&&num(result["evidence"],"covered")==4,"all-requirements");
+                auto unsafe=args;unsafe.pop_back();cli(unsafe,2);
+            }
+            s.check(num(result,"workers")==int(team)*2&&probes==int(team),"shared-client-"+name);
+            s.check(present(root/(team?"team":"solo")/"delivery"/"manifest.json"),"exported-"+name);
+            auto state=status().back();
+            s.check(num(state,"closedWorkers")==2*int(team)&&num(state,"allCalls")==calls,"status-"+name);
+            cli({"score","postcards",name},2);
+            cli({"run","postcards",name,"control",port,deployment},2);
+        }
+        server.finish();
+        s.check(size_t(calls)==tape.size(),"exact-reply-count-"+name);
+    }
+    const auto test_project=test::example(s.env);
+    const auto& b=test_project.brief;
+    private_dir("bundle");
+    durable("bundle/trees",text(b.inputs,"trees"),false);
+    auto manifest_doc=Json{{"format","proofloop/1"},{"synthetic",true},{"id","trees"},
+        {"request",b.request},{"contract",b.contract},{"outputs",b.outputs},{"inputs",Json::array({"trees"})},
+        {"checks",test_project.visible},{"audit",test_project.hidden}};
+    bind_file("bundle/proofloop.json",manifest_doc);
+    auto cover=parse(R"({"decision":"ready","items":[
+        {"ids":["R1","C1","F1"],"path":"one.txt","quote":"Cedar","why":"Correct first title."},
+        {"ids":["F2"],"path":"two.txt","quote":"Pine","why":"Correct second title."}]})");
+    for(bool team:{false,true}){
+        vector<Json> tape={test::plan,test::solve,test::pass,cover,test::plan,test::solve,test::pass};
+        std::atomic_int calls=0;
+        Server server([&](const string& path,const Json& q)->Reply{
+            if(path=="/v1/models")return {identity};
+            if(path=="/props")return {R"({"total_slots":4})"};
+            if(path=="/tokenize")return {R"({"tokens":[1,2,3]})"};
+            require(path=="/v1/chat/completions"&&q.dump().find("protected-first")==string::npos,"no-audit-leak");
+            return {answer(tape.at(calls++))};
+        });
+        string name=team?"team-study":"solo-study";
+        vector<string> args={"study","bundle",name,"assured",server.route,deployment};
+        if(team)args.push_back("--team");
+        cli(args);
+        auto dir=s.dir/"runs"/name/"trees";
+        auto status=cli({"progress","bundle",name});
+        s.check(status.size()==2&&calls==4&&text(status[0],"stage")=="unstarted"&&text(status[1],"stage")=="frozen","assured-first");
+        cli({"evaluate","bundle",name},2);
+        s.check(!present(dir/"assured"/"verdict.json"),"no-early-score");
+        args[3]="standard";
+        auto drift=args;
+        if(team)drift.pop_back();else drift.push_back("--team");
+        cli(drift,2);
+        cli(args);cli(args);
+        server.finish();
+        auto evaluated=cli({"evaluate","bundle",name});
+        s.check(calls==7&&evaluated.size()==2&&flag(evaluated[0],"accepted")&&flag(evaluated[1],"accepted")&&
+            !flag(evaluated[0],"assurance")&&flag(evaluated[1],"assurance"),"matched-project");
+        s.check(!present(dir/"assured"/"delivery")&&!present(dir/"standard"/"delivery"),"measurement-only");
+    }
+}
+}
+int main(int,char** argv){
+    try{
+        test::Suite s(argv[0]);
+        exercise(s);
+        std::cout<<s.passed<<" CLI checks passed\n";
+    }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
+}

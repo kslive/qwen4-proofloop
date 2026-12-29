@@ -6,6 +6,12 @@
 
 Can a stronger local control loop help the same Qwen4 model finish more multi-step projects? The primary unit is an independently verified project. Hidden scenario counts provide additional information about partial progress. A project with 35 successful cases out of 36 still fails.
 
+## Input language and revision
+
+The fixed baseline and the early C++ diagnostics used the original synthetic requests in Russian. The English catalog is a new presentation of those tasks. Program sources, reference answers and test values are unchanged. Some visible labels changed with the instructions. The language can affect how the agent performs, so keep new English runs in a separate series.
+
+The earlier task definitions remain in Git history at `8b69f49`. To inspect one, run `git show 8b69f49:fixtures/atlas.mjs`. For the current catalog, `build/test-catalog all` runs the seeded and reference programs with the [required toolchains](quickstart.md#optional-code-projects-on-macos). A reference pass verifies the task and driver, and contributes no model success.
+
 ## Model and hardware
 
 The lab runs two AMD Ryzen AI Max+ 395 systems with Radeon 8060S integrated GPUs and 128 GB of unified memory per system. Each available node hosts a separate standard Qwen4 35B A3B deployment, Gufo, Q4_K_XL weights and the Q4_K_M DFlash2 draft. The draft accelerates decoding. It does not evaluate a project.
@@ -47,7 +53,7 @@ The control is an autonomous tool-using baseline. Several controls change togeth
 4. Freeze all submissions in a block before scoring. A stalled run can be frozen for analysis but cannot claim success. Match the journal, file tree, task identity and received responses before running the terminal audit.
 5. Score the first edit and submitted tree separately. If the hashes match, the same final audit supplies both counts. Hidden outcomes never select the next edit. Record all rejections and interruption counts in the scorecard.
 
-The public [CLI](../bin/proofloop.mjs) reproduces the two arms and scores a single complete pair. The laboratory groups pairs into blocks, also scores first edits, and records recovery probes. Physical node allocation and private runtime logs are excluded here.
+The current [CLI](../src/native/main.cpp) supports the same comparison and scores one pair at a time. The frozen baseline predates the native port. A run on a newer binary belongs to a separate cohort. The laboratory groups pairs into blocks, also scores first edits, and records recovery probes. Physical node allocation and private runtime logs are excluded here.
 
 ## What the counters mean
 
@@ -60,8 +66,8 @@ The public [CLI](../bin/proofloop.mjs) reproduces the two arms and scores a sing
 ## Regenerate and verify
 
 ```sh
-node bench/render.mjs
-node bench/render.mjs --check
+build/measurements --write
+build/measurements --check
 ```
 
 The renderer checks the project inventory, group sizes, arm pairing, held-out denominators and acceptance conditions before regenerating the README, images and [detailed measurement tables](../bench/RESULTS.md). A new run needs a sanitized export with the same schema. Keep sensitive paths, user content and generation transcripts out of public data.

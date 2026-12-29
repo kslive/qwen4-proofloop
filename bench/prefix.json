@@ -1,0 +1,506 @@
+[
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 1,
+    "bytes": 32,
+    "standard": 2.73,
+    "portable": 2.7,
+    "assembly": 2.73
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 1,
+    "bytes": 64,
+    "standard": 3.02,
+    "portable": 3.63,
+    "assembly": 3.12
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 1,
+    "bytes": 256,
+    "standard": 4.62,
+    "portable": 8.54,
+    "assembly": 4.47
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 1,
+    "bytes": 1024,
+    "standard": 12.14,
+    "portable": 23.43,
+    "assembly": 9.82
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 1,
+    "bytes": 4096,
+    "standard": 45.57,
+    "portable": 75.28,
+    "assembly": 35.73
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 1,
+    "bytes": 65536,
+    "standard": 892.58,
+    "portable": 1210.94,
+    "assembly": 896.48
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 1,
+    "bytes": 1048576,
+    "standard": 14856.75,
+    "portable": 17718.75,
+    "assembly": 15252.62
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 2,
+    "bytes": 32,
+    "standard": 2.73,
+    "portable": 2.9,
+    "assembly": 2.69
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 2,
+    "bytes": 64,
+    "standard": 2.97,
+    "portable": 3.29,
+    "assembly": 3.01
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 2,
+    "bytes": 256,
+    "standard": 4.3,
+    "portable": 7.72,
+    "assembly": 3.95
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 2,
+    "bytes": 1024,
+    "standard": 11.97,
+    "portable": 23.26,
+    "assembly": 9.81
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 2,
+    "bytes": 4096,
+    "standard": 45.29,
+    "portable": 74.34,
+    "assembly": 35.69
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 2,
+    "bytes": 65536,
+    "standard": 901.69,
+    "portable": 1228.52,
+    "assembly": 906.89
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 2,
+    "bytes": 1048576,
+    "standard": 15158.81,
+    "portable": 17523.44,
+    "assembly": 14411.44
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 3,
+    "bytes": 32,
+    "standard": 2.73,
+    "portable": 2.74,
+    "assembly": 2.71
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 3,
+    "bytes": 64,
+    "standard": 2.87,
+    "portable": 3.27,
+    "assembly": 2.97
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 3,
+    "bytes": 256,
+    "standard": 4.2,
+    "portable": 7.89,
+    "assembly": 4.21
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 3,
+    "bytes": 1024,
+    "standard": 11.93,
+    "portable": 23.06,
+    "assembly": 9.64
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 3,
+    "bytes": 4096,
+    "standard": 45.86,
+    "portable": 73.93,
+    "assembly": 32.47
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 3,
+    "bytes": 65536,
+    "standard": 886.06,
+    "portable": 1203.12,
+    "assembly": 883.47
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 3,
+    "bytes": 1048576,
+    "standard": 14906.25,
+    "portable": 17661.5,
+    "assembly": 15062.5
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 4,
+    "bytes": 32,
+    "standard": 2.65,
+    "portable": 2.9,
+    "assembly": 2.75
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 4,
+    "bytes": 64,
+    "standard": 2.94,
+    "portable": 3.31,
+    "assembly": 2.89
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 4,
+    "bytes": 256,
+    "standard": 4.06,
+    "portable": 7.72,
+    "assembly": 3.78
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 4,
+    "bytes": 1024,
+    "standard": 11.78,
+    "portable": 22.79,
+    "assembly": 9.57
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 4,
+    "bytes": 4096,
+    "standard": 44.11,
+    "portable": 77.64,
+    "assembly": 32.71
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 4,
+    "bytes": 65536,
+    "standard": 884.77,
+    "portable": 1201.17,
+    "assembly": 881.52
+  },
+  {
+    "architecture": "arm64",
+    "translation": false,
+    "run": 4,
+    "bytes": 1048576,
+    "standard": 14763.0,
+    "portable": 17697.88,
+    "assembly": 14744.81
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 1,
+    "bytes": 32,
+    "standard": 3.7,
+    "portable": 3.21,
+    "assembly": 3.18
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 1,
+    "bytes": 64,
+    "standard": 4.31,
+    "portable": 3.77,
+    "assembly": 3.66
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 1,
+    "bytes": 256,
+    "standard": 8.59,
+    "portable": 15.73,
+    "assembly": 5.55
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 1,
+    "bytes": 1024,
+    "standard": 29.92,
+    "portable": 49.96,
+    "assembly": 13.93
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 1,
+    "bytes": 4096,
+    "standard": 108.11,
+    "portable": 156.74,
+    "assembly": 45.61
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 1,
+    "bytes": 65536,
+    "standard": 2172.53,
+    "portable": 2966.8,
+    "assembly": 1126.95
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 1,
+    "bytes": 1048576,
+    "standard": 32325.5,
+    "portable": 43843.75,
+    "assembly": 19403.62
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 2,
+    "bytes": 32,
+    "standard": 3.5,
+    "portable": 3.04,
+    "assembly": 2.99
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 2,
+    "bytes": 64,
+    "standard": 4.34,
+    "portable": 3.83,
+    "assembly": 3.69
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 2,
+    "bytes": 256,
+    "standard": 8.57,
+    "portable": 15.14,
+    "assembly": 5.58
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 2,
+    "bytes": 1024,
+    "standard": 30.24,
+    "portable": 49.62,
+    "assembly": 14.13
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 2,
+    "bytes": 4096,
+    "standard": 109.99,
+    "portable": 157.51,
+    "assembly": 45.94
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 2,
+    "bytes": 65536,
+    "standard": 2207.03,
+    "portable": 3001.3,
+    "assembly": 1182.94
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 2,
+    "bytes": 1048576,
+    "standard": 33231.75,
+    "portable": 44109.38,
+    "assembly": 20270.81
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 3,
+    "bytes": 32,
+    "standard": 3.9,
+    "portable": 3.36,
+    "assembly": 3.49
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 3,
+    "bytes": 64,
+    "standard": 4.62,
+    "portable": 4.09,
+    "assembly": 4.33
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 3,
+    "bytes": 256,
+    "standard": 8.69,
+    "portable": 16.06,
+    "assembly": 6.06
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 3,
+    "bytes": 1024,
+    "standard": 30.45,
+    "portable": 49.56,
+    "assembly": 14.71
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 3,
+    "bytes": 4096,
+    "standard": 108.15,
+    "portable": 161.54,
+    "assembly": 46.31
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 3,
+    "bytes": 65536,
+    "standard": 2170.58,
+    "portable": 2894.53,
+    "assembly": 1145.84
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 3,
+    "bytes": 1048576,
+    "standard": 32276.06,
+    "portable": 43013.06,
+    "assembly": 19518.19
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 4,
+    "bytes": 32,
+    "standard": 5.1,
+    "portable": 3.41,
+    "assembly": 3.73
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 4,
+    "bytes": 64,
+    "standard": 6.05,
+    "portable": 4.12,
+    "assembly": 5.53
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 4,
+    "bytes": 256,
+    "standard": 14.03,
+    "portable": 19.81,
+    "assembly": 8.56
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 4,
+    "bytes": 1024,
+    "standard": 30.38,
+    "portable": 61.7,
+    "assembly": 14.18
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 4,
+    "bytes": 4096,
+    "standard": 107.42,
+    "portable": 199.67,
+    "assembly": 45.74
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 4,
+    "bytes": 65536,
+    "standard": 2156.25,
+    "portable": 2875.66,
+    "assembly": 1126.31
+  },
+  {
+    "architecture": "x86_64",
+    "translation": true,
+    "run": 4,
+    "bytes": 1048576,
+    "standard": 32424.44,
+    "portable": 42549.5,
+    "assembly": 18934.88
+  }
+]

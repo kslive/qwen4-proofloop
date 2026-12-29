@@ -1,6 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="548" viewBox="0 0 1200 548" role="img" aria-labelledby="heading">
-<title id="heading">Six tasks. Earlier solo passed 6 and used 31 calls. Revised solo passed 6 and used 43 calls. Optional team passed 6 and used 43 calls.</title>
-<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#10172e" opacity=".24"/></pattern>
-<pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0 V9" stroke="#10172e" stroke-width="2" opacity=".3"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="548" fill="#ffeed5" /><rect x="0" y="0" width="1200" height="152" fill="#064cb9" /><rect x="623" y="0" width="577" height="152" fill="url(#dots)" /><text x="52" y="54" fill="#9ecbff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" letter-spacing="1.7">FIELD TESTS    /    SMALL TASKS</text><text x="50" y="114" fill="#ffeed5" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="900" text-anchor="start" >Six short requests</text><path d="M665 34v91" fill="none" stroke="#9ecbff" stroke-width="2" stroke-dasharray="3 7"/><text x="710" y="55" fill="#9ecbff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start" letter-spacing="1.7">MODEL</text><text x="708" y="100" fill="#ffeed5" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" text-anchor="start" >Qwen4</text><text x="891" y="55" fill="#9ecbff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start" letter-spacing="1.7">RUNS</text><text x="891" y="100" fill="#ffeed5" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" text-anchor="start" >18</text><path d="M977 69q25 12 50 0t50 0t50 0" fill="none" stroke="#10172e" stroke-width="3" /><path d="M977 84q25 12 50 0t50 0t50 0" fill="none" stroke="#10172e" stroke-width="3" /><path d="M977 99q25 12 50 0t50 0t50 0" fill="none" stroke="#10172e" stroke-width="3" /><circle cx="1089" cy="79" r="57" fill="#fc481b"/><circle cx="1089" cy="79" r="46" fill="#ffeed5"/><circle cx="1089" cy="79" r="38" fill="#fc481b"/><path d="M1068 78l15 14 29-34" fill="none" stroke="#10172e" stroke-width="9" /><path d="M1003 54h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 57h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 60h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 63h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 66h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 69h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 72h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 75h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 78h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 81h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 84h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 87h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 90h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 93h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 96h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 99h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 102h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 105h26" fill="none" stroke="#10172e" stroke-width="1" /><path d="M1003 108h26" fill="none" stroke="#10172e" stroke-width="1" /><text x="54" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.7">MODE</text><text x="969" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.7">PASSED</text><text x="1111" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.7">CALLS</text><text x="334" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" >Ribbon</text><text x="427" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" >Quarry</text><text x="520" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" >Nacre</text><text x="613" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" >Trill</text><text x="706" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" >Orbit</text><text x="799" y="205" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" >Ferry</text><path d="M52 222h1096" fill="none" stroke="#10172e" stroke-width="1.3" /><text x="54" y="263" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" text-anchor="start" >Earlier solo</text><rect x="286" y="233" width="559" height="46" fill="#10172e" rx="23"/><path d="M331 256H807" fill="none" stroke="#9ecbff" stroke-width="3" stroke-dasharray="4 8"/><circle cx="334" cy="256" r="19" fill="#ffeed5"/><path d="M324 256l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="427" cy="256" r="19" fill="#ffeed5"/><path d="M417 256l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="520" cy="256" r="19" fill="#ffeed5"/><path d="M510 256l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="613" cy="256" r="19" fill="#ffeed5"/><path d="M603 256l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="706" cy="256" r="19" fill="#ffeed5"/><path d="M696 256l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="799" cy="256" r="19" fill="#ffeed5"/><path d="M789 256l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><text x="968" y="266" fill="#064cb9" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" text-anchor="middle" >6 / 6</text><text x="1110" y="266" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" text-anchor="middle" >31</text><path d="M52 304h1096" fill="none" stroke="#10172e" stroke-width="1.3" /><text x="54" y="345" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" text-anchor="start" >Revised solo</text><rect x="286" y="315" width="559" height="46" fill="#10172e" rx="23"/><path d="M331 338H807" fill="none" stroke="#9ecbff" stroke-width="3" stroke-dasharray="4 8"/><circle cx="334" cy="338" r="19" fill="#ffeed5"/><path d="M324 338l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="427" cy="338" r="19" fill="#ffeed5"/><path d="M417 338l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="520" cy="338" r="19" fill="#ffeed5"/><path d="M510 338l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="613" cy="338" r="19" fill="#ffeed5"/><path d="M603 338l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="706" cy="338" r="19" fill="#ffeed5"/><path d="M696 338l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="799" cy="338" r="19" fill="#ffeed5"/><path d="M789 338l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><text x="968" y="348" fill="#064cb9" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" text-anchor="middle" >6 / 6</text><text x="1110" y="348" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" text-anchor="middle" >43</text><path d="M52 386h1096" fill="none" stroke="#10172e" stroke-width="1.3" /><text x="54" y="427" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" text-anchor="start" >Optional team</text><rect x="286" y="397" width="559" height="46" fill="#10172e" rx="23"/><path d="M331 420H807" fill="none" stroke="#9ecbff" stroke-width="3" stroke-dasharray="4 8"/><circle cx="334" cy="420" r="19" fill="#ffeed5"/><path d="M324 420l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="427" cy="420" r="19" fill="#ffeed5"/><path d="M417 420l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="520" cy="420" r="19" fill="#ffeed5"/><path d="M510 420l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="613" cy="420" r="19" fill="#ffeed5"/><path d="M603 420l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="706" cy="420" r="19" fill="#ffeed5"/><path d="M696 420l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><circle cx="799" cy="420" r="19" fill="#ffeed5"/><path d="M789 420l7 7 14 -15" fill="none" stroke="#064cb9" stroke-width="5" /><text x="968" y="430" fill="#064cb9" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" text-anchor="middle" >6 / 6</text><text x="1110" y="430" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" text-anchor="middle" >43</text><path d="M52 466h1096" fill="none" stroke="#10172e" stroke-width="1.3" /><rect x="55" y="489" width="19" height="19" fill="#064cb9" /><path d="M58 498l5 5 8-10" fill="none" stroke="#ffeed5" stroke-width="3" /><text x="88" y="506" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" >Passed the full task audit</text><text x="1146" y="506" fill="#10172e" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="end" >Subagents used on 0 of 6 optional team tasks</text><path d="M16 24h16M24 16v16" fill="none" stroke="#10172e" stroke-width="1.4" /><path d="M16 524h16M24 516v16" fill="none" stroke="#10172e" stroke-width="1.4" /><path d="M1168 24h16M1176 16v16" fill="none" stroke="#10172e" stroke-width="1.4" /><path d="M1168 524h16M1176 516v16" fill="none" stroke="#10172e" stroke-width="1.4" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="546" viewBox="0 0 1200 546" role="img" aria-labelledby="heading">
+<title id="heading">Outcomes by task and execution mode. Short requests</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#10172e" opacity=".23"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="546" fill="#ffeed5"/>
+<text x="51" y="55" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">02   /   FIELD NOTES</text>
+<text x="50" y="119" font-size="48" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#10172e" letter-spacing="-1.6">Short requests</text>
+<rect x="932" y="0" width="268" height="146" fill="#fc481b"/>
+<rect x="932" y="0" width="268" height="146" fill="url(#dots)"/>
+<text x="1066" y="82" font-size="57" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="middle" fill="#10172e" letter-spacing="-1.6">18</text>
+<text x="1066" y="114" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#10172e" letter-spacing="1">ATTEMPTS</text>
+<text x="53" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">MODE</text>
+<text x="357" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#064cb9" letter-spacing="1">1</text>
+<text x="439" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#064cb9" letter-spacing="1">2</text>
+<text x="522" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#064cb9" letter-spacing="1">3</text>
+<text x="604" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#064cb9" letter-spacing="1">4</text>
+<text x="687" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#064cb9" letter-spacing="1">5</text>
+<text x="769" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#064cb9" letter-spacing="1">6</text>
+<text x="959" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#064cb9" letter-spacing="1">PASSED</text>
+<text x="1144" y="195" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#064cb9" letter-spacing="1">CALLS</text>
+<path d="M52 211L1147 211" fill="none" stroke="#10172e" stroke-width="2"/>
+<text x="53" y="261" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Earlier solo</text>
+<circle cx="357" cy="253" r="18" fill="#064cb9"/>
+<path d="M348 252L354 259" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M353 259L366 246" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="439" cy="253" r="18" fill="#064cb9"/>
+<path d="M430 252L436 259" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M435 259L448 246" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="522" cy="253" r="18" fill="#064cb9"/>
+<path d="M513 252L519 259" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M518 259L531 246" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="604" cy="253" r="18" fill="#064cb9"/>
+<path d="M595 252L601 259" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M600 259L613 246" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="687" cy="253" r="18" fill="#064cb9"/>
+<path d="M678 252L684 259" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M683 259L696 246" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="769" cy="253" r="18" fill="#064cb9"/>
+<path d="M760 252L766 259" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M765 259L778 246" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<text x="959" y="262" font-size="29" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#10172e">6 / 6</text>
+<text x="1144" y="262" font-size="29" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#10172e">31</text>
+<path d="M52 293L1147 293" fill="none" stroke="#ae9a86" stroke-width="1"/>
+<text x="53" y="342" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Revised solo</text>
+<circle cx="357" cy="334" r="18" fill="#064cb9"/>
+<path d="M348 333L354 340" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M353 340L366 327" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="439" cy="334" r="18" fill="#064cb9"/>
+<path d="M430 333L436 340" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M435 340L448 327" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="522" cy="334" r="18" fill="#064cb9"/>
+<path d="M513 333L519 340" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M518 340L531 327" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="604" cy="334" r="18" fill="#064cb9"/>
+<path d="M595 333L601 340" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M600 340L613 327" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="687" cy="334" r="18" fill="#064cb9"/>
+<path d="M678 333L684 340" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M683 340L696 327" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="769" cy="334" r="18" fill="#064cb9"/>
+<path d="M760 333L766 340" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M765 340L778 327" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<text x="959" y="343" font-size="29" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#10172e">6 / 6</text>
+<text x="1144" y="343" font-size="29" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#10172e">43</text>
+<path d="M52 374L1147 374" fill="none" stroke="#ae9a86" stroke-width="1"/>
+<text x="53" y="423" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Optional team</text>
+<circle cx="357" cy="415" r="18" fill="#064cb9"/>
+<path d="M348 414L354 421" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M353 421L366 408" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="439" cy="415" r="18" fill="#064cb9"/>
+<path d="M430 414L436 421" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M435 421L448 408" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="522" cy="415" r="18" fill="#064cb9"/>
+<path d="M513 414L519 421" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M518 421L531 408" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="604" cy="415" r="18" fill="#064cb9"/>
+<path d="M595 414L601 421" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M600 421L613 408" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="687" cy="415" r="18" fill="#064cb9"/>
+<path d="M678 414L684 421" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M683 421L696 408" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<circle cx="769" cy="415" r="18" fill="#064cb9"/>
+<path d="M760 414L766 421" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M765 421L778 408" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<text x="959" y="424" font-size="29" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#10172e">6 / 6</text>
+<text x="1144" y="424" font-size="29" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#10172e">43</text>
+<path d="M52 455L1147 455" fill="none" stroke="#ae9a86" stroke-width="1"/>
+<text x="52" y="497" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Each column is one task. Calls include every worker on the same local model.</text>
+<path d="M971 507L983 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M992 507L1004 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M1013 507L1025 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M1034 507L1046 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M1055 507L1067 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M1076 507L1088 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M1097 507L1109 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M1118 507L1130 487" fill="none" stroke="#064cb9" stroke-width="5"/>
+<path d="M16 24L32 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 16L24 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M16 522L32 522" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 514L24 530" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 24L1184 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 16L1176 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 522L1184 522" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 514L1176 530" fill="none" stroke="#10172e" stroke-width="1"/>
 </svg>

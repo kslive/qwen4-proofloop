@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="738" viewBox="0 0 1200 738" role="img" aria-labelledby="heading">
+<title id="heading">C++ pilot submissions. Each attempt stays visible.</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#10172e" opacity=".23"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="738" fill="#ffeed5"/>
+<rect x="0" y="0" width="1200" height="155" fill="#064cb9"/>
+<rect x="865" y="0" width="335" height="155" fill="url(#dots)"/>
+<text x="52" y="47" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">03   /   NATIVE PILOTS</text>
+<text x="51" y="111" font-size="57" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">From checks to delivery</text>
+<rect x="876" y="0" width="324" height="155" fill="#10172e"/>
+<text x="911" y="90" font-size="62" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">4 / 7</text>
+<text x="914" y="125" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">ACCEPTED ATTEMPTS</text>
+<path d="M1092 85L1104 65" fill="none" stroke="#fc481b" stroke-width="5"/>
+<path d="M1113 85L1125 65" fill="none" stroke="#fc481b" stroke-width="5"/>
+<path d="M1134 85L1146 65" fill="none" stroke="#fc481b" stroke-width="5"/>
+<text x="52" y="196" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">BUILD</text>
+<text x="171" y="196" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">TASK</text>
+<text x="388" y="196" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">MODE</text>
+<text x="619" y="196" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#064cb9" letter-spacing="1">WORKERS</text>
+<text x="772" y="196" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#064cb9" letter-spacing="1">CALLS</text>
+<text x="947" y="196" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#064cb9" letter-spacing="1">HIDDEN</text>
+<text x="1137" y="196" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#064cb9" letter-spacing="1">DELIVERY</text>
+<path d="M52 212L1147 212" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="227" width="64" height="36" fill="#10172e"/>
+<text x="84" y="251" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C1</text>
+<text x="171" y="254" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Buoys</text>
+<text x="388" y="254" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Solo</text>
+<text x="619" y="254" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">0</text>
+<text x="772" y="254" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">9</text>
+<text x="947" y="254" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">1 / 1</text>
+<circle cx="1093" cy="244" r="18" fill="#064cb9"/>
+<path d="M1084 243L1090 250" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M1089 250L1102 237" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M52 278L1147 278" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="293" width="64" height="36" fill="#10172e"/>
+<text x="84" y="317" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C1</text>
+<text x="171" y="320" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Buoys</text>
+<text x="388" y="320" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Team</text>
+<text x="619" y="320" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">2</text>
+<text x="772" y="320" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">15</text>
+<text x="947" y="320" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">1 / 1</text>
+<circle cx="1093" cy="310" r="18" fill="#fc481b"/>
+<path d="M1087 304L1099 316" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M1087 316L1099 304" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M52 344L1147 344" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="359" width="64" height="36" fill="#10172e"/>
+<text x="84" y="383" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C1</text>
+<text x="171" y="386" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Folio</text>
+<text x="388" y="386" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Team</text>
+<text x="619" y="386" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">2</text>
+<text x="772" y="386" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">12</text>
+<text x="947" y="386" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">8 / 8</text>
+<circle cx="1093" cy="376" r="18" fill="#064cb9"/>
+<path d="M1084 375L1090 382" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M1089 382L1102 369" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M52 410L1147 410" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="425" width="64" height="36" fill="#10172e"/>
+<text x="84" y="449" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C2</text>
+<text x="171" y="452" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Buoys</text>
+<text x="388" y="452" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Team</text>
+<text x="619" y="452" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">2</text>
+<text x="772" y="452" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">10</text>
+<text x="947" y="452" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">1 / 1</text>
+<circle cx="1093" cy="442" r="18" fill="#064cb9"/>
+<path d="M1084 441L1090 448" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M1089 448L1102 435" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M52 476L1147 476" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="491" width="64" height="36" fill="#10172e"/>
+<text x="84" y="515" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C2</text>
+<text x="171" y="518" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Loom</text>
+<text x="388" y="518" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Solo</text>
+<text x="619" y="518" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">0</text>
+<text x="772" y="518" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">7</text>
+<text x="947" y="518" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">32 / 32</text>
+<circle cx="1093" cy="508" r="18" fill="#fc481b"/>
+<path d="M1087 502L1099 514" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M1087 514L1099 502" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M52 542L1147 542" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="557" width="64" height="36" fill="#10172e"/>
+<text x="84" y="581" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C2</text>
+<text x="171" y="584" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Loom</text>
+<text x="388" y="584" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Team</text>
+<text x="619" y="584" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">0</text>
+<text x="772" y="584" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">7</text>
+<text x="947" y="584" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">32 / 32</text>
+<circle cx="1093" cy="574" r="18" fill="#fc481b"/>
+<path d="M1087 568L1099 580" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M1087 580L1099 568" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M52 608L1147 608" fill="none" stroke="#bca890" stroke-width="1"/>
+<rect x="52" y="623" width="64" height="36" fill="#10172e"/>
+<text x="84" y="647" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#ffeed5" letter-spacing="1">C3</text>
+<text x="171" y="650" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e">Buoys</text>
+<text x="388" y="650" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">Team</text>
+<text x="619" y="650" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">2</text>
+<text x="772" y="650" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">11</text>
+<text x="947" y="650" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#064cb9">1 / 1</text>
+<circle cx="1093" cy="640" r="18" fill="#064cb9"/>
+<path d="M1084 639L1090 646" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M1089 646L1102 633" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<rect x="0" y="679" width="1200" height="59" fill="#10172e"/>
+<text x="52" y="715" font-size="21" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">7 of 7 passed all hidden cases. A delivery also needs a valid submission and review.</text>
+<path d="M16 24L32 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 16L24 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M16 714L32 714" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 706L24 722" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 24L1184 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 16L1176 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 714L1184 714" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 706L1176 722" fill="none" stroke="#10172e" stroke-width="1"/>
+</svg>

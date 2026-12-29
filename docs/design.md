@@ -10,10 +10,10 @@ The local Qwen4 endpoint serves all roles. Roles receive separate prompts. They 
 |---|---|---|
 | Action selection | [C++ state machine](../src/loop.inc) | Required IDs, current specification and tree fingerprints, sealed receipts |
 | Generation | [C++ streaming client](../src/q4.cpp) | Fixed alias, allowed role, system and user message, effort |
-| Workspace | [Editing protocol](../src/workspace.mjs) | Explicitly writable files and read-only resources |
-| Working set | [C++ selector](../src/compact.cpp) and [assembler](../src/context.mjs) | Pinned text, costs, identifiers and retrieval priorities |
-| Persistence | [C++ journal](../src/ledger.cpp) and [host interface](../src/journal.mjs) | Committed state, outstanding effect intents and proof of settlement |
-| Evaluation | [Adapter](../src/adapters.mjs) and [isolated runner](../src/check.mjs) | Test inputs enter the sandbox. Expected results remain with the host. |
+| Workspace | [Editing protocol](../src/native/workspace.cpp) | Explicitly writable files and read-only resources |
+| Working set | [C++ selector](../src/compact.cpp) and [assembler](../src/native/context.cpp) | Pinned text, costs, identifiers and retrieval priorities |
+| Persistence | [C++ journal](../src/ledger.cpp) and [host interface](../src/native/journal.cpp) | Committed state, outstanding effect intents and proof of settlement |
+| Evaluation | [Adapter](../src/native/project.cpp) and [isolated runner](../src/native/runner.cpp) | Test inputs enter the sandbox. Expected results remain with the host. |
 
 The core has no task-name branches. A trusted adapter supplies the scope, acceptance criteria, verifier and audit. The controller checks that the current version and exactly the required criterion IDs appear in each receipt. It rejects missing, duplicated, stale and unsuccessful checks. A model cannot submit its own receipts through the edit protocol.
 
@@ -27,13 +27,21 @@ The core has no task-name branches. A trusted adapter supplies the scope, accept
 
 The live runner uses the service context window. There is no cumulative output-token or turn budget. Tool pages, finite context, process isolation, stall detection and a transport inactivity timeout still apply. The model can ask for more pages.
 
+## Independent checks
+
+In `--assure` mode, a fresh context must account for every clause of the brief and every output. Each item cites actual bytes from the current revision. A missing file, wrong quote or stale review keeps the task open. The model may still have misunderstood the requirement. Only the operator's separate audit can accept delivery.
+
+For tasks with an authored regression test, [prediction](../src/native/forecast.cpp) hides the proposed expectation and implementation from another context. A disagreement requires an explanation grounded in the brief or its immutable inputs. The host can also run the same stimulus on the original and modified program. A difference alone cannot establish which behavior is correct.
+
+[Measurement policy](autonomy.md) · [Coverage](../src/native/coverage.cpp) · [Recovery logic](../src/native/recovery.cpp) · [Trial edits](../src/native/workspace.cpp)
+
 ## Recovery
 
 Before sending a request the host commits a waiting state. The answer is written atomically with the request fingerprint. A restart can replay a matching, fully received answer. If no answer arrived, the request is abandoned and may be regenerated. A mismatch fails closed.
 
 A local journal uses SQLite WAL, checksums and a compare-and-swap head. A stale writer cannot append to the current revision. The state JSON file is a convenient mirror. A damaged mirror can be rebuilt from the journal. Nothing in that design protects against a malicious operator with write access to the entire machine.
 
-For a real effect, persist the intent before acting. Reconcile against an independent observation before retrying an ambiguous action. An unresolved intent alone cannot prove success or guarantee exactly-once delivery. See the [failure injection tests](../tests/store.mjs) and [Android example](android.md).
+For a real effect, persist the intent before acting. Reconcile against an independent observation before retrying an ambiguous action. An unresolved intent alone cannot prove success or guarantee exactly-once delivery. See the [failure injection tests](../tests/native/ledger.cpp) and [Android example](android.md).
 
 ## Context and liveness
 
@@ -44,10 +52,10 @@ If unchanged actions repeat, the full loop asks for a different hypothesis. Repe
 ## Cache boundaries
 
 * Keep the request, contract, tool instructions, plan and file order stable. Mutable progress follows the evidence. A server may reuse matching KV prefixes. Its eviction and allocation policy is external to the harness.
-* [Token counts](../src/cache.mjs) use a bounded, per-run memory cache tied to the deployment pin, model, contract and content. Identical concurrent counts share a pending operation. Failed counts are evicted. No prompts persist in this cache.
-* A successful execution of the unchanged original tree on an identical proposed regression input may be reused while editing. The frozen audit executes the regression again on both versions.
+* [Token counts](../src/native/context.cpp) live with the trial, under its model, build and deployment identity. Each entry stores a content digest and a number. The harness keeps up to 8,192 entries. It checks the assembled request before inference.
+* Scratch calculations run twice. A proposed edit needs explicit adoption. The final audit runs against the frozen tree, including a fresh comparison with the original code on an authored regression input where applicable.
 * Model generations do not enter an answer cache. The only replay is recovery of a previously received response at its exact journal position. Fresh tests, a separate review and a terminal audit remain distinct.
 
 ## Extend the harness
 
-Start with [the JSON adapter](../examples/manifest.mjs). Define a deterministic specification identifier, a set of initial files, readable resources and two disjoint lists of required checks. Keep verification and any effectful tools under trusted host control. Never embed credentials in a manifest. The model only sees data exposed by the adapter. The supplied interface supports synthetic, scoped projects. Adapting a real workspace requires a separate isolation and permission design.
+Start with [the JSON adapter](../examples/dawn/proofloop.json). Define a deterministic specification identifier, a set of initial files, readable resources and two disjoint lists of required checks. Keep verification and any effectful tools under trusted host control. Never embed credentials in a manifest. The model only sees data exposed by the adapter. The supplied interface supports synthetic, scoped projects. Adapting a real workspace requires a separate isolation and permission design.

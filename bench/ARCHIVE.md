@@ -1,0 +1,146 @@
+# Earlier experiments
+
+[Overview](../README.md) · [Paired study](RESULTS.md) · [Field tests](FIELD.md) · [Memory](#memory) · [UI checks](#android)
+
+These runs predate the native CLI. Each section describes its own setup. They contribute no points to the main comparison.
+
+## One endpoint study
+
+[Project](../examples/folio.json) · [Data](folio.json) · [How delegation works](../docs/delegation.md)
+
+| Mode | Subagents | Calls, lead + workers | Output tokens | Hidden | Verdict |
+|---|---:|---:|---:|---:|---|
+| Solo | 0 | 5 + 0 | 5,007 | 8/8 | Pass |
+| Delegated | 2 | 6 + 4 | 9,296 | 8/8 | Pass |
+
+The same Qwen4 endpoint handled both runs. Two subagents reviewed rights and audio takes in separate contexts, one at a time. The coordinator edited all three files. The two frozen file trees were identical. The solo run took **5 calls** and the delegated run **10**. One project cannot establish which mode is more reliable.
+
+The operator asked for two independent reviews when delegation was available. This measures a requested workflow, not spontaneous task decomposition. The model chose read-only scopes. No child was credited for a file edit. The delegated run used 7,815 output tokens for the lead and 1,481 for the workers. Token and call counts cover completed model replies with receipts. The delegated run had 1 interrupted stream before the batch was assigned. Its incomplete token count is unknown.
+
+Both candidates were frozen before scoring. The study first contemplated a third, multi-endpoint arm. It was withdrawn before scoring to keep the comparison on one server. The measured candidate had source fingerprint 513c5348936e. The CLI was then simplified to a single route. This pilot used a serial queue and does not measure simultaneous generation. Eight known-bad submissions also exercise the [validator](../tests/native/examples.cpp). These test injections are excluded from model results.
+
+## Integrating two worker edits
+
+![Estuary. The modules passed individually, while the combined behavior needed repairs.](../art/estuary.svg)
+
+[Project](../examples/estuary.json) · [Calibration](../tests/native/examples.cpp) · [Data](estuary.json) · [Run instructions](../docs/delegation.md#try-a-code-project)
+
+On **Estuary**, the coordinator assigned two modules to subagents. The first merged version passed 60/90 withheld checks. The first solo version passed 69/90. Both finished at **90/90**. The solo run used 8 calls and the delegated run used 14.
+
+| Mode | First edit | Final | Open tests after each revision | Calls, lead + workers | Output tokens | Interrupted replies |
+|---|---:|---:|---|---:|---:|---:|
+| Solo | 69/90 | 90/90 | 10/12 → 10/12 → 12/12 | 8 + 0 | 71,122 | 2 |
+| Delegated | 60/90 | 90/90 | 9/12 → 12/12 | 6 + 8 | 80,357 | 1 |
+
+Each revision can pass the library checks and still be wrong as an application. Both first edits passed all tests for availability and priority. The first combined run passed **0/30** integration cases with worker edits and **9/30** in solo mode. Open checks exposed the integration failure. The harness graded both first edits retrospectively, after the final versions were frozen. The model never saw the withheld cases or these scores.
+
+| Worker file | Calls | Output tokens |
+|---|---:|---:|
+| windows.mjs | 3 | 10,719 |
+| queue.mjs | 5 | 4,539 |
+
+The request explicitly assigned both modules when delegation was enabled. Workers ran one at a time through the same model client. The lead retained the integration file and checked the combined result. This comparison measures a requested division of work. It does not show how often a model would delegate by itself.
+
+The data covers one generated task with a pinned engine at 8e9e86088926. Each mode saw the same synthetic inputs and a fresh journal. A resumed run used the same deployment fingerprint. Only replies with complete receipts count toward calls and tokens. The audit includes 30 cases for each of three components. Calibration checked three seeds and rejected 13 deliberately faulty implementations, three of which passed the open tests.
+
+## Pilots
+
+The independent pilot [relay](../fixtures/relay.json) exercises offline queue recovery. Only the high-effort pilot below had two completed submissions. The protocol changed after calibration.
+
+| Arm | Accepted | Hidden | Edits | Checks run | Calls | Format errors | Output tokens | Recorded time |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| control | Pass | 36/36 | 1 | 1 | 5 | 2 | 34,731 | 260.3 s |
+| full | Pass | 36/36 | 3 | 3 | 9 | 0 | 86,866 | 643.5 s |
+
+| Excluded run | Arm | Effort | Calls | Output tokens | Accepted | Reason for excluding the pair |
+|---|---|---|---:|---:|---|---|
+| pilot-01 | control | high | 3 | 12,241 | Open | Early protocol imposed an output cap |
+| pilot-01 | full | high | 3 | 6,203 | Open | Early protocol imposed an output cap |
+| pilot-03 | control | low | 5 | 69,420 | Open | Control stream ended early |
+| pilot-03 | full | low | 7 | 32,208 | Pass | Control stream ended early |
+
+The low-effort full arm passed its own 36 hidden checks. The matching control did not finish. Counts cover receipts that arrived in full. An open run has no final score.
+
+## Memory
+
+### State across restarts
+
+| Node | Round | Context before selection | Compacted | Prompt sent | Generated | Fields | Time |
+|---|---:|---:|---|---:|---:|---:|---:|
+| 1 | 0 | 1,857 | No | 334 | 90 | 6/6 | 1002 ms |
+| 1 | 1 | 1,004,850 | Yes | 356 | 90 | 6/6 | 861 ms |
+| 1 | 2 | 2,053,872 | Yes | 357 | 62 | 6/6 | 548 ms |
+| 2 | 0 | 1,857 | No | 335 | 89 | 6/6 | 1483 ms |
+| 2 | 1 | 1,004,853 | Yes | 357 | 89 | 6/6 | 747 ms |
+| 2 | 2 | 2,053,873 | Yes | 354 | 92 | 6/6 | 807 ms |
+
+Round zero is a short control. The selector adds a guard and per-item costs to its estimate. The two large rounds tokenize history before selection and exercise crash recovery. Prompt counts come from the server. They show how little needed to reach inference.
+
+### Archive retrieval
+
+| Protocol | Node | Rows | Estimated history | Largest prompt sent | Looked up value | Compactions | Calls | Final checks | Accepted |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---|
+| initial | 2 | 32,000 | 1,470,802 | 1,776 | Yes | 5 | 6 | 0/2 | Fail |
+| revised | 1 | 32,000 | 1,470,823 | 7,821 | Yes | 12 | 14 | 2/2 | Pass |
+| revised | 2 | 32,000 | 1,470,822 | 1,977 | Yes | 4 | 6 | 2/2 | Pass |
+
+A fresh value is available only in the archived event. The lookup must precede exposure of that value. A run can find the value and still fail to submit it. The revised tool reports exact matching lines alongside the query and highlights repeated reads. The initial attempt on node 1 yielded before a reply arrived.
+
+### Backend prefix reuse
+
+| Node | Change | Input | Cached | Evaluated | Generated | Time | Current answer |
+|---|---|---:|---:|---:|---:|---:|---|
+| 1 | cold | 10,956 | 0 | 10956 | 32 | 3274 ms | Pass |
+| 1 | tail | 10,954 | 10240 | 714 | 31 | 542 ms | Pass |
+| 1 | head | 10,954 | 0 | 10954 | 31 | 3000 ms | Pass |
+| 1 | tail-again | 10,956 | 10240 | 716 | 33 | 595 ms | Pass |
+| 1 | file | 10,953 | 10240 | 713 | 32 | 661 ms | Pass |
+| 1 | return | 10,956 | 10240 | 716 | 32 | 546 ms | Pass |
+| 2 | cold | 10,953 | 0 | 10953 | 31 | 3957 ms | Pass |
+| 2 | tail | 10,954 | 10240 | 714 | 32 | 566 ms | Pass |
+| 2 | head | 10,950 | 0 | 10950 | 28 | 3376 ms | Pass |
+| 2 | tail-again | 10,951 | 10240 | 711 | 29 | 567 ms | Pass |
+| 2 | file | 10,952 | 10240 | 712 | 29 | 994 ms | Pass |
+| 2 | return | 10,952 | 10240 | 712 | 31 | 549 ms | Pass |
+
+Each request changes its nonce. The head mutation changes the session near the start. The file mutation changes the active revision after the shared prefix. Cached and evaluated counts are independent server counter deltas on an otherwise idle test endpoint. This probe uses thinking off. It measures reuse and correctness, with no speedup inferred from elapsed time.
+
+## Android
+
+The model operates a synthetic fixture on an isolated Android emulator. The final retest passed **2 / 2 flows**, with **21 / 21 frames** passing layout checks. The independent image-only probe scored **7 / 7**. Each attempt reports local persisted state and a separate visual decision. A passing edit may still have a bad frame. The first protocol repeated an unchanged action. A subsequent run exposed stale geometry after scrolling.
+
+| Run | Case | Persisted | Good frames | Crash injected | Reconciled | Accepted | Calls | Output tokens |
+|---|---|---|---:|---|---|---|---:|---:|
+| device1 | small | Pass | 9/9 | Yes | Yes | Pass | 9 | 116 |
+| device1 | long | Fail | 3/3 | No | — | Fail | 4 | 69 |
+| device2 | long | Pass | 9/9 | No | — | Pass | 9 | 122 |
+| device2 | second | Pass | 9/9 | No | — | Pass | 9 | 124 |
+| device2 | edge | Pass | 11/12 | No | — | Fail | 11 | 139 |
+| device2 | small | Pass | 11/11 | Yes | Yes | Pass | 10 | 138 |
+| device3 | edge | Pass | 11/11 | No | — | Pass | 11 | 154 |
+| device3 | small | Pass | 10/10 | Yes | Yes | Pass | 10 | 133 |
+
+| Build | Profile | Resolution | Font scale | Regions | Lowest contrast | Layout | Violations |
+|---|---|---|---:|---:|---:|---|---|
+| broken | regular | 1080 × 2160 | 1 | 19 | 5.82 | Fail | hitbox |
+| broken | compact | 864 × 1836 | 1.4 | 15 | 5.82 | Fail | content-height, hitbox, truncated |
+| broken | roomy | 1280 × 2280 | 1.25 | 19 | 5.82 | Fail | content-height, hitbox |
+| fixed | regular | 1080 × 2160 | 1 | 18 | 5.82 | Pass | — |
+| fixed | compact | 864 × 1836 | 1.4 | 14 | 5.82 | Pass | — |
+| fixed | roomy | 1280 × 2280 | 1.25 | 19 | 5.82 | Pass | — |
+
+The fixture matrix compares two deliberately different builds. The separate scrolling control passed 9 / 9 frames.
+
+### Image-only probes
+
+| Frame | Title matched | Ellipsis classification | Wrap classification | Correct | Output tokens |
+|---|---|---|---|---|---:|
+| 0 | Pass | Pass | Pass | Pass | 41 |
+| 1 | Pass | Pass | Pass | Pass | 41 |
+| 2 | Pass | Pass | Pass | Pass | 41 |
+| 3 | Pass | Pass | Pass | Pass | 41 |
+| 4 | Pass | Pass | Pass | Pass | 43 |
+| 5 | Pass | Pass | Pass | Pass | 41 |
+| 6 | Pass | Pass | Pass | Pass | 41 |
+
+These seven images cover specific labels in one app. The probe received no layout tree or answer key. See the [limitations](../docs/android.md).

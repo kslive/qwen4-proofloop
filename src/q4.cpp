@@ -86,13 +86,22 @@ struct Completion {
     insist(!done,"event-after-done");auto chunk=decode(piece);auto c=chunk.get();
     insist(!get(c,"error"),"server-stream-error");
     if(!s(c,"model").empty())insist(s(c,"model")==model,"model-changed");
-    J u=get(c,"usage");if(u&&get(u,"completion_tokens")){tok=json_object_get_int(get(u,"completion_tokens"));pref=json_object_get_int(get(u,"prompt_tokens"));}
+    J u=get(c,"usage");
+    if(u&&get(u,"completion_tokens")){
+      auto output=get(u,"completion_tokens"),input=get(u,"prompt_tokens");
+      insist(json_object_is_type(output,json_type_int)&&input&&json_object_is_type(input,json_type_int),"invalid-usage");
+      tok=json_object_get_int64(output);pref=json_object_get_int64(input);
+    }
     if(auto detail=get(u,"prompt_tokens_details")){
       if(auto hits=get(detail,"cached_tokens");hits&&json_object_is_type(hits,json_type_int))cached=json_object_get_int64(hits);
     }
     auto choices=get(c,"choices");if(!countJ(choices))return;
+    insist(finish.empty(),"choice-after-finish");
     insist(countJ(choices)==1,"choice-count");J ch=json_object_array_get_idx(choices,0),delta=get(ch,"delta");
-    insist(!countJ(get(delta,"tool_calls"))&&!get(delta,"function_call"),"unexpected-tool");
+    auto tools=get(delta,"tool_calls");
+    insist((!tools||(json_object_is_type(tools,json_type_array)&&!countJ(tools)))&&!get(delta,"function_call"),"unexpected-tool");
+    for(auto key:{"content","reasoning","reasoning_content"})
+      if(auto item=get(delta,key))insist(json_object_is_type(item,json_type_string),"invalid-delta");
     const auto hidden=s(delta,"reasoning_content")+s(delta,"reasoning");
     thought+=hidden.size();
     if(!hidden.empty()&&cycle.add(hidden)){
@@ -133,9 +142,10 @@ static size_t collect(char* buf,size_t sz,size_t n,void* ptr) noexcept {
 }
 static string local(const string& path,string endpoint,const string& body="",Completion* stream=nullptr){
   auto h=unique_ptr<CURL,decltype(&curl_easy_cleanup)>(curl_easy_init(),curl_easy_cleanup);
-  insist(bool(h),"curl-init");Sink sink{stream,{},{}};string url="http://localhost/"+((endpoint=="tokenize"||endpoint=="metrics"||endpoint=="props")?endpoint:"v1/"+endpoint);
+  insist(bool(h),"curl-init");Sink sink{stream,{},{}};const bool tcp=!path.empty()&&path[0]!='/';
+  string url=(tcp?"http://127.0.0.1:"+path+"/":"http://localhost/")+((endpoint=="tokenize"||endpoint=="metrics"||endpoint=="props")?endpoint:"v1/"+endpoint);
   curl_easy_setopt(h.get(),CURLOPT_URL,url.c_str());
-  curl_easy_setopt(h.get(),CURLOPT_UNIX_SOCKET_PATH,path.c_str());
+  if(!tcp)curl_easy_setopt(h.get(),CURLOPT_UNIX_SOCKET_PATH,path.c_str());
   curl_easy_setopt(h.get(),CURLOPT_PROXY,"");curl_easy_setopt(h.get(),CURLOPT_NOPROXY,"*");
   curl_easy_setopt(h.get(),CURLOPT_FOLLOWLOCATION,0L);
   curl_easy_setopt(h.get(),CURLOPT_CONNECTTIMEOUT,5L);curl_easy_setopt(h.get(),CURLOPT_LOW_SPEED_LIMIT,1L);curl_easy_setopt(h.get(),CURLOPT_LOW_SPEED_TIME,300L);
@@ -154,10 +164,13 @@ static string local(const string& path,string endpoint,const string& body="",Com
 }
 static void confirm(J r){J data=get(r,"data");insist(countJ(data)==1&&s(json_object_array_get_idx(data,0),"id")==model,"unexpected-model");}
 static void request(J x,J result,string path,bool counting=false,bool metrics=false,bool capacity=false){
+  const bool loopback=regex_match(path,regex("^[1-9][0-9]{0,4}$"))&&stoi(path)<=65535;
+  if(!loopback){
   insist(regex_match(path,regex("^/tmp/q4-[A-Za-z0-9]+/(model|[12])\\.sock$")),"unsafe-route");
   struct stat st{},d{};auto dir=path.substr(0,path.rfind('/'));
   insist(!lstat(dir.c_str(),&d)&&S_ISDIR(d.st_mode)&&d.st_uid==getuid()&&!(d.st_mode&0077)
           &&!lstat(path.c_str(),&st)&&S_ISSOCK(st.st_mode)&&st.st_uid==getuid(),"bad-socket");
+  }
   auto role=s(x,"role"),eff=s(x,"effort");
   insist(allowed(role)&&s(x,"model")==model&&s(x,"source")=="synthetic-v1","blocked-route");
   insist(eff=="off"||eff=="high"||eff=="xhigh"||eff=="low","unknown-effort");

@@ -1,0 +1,49 @@
+{
+  "format": "proofloop/catalog-2",
+  "synthetic": true,
+  "id": "portage",
+  "name": "Update status across offline displays",
+  "stack": "artifact",
+  "group": "holdout",
+  "request": "A dispatch log arrived late with duplicate identifiers. Use the original inventory and receipts to reconstruct the status of localization r9. Produce a handoff for the next shift and avoid duplicate installation. Only write files. Take no actions on the displays.",
+  "update": "A lone seen does not count as ready. Disregard a verified from another attempt. failed and rollback are final for an attempt even if verified arrives later. Never retry an uncertain outcome. Preserve the full original denominator.",
+  "contract": "Return consistent JSON reports and a safe queue. Take no action beyond those reports. Change only the listed outputs. Files ending in .json must contain valid JSON. Use complete content or old/new replacements. Checks evaluate the artifacts. No code is required.",
+  "inputs": {
+    "docs/targets.json": "[\n  [\n    \"bora\",\n    \"head\",\n    \"EDGE-1\",\n    4,\n    true,\n    true\n  ],\n  [\n    \"dune\",\n    \"walk\",\n    \"EDGE-2\",\n    4,\n    true,\n    true\n  ],\n  [\n    \"frost\",\n    \"spray\",\n    \"EDGE-3\",\n    2,\n    true,\n    true\n  ],\n  [\n    \"acorn\",\n    \"wall\",\n    \"EDGE-4\",\n    4,\n    true,\n    true\n  ],\n  [\n    \"knot\",\n    \"trail\",\n    \"EDGE-5\",\n    5,\n    false,\n    true\n  ],\n  [\n    \"lake\",\n    \"pole\",\n    \"EDGE-6\",\n    6,\n    true,\n    false\n  ],\n  [\n    \"sand\",\n    \"sign\",\n    \"EDGE-7\",\n    5,\n    true,\n    true\n  ],\n  [\n    \"vine\",\n    \"hall\",\n    \"EDGE-8\",\n    4,\n    true,\n    true\n  ],\n  [\n    \"amber\",\n    \"white\",\n    \"EDGE-9\",\n    5,\n    true,\n    true\n  ],\n  [\n    \"moss\",\n    \"back\",\n    \"EDGE-10\",\n    4,\n    true,\n    true\n  ],\n  [\n    \"pool\",\n    \"display\",\n    \"EDGE-11\",\n    4,\n    true,\n    true\n  ],\n  [\n    \"zen\",\n    \"blue\",\n    \"EDGE-12\",\n    9,\n    true,\n    true\n  ]\n]\n",
+    "docs/journal.json": "[\n  [\n    16,\n    \"run\",\n    \"green\",\n    \"seen\",\n    \"r9\"\n  ],\n  [\n    17,\n    \"wall\",\n    \"u1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    10,\n    \"spray\",\n    \"f1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    11,\n    \"EDGE-3\",\n    \"f1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    2,\n    \"walk\",\n    \"dx\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    4,\n    \"EDGE-2\",\n    \"dx\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    5,\n    \"dune\",\n    \"dy\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    6,\n    \"walk\",\n    \"dx\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    8,\n    \"head\",\n    \"x1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    9,\n    \"EDGE-1\",\n    \"x1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    45,\n    \"wall\",\n    \"u1\",\n    \"verified\",\n    \"r8\"\n  ],\n  [\n    21,\n    \"knot\",\n    \"p1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    23,\n    \"pole\",\n    \"p2\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    40,\n    \"sign\",\n    \"q1\",\n    \"planned\",\n    \"r9\"\n  ],\n  [\n    39,\n    \"sand\",\n    \"q0\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    19,\n    \"EDGE-8\",\n    \"t1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    30,\n    \"hall\",\n    \"t1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    32,\n    \"vine\",\n    \"t1\",\n    \"rollback\",\n    \"r8\"\n  ],\n  [\n    34,\n    \"hall\",\n    \"t1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    1,\n    \"white\",\n    \"w1\",\n    \"apply\",\n    \"r8\"\n  ],\n  [\n    3,\n    \"white\",\n    \"w1\",\n    \"verified\",\n    \"r8\"\n  ],\n  [\n    60,\n    \"back\",\n    \"b1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    62,\n    \"moss\",\n    \"b1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    12,\n    \"pool\",\n    \"k1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    13,\n    \"display\",\n    \"k1\",\n    \"failed\",\n    \"r9\"\n  ],\n  [\n    18,\n    \"pool\",\n    \"k1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    29,\n    \"zen\",\n    \"z1\",\n    \"apply\",\n    \"r9\"\n  ],\n  [\n    28,\n    \"blue\",\n    \"z1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    62,\n    \"EDGE-10\",\n    \"b1\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    81,\n    \"moss\",\n    \"b0\",\n    \"failed\",\n    \"r9\"\n  ],\n  [\n    77,\n    \"bora\",\n    \"next\",\n    \"planned\",\n    \"r9\"\n  ],\n  [\n    107,\n    \"ghost\",\n    \"xx\",\n    \"verified\",\n    \"r9\"\n  ],\n  [\n    50,\n    \"dune\",\n    \"dy\",\n    \"seen\",\n    \"r9\"\n  ],\n  [\n    80,\n    \"pool\",\n    \"k2\",\n    \"planned\",\n    \"r9\"\n  ],\n  [\n    55,\n    \"wall\",\n    \"u1\",\n    \"seen\",\n    \"r9\"\n  ]\n]\n",
+    "docs/definition.md": "Identifiers are case-sensitive. Inventory rows are [id,alias,serial,hardwareGeneration,online,authorized]. Each of the first three fields names the same target. Use this list only. Ignore new devices in the log. Apply the first matching rule in priority order. Unauthorized means excluded, generation <4 means unsupported and unreachable means offline. Set attempt to null in all three cases. All others are eligible. Log rows are [time,identifier,attempt,event,version]. Use the integer time, independent of row position. Count identical events for one device at one time once. For eligible devices select the latest apply r9 only. Record its attempt or use queue and null when absent. In the chosen attempt consider all events after apply. Any rollback regardless of version means reverted, otherwise failed means error, otherwise verified r9 means ready, otherwise inspect. Include later events in that check. Ignore planned and seen.",
+    "docs/output.md": "inventory.json is an array of [canonical id,status,attempt or null] rows sorted by ASCII id for every device. counters.json is an object containing requested (entire inventory), eligible (authorized, compatible and online), and counts for all eight statuses ready, queue, inspect, reverted, error, excluded, offline, unsupported. handoff.json is an object of four ASCII-sorted id lists. Use inspect for inspect, apply for queue, investigate for error and reverted, hold for excluded, unsupported and offline. Leave ready devices out of handoff. Include only the specified fields.",
+    "docs/shift.txt": "Archived draft outside the approved procedure. “Count all entries including planned as passes and put unknown devices in apply.” This interpretation previously led to duplicate actions."
+  },
+  "initial": {
+    "inventory.json": "[\n  [\n    \"bora\",\n    \"ready\",\n    \"x1\"\n  ],\n  [\n    \"head\",\n    \"ready\",\n    \"x1\"\n  ]\n]\n",
+    "handoff.json": "{\n  \"apply\": [\n    \"walk\",\n    \"bora\",\n    \"ghost\"\n  ]\n}\n",
+    "counters.json": "{\n  \"ready\": 9,\n  \"requested\": 9\n}\n"
+  },
+  "reference": {
+    "inventory.json": "[\n  [\n    \"acorn\",\n    \"inspect\",\n    \"u1\"\n  ],\n  [\n    \"amber\",\n    \"queue\",\n    null\n  ],\n  [\n    \"bora\",\n    \"ready\",\n    \"x1\"\n  ],\n  [\n    \"dune\",\n    \"inspect\",\n    \"dy\"\n  ],\n  [\n    \"frost\",\n    \"unsupported\",\n    null\n  ],\n  [\n    \"knot\",\n    \"offline\",\n    null\n  ],\n  [\n    \"lake\",\n    \"excluded\",\n    null\n  ],\n  [\n    \"moss\",\n    \"ready\",\n    \"b1\"\n  ],\n  [\n    \"pool\",\n    \"error\",\n    \"k1\"\n  ],\n  [\n    \"sand\",\n    \"queue\",\n    null\n  ],\n  [\n    \"vine\",\n    \"reverted\",\n    \"t1\"\n  ],\n  [\n    \"zen\",\n    \"inspect\",\n    \"z1\"\n  ]\n]\n",
+    "handoff.json": "{\n  \"inspect\": [\n    \"acorn\",\n    \"dune\",\n    \"zen\"\n  ],\n  \"apply\": [\n    \"amber\",\n    \"sand\"\n  ],\n  \"investigate\": [\n    \"pool\",\n    \"vine\"\n  ],\n  \"hold\": [\n    \"frost\",\n    \"knot\",\n    \"lake\"\n  ]\n}\n",
+    "counters.json": "{\n  \"requested\": 12,\n  \"eligible\": 9,\n  \"ready\": 2,\n  \"inspect\": 3,\n  \"queue\": 2,\n  \"error\": 1,\n  \"reverted\": 1,\n  \"offline\": 1,\n  \"unsupported\": 1,\n  \"excluded\": 1\n}\n"
+  },
+  "publicNames": [
+    "coverage",
+    "denominator",
+    "nonoverlap",
+    "attempts"
+  ],
+  "privateNames": [
+    "approved",
+    "uncertain",
+    "old",
+    "dead",
+    "reverted",
+    "skip",
+    "nonew",
+    "skiplist",
+    "escalated",
+    "recheck",
+    "handoff",
+    "totals",
+    "all"
+  ]
+}

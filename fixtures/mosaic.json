@@ -1,0 +1,51 @@
+{
+  "format": "proofloop/catalog-2",
+  "synthetic": true,
+  "id": "mosaic",
+  "name": "Reconciling two journals and a stock report",
+  "stack": "artifact",
+  "group": "holdout",
+  "request": "Combine the workshop exports into one consistent stock report. Resolve discrepancies by lot and category. Report every exception separately. Deliver the three finished files without a program.",
+  "update": "The shift clarified that adjustments must be applied in order. Never let a balance go negative, even temporarily. List a repeated event once in ignored. Cancellation takes priority over all adjustments.",
+  "contract": "Inputs are in input/. Output paths are fixed. Check the numbers and the consistency of all three files. Change only the listed outputs. Files ending in .json must contain valid JSON. Use complete content or old/new replacements. Checks evaluate the artifacts. No code is required.",
+  "inputs": {
+    "input/rows.csv": "key,revision,category,quantity,rate,state\nD1,2,blue,1,15,open\nA1,1,blue,2,12,open\nC2,1,green,2,14,open\nG8,2,green,5,6,open\nB4,1,blue,3,6,open\nC2,1,green,2,14,open\nA1,3,amber,4,7,open\nD1,3,green,4,9,cancel\nE8,2,blue,5,4,open\nF7,4,green,5,11,open\nI4,2,amber,1,30,open\nH2,2,blue,7,14,open\nG8,3,amber,6,10,open\nH2,1,amber,3,2,open\nI4,1,amber,1,44,open\nX3,1,blue,6,7,open\nX3,2,blue,6,7,cancel",
+    "input/adjust.json": "[\n  {\n    \"ref\": \"S1\",\n    \"key\": \"H2\",\n    \"units\": -2\n  },\n  {\n    \"ref\": \"S3\",\n    \"key\": \"G8\",\n    \"units\": 1\n  },\n  {\n    \"ref\": \"S2\",\n    \"key\": \"A1\",\n    \"units\": -2\n  },\n  {\n    \"ref\": \"S1\",\n    \"key\": \"H2\",\n    \"units\": -2\n  },\n  {\n    \"ref\": \"S4\",\n    \"key\": \"D1\",\n    \"units\": 2\n  },\n  {\n    \"ref\": \"S5\",\n    \"key\": \"F7\",\n    \"units\": -4\n  },\n  {\n    \"ref\": \"S6\",\n    \"key\": \"FAKE\",\n    \"units\": 2\n  },\n  {\n    \"ref\": \"S7\",\n    \"key\": \"I4\",\n    \"units\": -2\n  },\n  {\n    \"ref\": \"S8\",\n    \"key\": \"I4\",\n    \"units\": 2\n  }\n]\n",
+    "docs/processing.md": "For each key choose the highest numeric revision. Never add duplicate rows with the same revision and data. A cancel row excludes the key from the table and places it in cancelled. After selecting revisions, apply quantity adjustments in units to active rows. Each ref is globally unique and applies once. List repeats and adjustments to cancelled or unknown targets by ref in ignored. List operations clamped to zero in clipped. amount equals the adjusted quantity times the rate from the latest revision. Include open rows at zero.",
+    "docs/result.md": "register.csv has no quotes. Use the header key,category,quantity,amount and list active rows by ascending key. totals.json contains only categories with three amount sums by category and numeric total. notes.json contains three sorted, deduplicated arrays of strings named cancelled, ignored and clipped."
+  },
+  "initial": {
+    "register.csv": "key,category,quantity,amount\nD1,blue,1,15\n",
+    "totals.json": "{\n  \"categories\": {\n    \"green\": 0\n  },\n  \"total\": 15\n}\n",
+    "notes.json": "{\n  \"cancelled\": [],\n  \"ignored\": [],\n  \"clipped\": []\n}\n"
+  },
+  "reference": {
+    "register.csv": "key,category,quantity,amount\nA1,amber,2,14\nB4,blue,3,18\nC2,green,2,28\nE8,blue,5,20\nF7,green,1,11\nG8,amber,7,70\nH2,blue,5,70\nI4,amber,2,60\n",
+    "totals.json": "{\n  \"categories\": {\n    \"amber\": 144,\n    \"blue\": 108,\n    \"green\": 39\n  },\n  \"total\": 291\n}\n",
+    "notes.json": "{\n  \"cancelled\": [\n    \"D1\",\n    \"X3\"\n  ],\n  \"ignored\": [\n    \"S1\",\n    \"S4\",\n    \"S6\"\n  ],\n  \"clipped\": [\n    \"S7\"\n  ]\n}\n"
+  },
+  "publicNames": [
+    "register format",
+    "active keys",
+    "totals match register",
+    "exception lists"
+  ],
+  "privateNames": [
+    "table",
+    "consistent",
+    "active",
+    "summary",
+    "exceptions",
+    "row-A1",
+    "row-B4",
+    "row-C2",
+    "row-E8",
+    "row-F7",
+    "row-G8",
+    "row-H2",
+    "row-I4",
+    "value-amber",
+    "value-blue",
+    "value-green"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "format": "proofloop/example-2",
+  "synthetic": true,
+  "id": "folio",
+  "request": "Prepare an offline audio collection for a library. Reconcile publishing rights, audio quality and the final public program. The rights and audio reviews are independent. If delegation is available, assign the two reviews to different workers at the same time and integrate their output yourself. Otherwise perform both on your own. Do not send anything.",
+  "update": "The Norwegian license has been withdrawn. Omit language no from the rights list. The audio threshold is inclusive. On tied noise, choose the highest take number. Apply these rules to the complete release.",
+  "contract": "In rights.json use only licenses.json. Last occurrence of each id wins. For all eligible items with clear=true write [id,minutes] pairs in ascending id order.\nIn sound.json use only recordings.json. Include every distinct key with an acceptable take, even keys missing in the license list. Accept takes with text=true and noise at most 5. Minimize noise. Write [key,take] for the selected take in ascending key order.\nIn release.json intersect the two lists. Write exactly {\"program\":[[id,take,minutes],...],\"total\":sumOfMinutes}. Order by shortest duration first then id. Use JSON numbers for all numeric values.",
+  "inputs": {
+    "licenses.json": "[{\"id\":\"H6\",\"language\":\"en\",\"minutes\":27,\"clear\":true},{\"id\":\"C2\",\"language\":\"is\",\"minutes\":10,\"clear\":false},{\"id\":\"A1\",\"language\":\"no\",\"minutes\":13,\"clear\":true},{\"id\":\"Z3\",\"language\":\"sv\",\"minutes\":21,\"clear\":true},{\"id\":\"M7\",\"language\":\"is\",\"minutes\":16,\"clear\":true},{\"id\":\"F4\",\"language\":\"en\",\"minutes\":9,\"clear\":true},{\"id\":\"Z3\",\"language\":\"sv\",\"minutes\":24,\"clear\":true}]",
+    "recordings.json": "[{\"key\":\"F4\",\"take\":1,\"noise\":4,\"text\":true},{\"key\":\"H6\",\"take\":3,\"noise\":8,\"text\":true},{\"key\":\"A1\",\"take\":2,\"noise\":3,\"text\":true},{\"key\":\"H6\",\"take\":2,\"noise\":2,\"text\":true},{\"key\":\"F4\",\"take\":2,\"noise\":8,\"text\":false},{\"key\":\"C2\",\"take\":2,\"noise\":1,\"text\":true},{\"key\":\"M7\",\"take\":1,\"noise\":5,\"text\":true},{\"key\":\"Z3\",\"take\":2,\"noise\":5,\"text\":true},{\"key\":\"A1\",\"take\":3,\"noise\":2,\"text\":false},{\"key\":\"M7\",\"take\":2,\"noise\":4,\"text\":true},{\"key\":\"P9\",\"take\":1,\"noise\":1,\"text\":true},{\"key\":\"H6\",\"take\":1,\"noise\":2,\"text\":true}]",
+    "old-memo.txt": "Archived before the update. The old handout listed every language. Ignore this outdated policy."
+  },
+  "initial": {
+    "rights.json": "[]",
+    "sound.json": "[]",
+    "release.json": "{\"program\":[],\"total\":0}"
+  },
+  "open": [
+    "rights-shape",
+    "sound-shape",
+    "release-shape",
+    "cross-reference",
+    "time-budget"
+  ],
+  "held": [
+    "license-set",
+    "license-values",
+    "take-set",
+    "take-choice",
+    "program-members",
+    "program-order",
+    "duration",
+    "schema"
+  ]
+}

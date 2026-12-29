@@ -1,0 +1,59 @@
+{
+  "format": "proofloop/1",
+  "synthetic": true,
+  "id": "buoys",
+  "request": "Prepare an offline handoff from the buoy readings. Write one JSON file per coast. If you have delegation, assign the two files to separate writers and check the final handoff together.",
+  "update": "Exclude readings flagged for calibration. A missing reading is a gap. Do not treat zero as a gap.",
+  "contract": "Use the last occurrence of each buoy ID, including any flags. Exclude gaps. In east.json and west.json write [id,reading] pairs sorted by descending reading, then ascending ID. Keep all other values and types exactly.",
+  "inputs": [
+    "readings.json"
+  ],
+  "outputs": {
+    "east.json": "json",
+    "west.json": "json"
+  },
+  "checks": [
+    {
+      "id": "east-order",
+      "path": "east.json",
+      "equals": [
+        [
+          "e1",
+          8
+        ],
+        [
+          "e3",
+          8
+        ],
+        [
+          "e4",
+          0
+        ]
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "id": "west-order",
+      "path": "west.json",
+      "equals": [
+        [
+          "w9",
+          12
+        ],
+        [
+          "w4",
+          7
+        ],
+        [
+          "w5",
+          7
+        ],
+        [
+          "w8",
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="heading">
+<title id="heading">ARM64 first-difference kernel relative to standard C++</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffeed5" opacity=".23"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="720" fill="#10172e"/>
+<rect x="0" y="0" width="1200" height="158" fill="#064cb9"/>
+<rect x="880" y="0" width="320" height="158" fill="url(#dots)"/>
+<text x="52" y="46" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">04   /   BYTE COMPARISON</text>
+<text x="50" y="108" font-size="52" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">Finding the first difference</text>
+<text x="1145" y="50" font-size="21" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ffeed5" letter-spacing="1">ARM64</text>
+<text x="1145" y="105" font-size="21" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ffeed5" letter-spacing="1">4 RUNS</text>
+<text x="52" y="208" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">BYTES</text>
+<text x="376" y="208" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">C++ NS</text>
+<text x="545" y="208" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">ASM NS</text>
+<text x="853" y="208" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#9ecbff" letter-spacing="1">RELATIVE SPEED</text>
+<text x="1145" y="208" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">RATIO</text>
+<path d="M52 228L1147 228" fill="none" stroke="#3d4c63" stroke-width="1"/>
+<text x="52" y="266" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">32</text>
+<text x="376" y="266" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">2.73</text>
+<text x="545" y="266" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">2.72</text>
+<rect x="608" y="248" width="395" height="18" fill="#34476b"/>
+<rect x="608" y="248" width="298" height="18" fill="#9ecbff"/>
+<path d="M905 240L905 274" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="1146" y="266" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">1.00×</text>
+<path d="M52 288L1147 288" fill="none" stroke="#3d4c63" stroke-width="1"/>
+<text x="52" y="326" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">64</text>
+<text x="376" y="326" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">2.96</text>
+<text x="545" y="326" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">2.99</text>
+<rect x="608" y="308" width="395" height="18" fill="#34476b"/>
+<rect x="608" y="308" width="294" height="18" fill="#9ecbff"/>
+<path d="M905 300L905 334" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="1146" y="326" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">0.99×</text>
+<path d="M52 348L1147 348" fill="none" stroke="#3d4c63" stroke-width="1"/>
+<text x="52" y="386" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">256</text>
+<text x="376" y="386" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">4.25</text>
+<text x="545" y="386" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">4.08</text>
+<rect x="608" y="368" width="395" height="18" fill="#34476b"/>
+<rect x="608" y="368" width="310" height="18" fill="#9ecbff"/>
+<path d="M905 360L905 394" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="1146" y="386" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">1.04×</text>
+<path d="M52 408L1147 408" fill="none" stroke="#3d4c63" stroke-width="1"/>
+<text x="52" y="446" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">1,024</text>
+<text x="376" y="446" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">11.95</text>
+<text x="545" y="446" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">9.73</text>
+<rect x="608" y="428" width="395" height="18" fill="#34476b"/>
+<rect x="608" y="428" width="365" height="18" fill="#fc481b"/>
+<path d="M905 420L905 454" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="1146" y="446" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#fc481b">1.23×</text>
+<path d="M52 468L1147 468" fill="none" stroke="#3d4c63" stroke-width="1"/>
+<text x="52" y="506" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">4,096</text>
+<text x="376" y="506" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">45.43</text>
+<text x="545" y="506" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">34.20</text>
+<rect x="608" y="488" width="395" height="18" fill="#34476b"/>
+<rect x="608" y="488" width="395" height="18" fill="#fc481b"/>
+<path d="M905 480L905 514" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="1146" y="506" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#fc481b">1.33×</text>
+<path d="M52 528L1147 528" fill="none" stroke="#3d4c63" stroke-width="1"/>
+<text x="52" y="566" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">65,536</text>
+<text x="376" y="566" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">889.32</text>
+<text x="545" y="566" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">889.98</text>
+<rect x="608" y="548" width="395" height="18" fill="#34476b"/>
+<rect x="608" y="548" width="297" height="18" fill="#9ecbff"/>
+<path d="M905 540L905 574" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="1146" y="566" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">1.00×</text>
+<path d="M52 588L1147 588" fill="none" stroke="#3d4c63" stroke-width="1"/>
+<text x="52" y="626" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">1,048,576</text>
+<text x="376" y="626" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#9ecbff">14881.50</text>
+<text x="545" y="626" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">14903.65</text>
+<rect x="608" y="608" width="395" height="18" fill="#34476b"/>
+<rect x="608" y="608" width="297" height="18" fill="#9ecbff"/>
+<path d="M905 600L905 634" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="1146" y="626" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">1.00×</text>
+<rect x="52" y="669" width="18" height="18" fill="#fc481b"/>
+<text x="84" y="685" font-size="20" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">Assembly selected</text>
+<path d="M323 666L323 690" fill="none" stroke="#ffeed5" stroke-width="3"/>
+<text x="341" y="685" font-size="20" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">C++ baseline</text>
+<text x="1147" y="685" font-size="16" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">NO MODEL INFERENCE</text>
+<path d="M16 24L32 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 16L24 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M16 696L32 696" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 688L24 704" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 24L1184 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 16L1176 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 696L1184 696" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 688L1176 704" fill="none" stroke="#ffeed5" stroke-width="1"/>
+</svg>

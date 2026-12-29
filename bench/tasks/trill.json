@@ -1,0 +1,55 @@
+{
+  "seed": 2195559612,
+  "manifest": {
+    "format": "proofloop/1",
+    "synthetic": true,
+    "id": "trill",
+    "request": "Produce an index of the given publication labels. Remove equivalent duplicates while preserving first appearance.",
+    "contract": "Write index.json as the array of retained labels. Preserve all quotation marks, case, punctuation and spaces.",
+    "inputs": [
+      "labels.json"
+    ],
+    "outputs": {
+      "index.json": "json"
+    },
+    "checks": [
+      {
+        "id": "shape-1",
+        "sql": "SELECT json_type(content)='array' FROM files WHERE path='index.json'"
+      }
+    ],
+    "audit": [
+      {
+        "id": "artifact-1",
+        "path": "index.json",
+        "equals": [
+          "Café T422",
+          "CAFÉ T422",
+          "Cafe T422",
+          "The “Dawn”"
+        ]
+      }
+    ],
+    "update": "Equivalence is Unicode NFC only. Keep case and accents meaningful. Display the NFC spelling."
+  },
+  "files": {
+    "labels.json": "[\"Café T422\",\"Café T422\",\"CAFÉ T422\",\"Cafe T422\",\"Café T422\",\"The “Dawn”\"]"
+  },
+  "valid": [
+    {
+      "index.json": "[\"Café T422\",\"CAFÉ T422\",\"Cafe T422\",\"The “Dawn”\"]"
+    }
+  ],
+  "faults": [
+    {
+      "index.json": "[\"Café T422\",\"Café T422\",\"CAFÉ T422\",\"Cafe T422\",\"Café T422\",\"The “Dawn”\"]"
+    },
+    {
+      "index.json": "[\"CAFÉ T422\",\"Cafe T422\",\"The “Dawn”\"]"
+    },
+    {
+      "index.json": "[\"Café T422\",\"CAFÉ T422\",\"Cafe T422\",\"The “Dawn”\"]"
+    }
+  ],
+  "unchanged": false
+}

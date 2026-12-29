@@ -31,3 +31,11 @@ These are design influences and testable hypotheses. Results from other models o
 ## Decide what to keep
 
 A candidate needs independent evaluation with the same model, tools and inputs as its baseline. [Pairing Matters](https://arxiv.org/abs/2610.32131) motivates checking interactions between a particular model and its harness. Inspect task-level wins, losses and ties before pooling rates. Keep failures and unfinished attempts visible. A clean run on one synthetic project is a capability demonstration.
+
+## Testing completion and recovery
+
+[Rethinking Verification in Agent Harnesses](https://arxiv.org/abs/2610.34577) compares instructions, reminders, final gates and separate critics. Its results motivate a comparison with an isolated review on local Qwen4. The published gains apply to other models and benchmarks.
+
+[VeriHarness](https://veriharness.com/assets/paper.pdf) distinguishes resolving explicit disagreements from looking for errors in apparently unanimous results. Here the second question is whether every requirement has evidence in the exact files being submitted. Agreement between contexts alone cannot settle it.
+
+[Anthropic's long-running application experiments](https://www.anthropic.com/research/harness-design-long-running-apps) describe restarting context and changing direction when iterations stop helping. The local experiment retains measured revisions so a new attempt can inspect regressions without inheriting the entire previous conversation. See the [evaluation rules](autonomy.md).

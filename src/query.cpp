@@ -61,10 +61,23 @@ int interrupt(void *arg) noexcept{return Clock::now()>=*static_cast<Clock::time_
 void dbError(sqlite3* db){
  const auto code=sqlite3_errcode(db);
  if(code==SQLITE_AUTH)throw runtime_error("query denied by file and function policy");
- if(code==SQLITE_INTERRUPT)throw runtime_error("query interrupted, reduce the join or filter rows first");
+ if(code==SQLITE_INTERRUPT)throw runtime_error("query interrupted. Reduce the join or filter rows first");
  if(code==SQLITE_NOMEM||code==SQLITE_TOOBIG)throw runtime_error("intermediate value too large");
- string message(sqlite3_errmsg(db));
- throw runtime_error("SQL: "+message.substr(0,240));
+ // Diagnostics may contain untrusted text copied from the statement. Keep
+ // the class and byte position so a retry has a direction without echoing it.
+ const string message(sqlite3_errmsg(db));
+ string reason="invalid statement";
+ if(message.find("nested too deep")!=string::npos||message.find("too large")!=string::npos)
+    reason="nested too deep. Split the computation or materialize an intermediate CTE";
+ else for(const char* item:{"no such column","wrong number of arguments","ambiguous column name",
+       "malformed JSON","JSON path error","no such function","no such table","not authorized",
+       "misuse of","syntax error","incomplete input","circular reference","must have the same number",
+       "too many columns","parser stack overflow","integer overflow","no such collation sequence",
+       "aggregate functions are not allowed","unrecognized token","json_object requires"}){
+    if(message.find(item)!=string::npos){reason=item;break;}
+ }
+ const int offset=sqlite3_error_offset(db);
+ throw runtime_error("SQL "+reason+(offset<0?"":" at UTF-8 byte "+to_string(offset)));
 }
 Statement compile(sqlite3 *db,const string& sql){
  const char* tail=nullptr;
@@ -128,7 +141,9 @@ void run(){
  sqlite3_limit(raw,SQLITE_LIMIT_LENGTH,32*MiB);
  sqlite3_limit(raw,SQLITE_LIMIT_SQL_LENGTH,MiB);
  sqlite3_limit(raw,SQLITE_LIMIT_COLUMN,128);
- sqlite3_limit(raw,SQLITE_LIMIT_EXPR_DEPTH,80);
+ // Valid, shared CTEs can expand well beyond their apparent nesting.
+ // Retain a finite bound alongside CPU, heap, output and opcode guards.
+ sqlite3_limit(raw,SQLITE_LIMIT_EXPR_DEPTH,200);
  sqlite3_limit(raw,SQLITE_LIMIT_COMPOUND_SELECT,32);
  sqlite3_limit(raw,SQLITE_LIMIT_LIKE_PATTERN_LENGTH,1024);
  sqlite3_limit(raw,SQLITE_LIMIT_VARIABLE_NUMBER,32);
