@@ -6,6 +6,7 @@ import {journal,durable} from './journal.mjs'
 import {tokenCounter} from './cache.mjs'
 import {dispatch,collect,integrate,instructions,checkBatches} from './delegation.mjs'
 import {observe,canInvestigate,pivot,experiment} from './evidence.mjs'
+import {remember,recover} from './revisions.mjs'
 import {queryBuild} from './query.mjs'
 import {question,applyAction,unpack} from './workspace.mjs'
 export const model='qwen4-local'
@@ -18,7 +19,7 @@ export function step(t,extra={}){
  let {spec,hash,model,synthetic,arm,calls,tokens,submitted,updated,planOK,loop,required,finalChecks}=t
  const brief=v=>v?{hash:v.hash,spec:v.spec,recorded:v.recorded,verdict:v.verdict,checks:v.checks,sealed:v.sealed}:null
  return lockstep({spec,hash,model,synthetic,arm,calls,tokens,submitted,updated,planOK,loop,required,finalChecks,
-  tests:brief(t.tests),review:brief(t.review),stalled:!!t.stalled,investigate:canInvestigate(t),...extra})
+  tests:brief(t.tests),review:brief(t.review),modelChecks:!!t.modelChecks,stalled:!!t.stalled,investigate:canInvestigate(t),...extra})
 }
 function mark(t,k,msg){
  t.events.push({time:Date.now(),call:t.calls,kind:k,hash:t.hash.slice(0,12),note:msg.slice(0,385)})
@@ -27,11 +28,12 @@ function mark(t,k,msg){
 function again(t,stamp){
  let prev=t.diagnostics.slice(-3);t.diagnostics.push(stamp);t.loop=t.loop||prev.includes(stamp)
 }
-async function test(a,t){
+async function test(a,t,log){
  let v=await a.verify(t.files)
  if(v.hash!==t.hash||v.spec!==t.spec)throw Error('wrong receipt')
  t.pendingRun=false;t.tests=v;t.testRuns++;t.spent+=v.ms||0
  observe(t,v)
+ remember(t,log.nextFrame())
  mark(t,'verify',v.note)
  if(!v.pass)again(t,hash([v.stage,v.checks.map(q=>q.ok),v.note.slice(0,112)]))
  return v
@@ -43,6 +45,8 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
  if(!log.previous&&fs.existsSync(path))throw Error('untracked-state')
  let t=log.previous??init(a,arm,pin)
  if(typeof team!=='boolean'||!Number.isSafeInteger(parallelism)||parallelism<1)throw Error('invalid-execution-mode')
+ if(log.previous&&!!t.modelChecks!==!!a.modelChecks)throw Error('changed-check-authority')
+ if(a.modelChecks)t.modelChecks=true
  const assisted=team
  if(assisted&&arm!=='full')throw Error('delegation-scope')
  if(log.previous&&Boolean(t.assisted)!==assisted)throw Error('changed-execution-mode')
@@ -74,12 +78,12 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
   if(!fs.existsSync(resPath)){t.abandoned=(t.abandoned||0)+1;t.waiting=false;if(t.context?.at(-1)?.call===t.calls+1)t.context.pop();mark(t,'interrupted','Разрыв до получения результата. Внешних действий у inference нет.');save()}
  }
  for(;;){
-  if(t.pendingRun){await test(a,t);save()}
+  if(t.pendingRun){await test(a,t,log);save()}
   let move=step(t)
   const action=move.action
   if(action==='block'||action==='pause')throw Error('gate:'+move.reason)
   if(action==='freeze'||action==='stalled'){
-   if(t.tests?.hash!==t.hash)await test(a,t)
+   if(t.tests?.hash!==t.hash)await test(a,t,log)
    t.frozen=true;t.stop=action;t.frozenAt=Date.now();mark(t,action,move.reason)
    durable(join(directory,'frozen.json'),{spec:a.spec,hash:t.hash,files:t.files,stop:t.stop,summary:t.summary??''})
    save();onEvent(t,action);return t
@@ -153,7 +157,9 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
   }else try{
    if(entry?.error)throw Error(entry.error)
    const v=t.guided&&!aux&&result.finish==='stop'?unpack(result.text):null
-   if(v&&(Object.hasOwn(v,'trial')||Object.hasOwn(v,'adopt'))){
+   if(v&&(Object.hasOwn(v,'compare')||Object.hasOwn(v,'restore'))){
+    msg=recover(a,t,v,log,changes=>applyAction(a,t,{...result,text:JSON.stringify({changes,run:true})}))
+   }else if(v&&(Object.hasOwn(v,'trial')||Object.hasOwn(v,'adopt'))){
     msg=await experiment(a,t,v,(draft,changes)=>applyAction(a,draft,{...result,text:JSON.stringify({changes})}))
    }else msg=applyAction(a,t,result)
    t.planOK=!!t.plan
@@ -200,13 +206,14 @@ export async function play(a,{arm,effort='high',pin,directory,infer,count,forceC
 
 }
 // Called by a separate scoring command only after candidates have been frozen.
-export async function grade(a,path){
+export async function grade(a,path,{record=true}={}){
  let t=read(join(path,'state.json')),v=read(join(path,'frozen.json'))
  if(fs.existsSync(join(path,'progress.sqlite'))){
   const log=journal(path)
   if(hash(log.previous)!==hash(t)||log.status().pending!==0)throw Error('unsettled-journal')
  }
  if(!t.frozen||t.waiting||v.hash!==hash(t.files)||v.hash!==hash(v.files)||t.spec!==a.spec||v.spec!==a.spec)throw Error('missing/stale frozen submission')
+ if(!!t.modelChecks!==!!a.modelChecks)throw Error('changed-check-authority')
  const workers=t.assisted?checkBatches(a,path,t):null
  const r=await a.audit(v.files,v.hash)
  const gate=step(t,{frozen:true,audit:r})
@@ -215,6 +222,6 @@ export async function grade(a,path){
   calls:t.calls,tokens:t.tokens,edits:t.edits,tests:t.testRuns,spent:t.spent,stop:t.stop,summary:t.summary,submitted:t.submitted,
   local:t.tests?.pass===true,review:t.review?.verdict??null,changed:Object.keys(t.files).filter(p=>t.files[p]!==a.meta.files[p]),
   firstHash:t.first?.hash??null,tools:t.events.map(e=>e.kind),model,failures:t.formatErrors??0}
- put(join(path,'verdict.json'),receipt)
+ if(record)put(join(path,'verdict.json'),receipt)
  return receipt
 }

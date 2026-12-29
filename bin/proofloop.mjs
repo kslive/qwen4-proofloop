@@ -3,7 +3,8 @@ import fs from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {strict as assert} from 'node:assert'
-import {loadProject,deliver} from '../src/project.mjs'
+import {fromBrief,verifyBrief,checkDecision} from '../src/brief.mjs'
+import {loadProject,loadBrief,deliver,checkBundle} from '../src/project.mjs'
 import {queryBuild} from '../src/query.mjs'
 import {adapter} from '../src/adapters.mjs'
 import {H,hash,read} from '../src/stations.mjs'
@@ -113,6 +114,78 @@ async function solve(a,directory,header,expected,route,jobs,snapshot){
 }
 async function main(){
  const [command,subject,trial,arm,route,identity,...extra]=process.argv.slice(2)
+ if(command==='verify-brief'){
+  check(subject&&trial&&arm&&route===undefined,'verify-brief-arguments')
+  const b=loadBrief(subject)
+  if(b.stack!=='artifact')check(process.platform==='darwin'&&fs.existsSync('/usr/bin/sandbox-exec'),'macos-sandbox-required')
+  const root=privateDir('runs',trial,b.id)
+  const pin=read(join(root,'pin.json'))
+  check(pin.source==='brief'&&pin.project===b.id&&pin.origin===b.origin&&['solo','team'].includes(pin.mode)&&
+   pin.build===buildId(null)&&pin.calculator===queryBuild(),'different-brief')
+  const directory=privateDir('runs',trial,b.id,pin.mode)
+  const result=await verifyBrief(b,{directory,pin:hash(pin),team:pin.mode==='team',project:arm,bind,checkOrigin:()=>loadBrief(subject).origin})
+  print({project:b.id,mode:pin.mode,...result})
+  return
+ }
+ if(command==='brief-status'){
+  check(subject&&trial&&arm===undefined,'brief-status-arguments')
+  const b=loadBrief(subject)
+  const root=privateDir('runs',trial,b.id)
+  const header=join(root,'pin.json')
+  if(!fs.existsSync(header)){print({project:b.id,stage:'unstarted'});return}
+  const pin=read(header)
+  check(pin.source==='brief'&&pin.project===b.id&&pin.origin===b.origin&&['solo','team'].includes(pin.mode),'different-brief')
+  const phases=[]
+  for(const phase of ['assessment','work']){
+   if(!fs.existsSync(join(root,pin.mode,phase,'progress.sqlite'))){phases.push({phase,stage:'unstarted'});continue}
+   const d=privateDir('runs',trial,b.id,pin.mode,phase)
+   const store=journal(d),t=store.previous
+   if(!t){phases.push({phase,stage:'initializing'});continue}
+   check(t.modelChecks===true,'unexpected-source')
+   phases.push({phase,...view(t),...store.status(),...workerView(t,d)})
+  }
+  const d=join(root,pin.mode)
+  const receipt=join(d,'independent-result.json')
+  let independent=null
+  if(fs.existsSync(receipt)){
+   const r=read(receipt),record=read(join(d,'independent.json'))
+   const t=journal(privateDir('runs',trial,b.id,pin.mode,'work')).previous
+   check(t?.frozen&&t.modelChecks&&record.pin===hash(pin)&&record.contractId===b.contractId&&
+    record.revision===t.hash&&record.candidate===t.spec&&record.spec===r.verifier&&
+    r.revision===t.hash&&r.authority==='operator','stale-independent-checks')
+   checkDecision(d,record,r)
+   const dest=join(d,'work','delivery')
+   let copy=r.accepted?'pending':'withheld'
+   if(r.accepted&&fs.existsSync(dest)){
+    try{checkBundle(dest,t);copy='intact'}catch{copy='changed'}
+   }
+   independent={passedAtCheck:r.accepted,copy}
+  }
+  print({project:b.id,mode:pin.mode,authority:'model',independent,phases,
+   calls:phases.reduce((v,p)=>v+(p.allCalls??0),0),tokens:phases.reduce((v,p)=>v+(p.allTokens??0),0)})
+  return
+ }
+ if(command==='brief'){
+  check(subject&&trial&&typeof arm==='string'&&!arm.includes(',')&&/^[a-f0-9]{64}$/.test(route)&&
+   (identity===undefined||identity==='--team')&&extra.length<=(identity==='--team'?1:0),'brief-arguments')
+  const b=loadBrief(subject)
+  if(b.stack!=='artifact')check(process.platform==='darwin'&&fs.existsSync('/usr/bin/sandbox-exec'),'macos-sandbox-required')
+  const team=identity==='--team',mode=team?'team':'solo'
+  const jobs=extra.length&&/^--jobs=[1-9][0-9]*$/.test(extra[0])?Number(extra[0].slice(7)):extra.length?0:Number.MAX_SAFE_INTEGER
+  check(Number.isSafeInteger(jobs)&&jobs>=1,'invalid-concurrency')
+  const root=privateDir('runs',trial,b.id)
+  const expected={project:b.id,origin:b.origin,build:buildId(null),identity:route,effort:'high',mode,calculator:queryBuild(),source:'brief'}
+  bind(join(root,'pin.json'),expected)
+  const client=await connect(arm)
+  try{
+   const directory=privateDir('runs',trial,b.id,mode)
+   const result=await fromBrief(b,{directory,pin:hash(expected),team,parallelism:team?Math.min(jobs,await client.capacity()):1,
+    infer:client.infer,count:client.count,checkOrigin:()=>loadBrief(subject).origin,
+    onEvent:(phase,t)=>print({phase,...view(t)}),onWorker:({ticket,...p})=>print({proposal:p})})
+   print({project:b.id,mode,...result})
+  }finally{await client.close()}
+  return
+ }
  if(command==='inspect'){
   check(subject&&!trial,'project-directory-required')
   const {a,stack}=loadProject(subject)
@@ -132,7 +205,7 @@ async function main(){
   return
  }
  if(!['solve','run','score','status'].includes(cmd)||!trial||extra.length>(cmd==='solve'&&identity==='--team'?1:0)){
-  console.log('proofloop inspect <directory> | work <directory> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | progress <directory> <trial> | demo | list | solve <project> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | status <project> <trial> | score <project> <trial> | run <project> <trial> <full|control> <port|socket> <deployment-sha256>')
+  console.log('proofloop brief <directory> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | brief-status <directory> <trial> | verify-brief <directory> <trial> <operator-project> | inspect <directory> | work <directory> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | progress <directory> <trial> | demo | list | solve <project> <trial> <port|socket> <deployment-sha256> [--team [--jobs=N]] | status <project> <trial> | score <project> <trial> | run <project> <trial> <full|control> <port|socket> <deployment-sha256>')
   if(cmd&&cmd!=='--help')process.exitCode=2
   return
  }

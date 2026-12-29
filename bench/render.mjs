@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {field} from './field.mjs'
 import {modes,integration} from './modes.mjs'
-import {quality,recovery,workflow,contexts,workspace,fieldChart,estuaryChart} from './figures.mjs'
+import {quality,recovery,workflow,contexts,workspace,fieldChart,estuaryChart,briefChart} from './figures.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=f=>fs.readFileSync(join(root,f),'utf8')
@@ -114,6 +114,10 @@ write('art/field.svg',fieldChart(followup.first))
 write('bench/FIELD.md',followup.report)
 write('art/contexts.svg',contexts(folio))
 write('art/workspace.svg',workspace(JSON.parse(read('examples/dawn/proofloop.json'))))
+const {checks:openDawn,audit:hiddenDawn,...sourceDawn}=JSON.parse(read('examples/dawn/proofloop.json'))
+const firstBrief=JSON.parse(read('examples/dawn/brief.json'))
+assert.deepEqual(firstBrief,{...sourceDawn,format:'proofloop/brief-1'})
+write('art/brief.svg',briefChart(firstBrief))
 const preview=`# Proofloop
 
 ![Proofloop — a mechanical hare carrying a loop of film across the mountains](art/cover.png)
@@ -137,7 +141,7 @@ ctest --test-dir build --output-on-failure
 node bin/proofloop.mjs demo
 ${fence}
 
-[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
+[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Start without tests](docs/brief.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
 The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI.
 
@@ -190,6 +194,8 @@ ${followup.notes} [Attempts and scoring rules](bench/FIELD.md)
 ## Projects
 
 [Bring a new project](docs/projects.md) with a brief, a list of files and independent checks. The controller reads the project at runtime. A successful run exports a verified copy and leaves the original files untouched.
+
+**No test suite yet?** [Start with a brief](docs/brief.md). Qwen4 can draft checks in a separate context. Its own checks can produce a candidate. Only independent checks can approve delivery.
 
 ${fence}sh
 node bin/proofloop.mjs inspect examples/dawn

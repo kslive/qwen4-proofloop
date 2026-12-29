@@ -31,11 +31,18 @@ export function journal(directory,binary=exe,name='progress.sqlite'){
  const previous=current.data
  const effect=(kind,id,intent,fields={})=>{
    const r=run([kind],{id:digest(id),intent:digest(intent),...fields})
-   current.head=r.head
+   current.seq=r.seq;current.head=r.head
    return r.decision
  }
  return {
   previous,
+  nextFrame(){return current.seq+1},
+  frame(n){
+   if(!Number.isSafeInteger(n)||n<1||n>current.seq)throw Error('unknown-snapshot')
+   const r=run(['frame',String(n)])
+   if(r.head!==current.head||r.pending!==0)throw Error('revision-head-changed')
+   return r.data
+  },
   save(data){current=run(['save',current.head],data);return current.head},
   status(){return run(['status'])},
   begin:(id,intent)=>effect('begin',id,intent),

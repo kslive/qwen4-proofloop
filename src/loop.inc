@@ -9,9 +9,10 @@ static void agentloop(J v,J out){
  auto run=get(v,"tests"),review=get(v,"review"),audit=get(v,"audit");
  const bool full=arm=="full", ready=yes(v,"submitted"), updated=yes(v,"updated");
  // Trusted contract and checker are separate from all model-controlled files.
- auto verified=[&](J receipt,const char *namespaceId){
-  J wanted=get(v,namespaceId), proof=get(receipt,"checks");
-  if(!exact(receipt)||!yes(receipt,"sealed")||!countJ(wanted)||countJ(proof)!=countJ(wanted))return false;
+ auto checkedAgainst=[&](J receipt,J wanted,const string &expected){
+  auto matches=[&](J entry){return entry&&s(entry,"spec")==expected&&s(entry,"hash")==finger;};
+  J proof=get(receipt,"checks");
+  if(!matches(receipt)||!yes(receipt,"sealed")||!countJ(wanted)||countJ(proof)!=countJ(wanted))return false;
   set<string> required;
   for(size_t i=0;i<countJ(wanted);i++){
    auto id=val(json_object_array_get_idx(wanted,i));
@@ -19,10 +20,11 @@ static void agentloop(J v,J out){
   }
   for(size_t i=0;i<countJ(proof);i++){
    auto ck=json_object_array_get_idx(proof,i);
-   if(!yes(ck,"ok")||!exact(ck)||!required.erase(s(ck,"id")))return false;
+   if(!yes(ck,"ok")||!matches(ck)||!required.erase(s(ck,"id")))return false;
   }
   return required.empty();
  };
+ auto verified=[&](J receipt,const char *scope){return checkedAgainst(receipt,get(v,scope),spec);};
  const bool checked=verified(run,"required");
  const bool reviewed=exact(review)&&yes(review,"recorded")&&s(review,"verdict")=="pass";
  const bool challenged=exact(review)&&yes(review,"recorded")&&s(review,"verdict")=="issue";
@@ -30,6 +32,29 @@ static void agentloop(J v,J out){
   if(!exact(audit)||!yes(audit,"sealed")||!yes(audit,"fresh")||json_object_get_int(get(audit,"count"))<=0)return action("block","audit-missing");
   if(!ready||!updated||!checked||(full&&(!reviewed||!yes(v,"planOK"))))return action("reject","not-delivered");
   if(!verified(audit,"finalChecks"))return action("reject","failed-external-checks");
+  // An assessment written by the model is useful evidence, never authority.
+  if(yes(v,"modelChecks")){
+   // Only the offline command can attach an independently supplied, pinned project.
+   J external=get(v,"independent");
+   if(!external)return action("candidate","model-checks-only");
+   auto expected=s(external,"spec"),task=s(v,"contractId");
+   if(!full||!key(expected)||expected==spec||!key(task)||s(external,"contractId")!=task||
+      s(external,"candidate")!=spec||s(external,"hash")!=finger||
+      s(external,"authority")!="operator"||!yes(external,"bound"))
+     return action("block","mismatched-assessment");
+   J open=get(external,"open"),last=get(external,"audit");
+   auto complete=[&](J r,J wanted){
+    J n=get(r,"count"),p=get(r,"passed");
+    return yes(r,"pass")&&json_object_is_type(n,json_type_int)&&json_object_is_type(p,json_type_int)&&
+      json_object_get_int64(n)>0&&json_object_get_int64(n)>=static_cast<int64_t>(countJ(wanted))&&
+      json_object_get_int64(n)==json_object_get_int64(p);
+   };
+   if(!yes(last,"fresh")||!complete(open,get(external,"required"))||!complete(last,get(external,"finalChecks"))||
+      !checkedAgainst(open,get(external,"required"),expected)||
+      !checkedAgainst(last,get(external,"finalChecks"),expected))
+     return action("reject","failed-independent-checks");
+   return action("accept","independently-verified");
+  }
   return action("accept","verified");
  }
  const int calls=json_object_get_int(get(v,"calls")),tokens=json_object_get_int(get(v,"tokens"));

@@ -19,7 +19,7 @@ ctest --test-dir build --output-on-failure
 node bin/proofloop.mjs demo
 ```
 
-[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
+[Dependencies and live inference](docs/quickstart.md) · [Bring a project](docs/projects.md) · [Start without tests](docs/brief.md) · [Write an adapter](examples/manifest.mjs) · [Browse the fixtures](fixtures/)
 
 The C++ core handles verification, streaming, context selection and durable checkpoints. Node.js hosts the adapters and CLI.
 
@@ -75,6 +75,8 @@ A project counts once. One failed hidden check rejects it. A pass in one arm doe
 ## Projects
 
 [Bring a new project](docs/projects.md) with a brief, a list of files and independent checks. The controller reads the project at runtime. A successful run exports a verified copy and leaves the original files untouched.
+
+**No test suite yet?** [Start with a brief](docs/brief.md). Qwen4 can draft checks in a separate context. Its own checks can produce a candidate. Only independent checks can approve delivery.
 
 ```sh
 node bin/proofloop.mjs inspect examples/dawn

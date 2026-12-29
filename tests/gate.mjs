@@ -22,4 +22,23 @@ check({...base,tokens:2000000,calls:1045},'run');check({...base,stalled:true},'s
 check({...done,frozen:false},'freeze')
 check({...done,frozen:false,review:null},'review')
 check({...done,frozen:false,planOK:false},'design')
+const contractId=hash('pinned request')
+const candidate={...done,modelChecks:true,contractId}
+check(candidate,'candidate')
+const spec=hash('external')
+const row=id=>({hash:vr,spec,sealed:true,pass:true,count:1,passed:1,checks:[{id,ok:true,hash:vr,spec}]})
+const confirmed={...candidate,independent:{contractId,candidate:tag,spec,hash:vr,bound:true,authority:'operator',required:['open'],finalChecks:['final'],
+ open:row('open'),audit:{...row('final'),fresh:true}}}
+check(confirmed,'accept')
+for(const edit of [
+ x=>x.contractId=vr,x=>x.hash=tag,x=>x.spec=tag,x=>x.candidate=vr,x=>x.authority='model',x=>x.bound=false,
+ x=>x.audit.fresh=false,x=>x.audit.checks[0].ok=false,x=>x.required=[],x=>x.open.sealed=false,
+ x=>x.open.hash=tag,x=>x.open.spec=tag,x=>x.open.passed=0,x=>x.open.pass=false,x=>x.audit.count=-1,
+ x=>x.audit.checks[0].spec=tag,x=>x.audit.checks[0].hash=tag,x=>x.audit.checks[0].id='open'
+]){
+ const broken=structuredClone(confirmed)
+ edit(broken.independent)
+ assert.notEqual(lockstep(broken).action,'accept')
+ n++
+}
 console.log(n,'gate assertions passed')

@@ -62,16 +62,23 @@ function inputCases(stack,items){
   if(stack==='rn')guard(plain(input)&&plain(input.init)&&Array.isArray(input.ops),'expected-interactions')
  }
 }
-export function loadProject(directory){
+export function loadProject(directory){return open(directory,false)}
+export function loadBrief(directory){return open(directory,true)}
+function open(directory,brief){
  const base=rootDir(directory)
  const identities=new Set()
- const m=JSON.parse(load(base,'proofloop.json',false,identities))
+ const m=JSON.parse(load(base,brief?'brief.json':'proofloop.json',false,identities))
+ if(brief){
+  guard(plain(m)&&m.format==='proofloop/brief-1'&&!Object.hasOwn(m,'checks')&&!Object.hasOwn(m,'audit'),'invalid-brief')
+  m.format='proofloop/1'
+  if(m.contract===undefined)m.contract='Use the user request and named files. Do not invent missing facts.'
+ }
  guard(only(m,['format','synthetic','id','request','update','contract','inputs','outputs','checks','audit','stack'])&&m.format==='proofloop/1'&&m.synthetic===true,'expected-synthetic-proofloop-1')
  guard(slug(m.id)&&str(m.request)&&str(m.contract)&&(m.update===undefined||str(m.update)),'invalid-project-brief')
  const stack=m.stack??'artifact',code=Object.hasOwn(stackExt,stack)
  guard(stack==='artifact'||code,'unsupported-project-stack')
  guard(Array.isArray(m.inputs)&&plain(m.outputs)&&Object.keys(m.outputs).length>0,'explicit-files-required')
- const names=['proofloop.json',...m.inputs,...Object.keys(m.outputs)]
+ const names=['proofloop.json',...(brief?['brief.json','assessment.json']:[]),...m.inputs,...Object.keys(m.outputs)]
  const folded=new Set()
  for(const path of names){pathParts(path);const key=canonical(path);guard(!folded.has(key),'file-alias');folded.add(key)}
  for(const key of folded){
@@ -87,7 +94,17 @@ export function loadProject(directory){
   if(code)validateSource(stack,p,s)
  }
  for(const [p,s] of Object.entries(files))accept(p,s)
- const publicChecks=m.checks,privateChecks=m.audit
+ const contractId=hash(['contract-v1',m.id,stack,m.request,m.update??null,m.contract,readOnly,m.outputs,files])
+ if(brief){
+  const origin=hash(['brief-1',m,files,readOnly])
+  return {id:m.id,contractId,origin,request:m.request,update:m.update??null,contract:m.contract,
+   stack,outputs:{...m.outputs},files,readOnly,compile:rules=>{
+    guard(Array.isArray(rules)&&rules.length>0,'empty-draft')
+    return compile(rules,rules,origin)
+   }}
+ }
+ return compile(m.checks,m.audit,null)
+ function compile(publicChecks,privateChecks,origin){
  for(const group of [publicChecks,privateChecks]){
   guard(Array.isArray(group)&&group.length>0,'empty-verification')
   const ids=new Set()
@@ -105,7 +122,7 @@ export function loadProject(directory){
  }
  const meta={name:m.id,request:m.request,update:m.update??null,contract:m.contract+'\nOutput formats '+JSON.stringify(m.outputs),files,readOnly,
   required:publicChecks.map(v=>v.id),finalChecks:privateChecks.map((_,i)=>'holdout-'+(i+1))}
- const spec=hash([m,meta])
+ const spec=origin?hash([origin,meta,publicChecks]):hash([m,meta])
  const paths=Object.keys(files)
  function sources(current){
   guard(same(Object.keys(current).sort(),[...paths].sort()),'file-set-changed')
@@ -115,7 +132,7 @@ export function loadProject(directory){
   sources(current)
   const start=Date.now(),rev=hash(current)
   const data=Object.entries({...readOnly,...current}).map(([path,content])=>({path,content,writable:Object.hasOwn(files,path)}))
-  const checks=[],proof=[],notes=[]
+  const checks=[],proof=[],notes=[],observed=[]
   let count=0,passed=0
   for(const [i,rule] of (final?privateChecks:publicChecks).entries()){
    const id=final?meta.finalChecks[i]:rule.id
@@ -123,6 +140,7 @@ export function loadProject(directory){
    if(rule.cases){
     const r=await suite(stack,current,rule.cases.map(q=>({name:id,x:q.input,y:q.expected})),{blind:final})
     ok=r.pass;n=r.count;p=r.passed
+    if(!final&&r.observed)observed.push(...r.observed)
     if(!final&&!ok){
      proof.push(...r.failures.map(contrast).filter(Boolean))
      detail=r.ok?JSON.stringify(r.failures[0]):r.error
@@ -144,42 +162,65 @@ export function loadProject(directory){
    if(!final)notes.push(id+' '+p+'/'+n+(detail?' '+detail.slice(0,1000):''))
   }
   return {spec,hash:rev,sealed:true,fresh:final,checks,pass:checks.every(x=>x.ok),count,passed,stage:'project',
-    ms:Date.now()-start,note:notes.join('\n'),proof:proof.slice(0,3)}
+    ...(!final&&observed.length?{observed}:{}),ms:Date.now()-start,note:notes.join('\n'),proof:proof.slice(0,3)}
  }
- const a={id:m.id,spec,meta,accept,verify:f=>evaluate(f,false),audit:f=>evaluate(f,true)}
+ const a={id:m.id,contractId,spec,meta,accept,verify:f=>evaluate(f,false),audit:f=>evaluate(f,true)}
  if(code)a.probe=async(f,inputs)=>{
   sources(f)
   inputCases(stack,inputs.map(input=>({input,expected:null})))
   const r=await execute(stack,f,inputs)
   return {spec,hash:hash(f),observed:r.ok?{outputs:r.out}:{stage:r.stage,error:r.error}}
  }
+ if(origin)a.modelChecks=true
  return {a,stack}
+ }
 }
 
 // Publish the exact verified bytes in a fresh private destination. Never write into source.
 export function deliver(directory,state,verdict){
- guard(state.frozen&&state.stop==='freeze'&&!state.waiting&&!state.batch&&state.hash===hash(state.files)&&
-   state.spec===verdict.spec&&state.hash===verdict.hash&&state.pin===verdict.pin&&
-   verdict.gate?.action==='accept'&&verdict.hidden?.pass&&verdict.hidden.fresh&&
-   verdict.hidden.hash===state.hash&&verdict.hidden.spec===state.spec,'verified-delivery-required')
- const base=rootDir(directory),target=join(base,'delivery')
+ guard(!state.modelChecks,'model-rules-cannot-release')
+ return writeBundle(directory,state,verdict,false)
+}
+export function deliverConfirmed(directory,state,verdict){
+ const proof=verdict.independent
+ guard(state.modelChecks===true&&verdict.gate?.reason==='independently-verified'&&
+  proof?.authority==='operator'&&proof.bound===true&&proof.candidate===state.spec&&
+  proof.spec!==state.spec&&proof.hash===state.hash&&proof.open?.pass&&proof.audit?.pass&&proof.audit.fresh&&
+  [proof.open,proof.audit].every(r=>r.hash===state.hash&&r.spec===proof.spec&&r.sealed),'independent-approval-required')
+ return writeBundle(directory,state,verdict,false)
+}
+export function keepCandidate(directory,state,verdict){
+ guard(state.modelChecks===true,'model-checks-required')
+ return writeBundle(directory,state,verdict,true)
+}
+export function checkBundle(dir,state){
+ guard(state.frozen&&state.hash===hash(state.files),'unverified-state')
  const expected=Object.keys(state.files)
  for(const p of expected)pathParts(p)
- const verify=(dir)=>{
-  const out=rootDir(dir)
-  const found=[]
-  function visit(parent,rel){
-   for(const e of fs.readdirSync(parent,{withFileTypes:true})){
-    guard(!e.isSymbolicLink()&&(e.isDirectory()||e.isFile()),'unexpected-delivery-object')
-    const name=rel?rel+'/'+e.name:e.name
-    if(e.isFile())found.push(name)
-    else visit(join(parent,e.name),name)
-   }
+ const out=rootDir(dir)
+ const found=[]
+ function visit(parent,rel){
+  for(const e of fs.readdirSync(parent,{withFileTypes:true})){
+   guard(!e.isSymbolicLink()&&(e.isDirectory()||e.isFile()),'unexpected-delivery-object')
+   const name=rel?rel+'/'+e.name:e.name
+   if(e.isFile())found.push(name)
+   else visit(join(parent,e.name),name)
   }
-  visit(out,'')
-  guard(same(found.map(canonical).sort(),expected.map(canonical).sort()),'delivery-file-set-changed')
-  guard(hash(Object.fromEntries(expected.map(p=>[p,load(out,p)])))===state.hash,'delivery-content-changed')
  }
+ visit(out,'')
+ guard(same(found.map(canonical).sort(),expected.map(canonical).sort()),'delivery-file-set-changed')
+ guard(hash(Object.fromEntries(expected.map(p=>[p,load(out,p)])))===state.hash,'delivery-content-changed')
+ return expected.length
+}
+function writeBundle(directory,state,verdict,candidate){
+ guard(state.frozen&&state.stop==='freeze'&&!state.waiting&&!state.batch&&state.hash===hash(state.files)&&
+   state.spec===verdict.spec&&state.hash===verdict.hash&&state.pin===verdict.pin&&
+   verdict.gate?.action===(candidate?'candidate':'accept')&&verdict.hidden?.pass&&verdict.hidden.fresh&&
+   verdict.hidden.hash===state.hash&&verdict.hidden.spec===state.spec,'verified-delivery-required')
+ const base=rootDir(directory),target=join(base,candidate?'candidate':'delivery')
+ const expected=Object.keys(state.files)
+ for(const p of expected)pathParts(p)
+ const verify=dir=>checkBundle(dir,state)
  if(!inspect(target)){
   const stage=fs.mkdtempSync(join(base,'.delivery-'))
   try{

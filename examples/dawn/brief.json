@@ -1,0 +1,15 @@
+{
+  "format": "proofloop/brief-1",
+  "synthetic": true,
+  "id": "dawn",
+  "request": "Prepare a two-part handoff for a small observatory. One file tracks qualified sightings and the other reports how long each qualifying instrument observed. If working with delegates, assign one output file to each worker. Check them together at the end.",
+  "update": "A calibration exposure was mixed in. Exclude all exposures with mode CAL even if marked good. Keep the ten-minute threshold inclusive.",
+  "contract": "Input data/night.json is a chronological list of observations [id,instrument,minutes,mode,good]. Retain good observations of at least ten minutes, subject to the update. Write out/keep.json as a JSON list of observation IDs in chronological order. Write out/time.json as a JSON object with total retained minutes by instrument, omitting unused instruments.",
+  "inputs": [
+    "data/night.json"
+  ],
+  "outputs": {
+    "out/keep.json": "json",
+    "out/time.json": "json"
+  }
+}

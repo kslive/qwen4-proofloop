@@ -250,3 +250,31 @@ export function estuaryChart({rows}){
  art+=text(471,501,23,'Both modes needed a repair after the first edit.',ice)
  return fig(h,'Estuary. Initial integration cases by mode, then totals after repair.',ink,art,ice)
 }
+
+export function briefChart(brief){
+ const n=Object.keys(brief.outputs).length
+ const outline=(x,y,w,h,fill,c=ink)=>rect(x,y,w,h,fill,'stroke="'+c+'" stroke-width="3"')
+ const arrow=x=>path('M'+x+' 224h66m-14-14 14 14-14 14',ink,4)
+ const bars=(x,y,color)=>[78,54,98].map((w,i)=>rect(x,y+21*i,w,6,color)).join('')
+ const file=(x,y,color,bg)=>outline(x+7,y+7,138,139,color)+outline(x,y,138,139,bg)+
+  rect(x+18,y+20,36,13,color)+bars(x+18,y+54,color)+line(x+18,y+119,99,color)
+ const a=tag(51,48,'FIELD MANUAL    /    CHECKS WITHOUT A TEST SUITE',blue)+
+  tag(1149,48,brief.id.toUpperCase()+'    /    '+n+' OUTPUTS',blue,16,'end')+
+  text(48,108,49,'Who checks the work?')+line(50,130,1100,ink)
+ const input=file(93,162,ink,paper)+disc(222,254,36,orange)+disc(222,254,26,paper)+text(222,265,34,'?',ink,900,'middle')
+ const rules=file(373,162,ink,ice)+[0,1,2].map((i)=>disc(502,201+35*i,13,blue)+path('M495 '+(201+35*i)+'l5 5 10-11',paper,3)).join('')
+ const packageArt=outline(660,200,176,101,orange)+outline(648,181,198,33,ink)+rect(729,182,32,118,paper)+
+  outline(686,234,100,43,paper)+tag(736,261,'DRAFT',ink,15,'middle')
+ const stamp=disc(1040,232,82,blue)+disc(1040,232,72,paper)+disc(1040,232,68,blue)+
+  path('M1001 230l28 28 54-57',paper,14)+series(12,i=>disc(1040+57*Math.sin(i*Math.PI/6),232+57*Math.cos(i*Math.PI/6),2.3,paper))
+ const keys=[
+  [168,'01   USER','Brief','Describe the result.'],
+  [447,'02   QWEN4','Predictions','Write checks first.'],
+  [745,'03   QWEN4','Candidate','Freeze the files.'],
+  [1040,'04   OPERATOR','Verification','Run a separate audit.']
+ ].map(([x,k,label,note])=>tag(x,350,k,blue,16,'middle')+text(x,390,31,label,ink,700,'middle')+text(x,425,20,note,ink,500,'middle')).join('')
+ const footer=rect(46,459,1108,70,ink)+rect(46,459,12,70,orange)+tag(82,501,'RELEASE RULE',ice,17)+
+  text(295,503,24,'Only independent checks can promote the frozen files to delivery.',paper,700)
+ return fig(560,'From an untested request to an independently verified delivery',paper,
+  a+input+rules+packageArt+stamp+arrow(272)+arrow(551)+arrow(868)+keys+footer,ink)
+}

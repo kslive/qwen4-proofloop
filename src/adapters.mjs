@@ -58,7 +58,7 @@ export function adapter(d){
    else if(!red&&r.ok)note+='\nОригинал тоже прошёл новый тест либо вход некорректен. Воспроизведи настоящий дефект.'
   }
   return {...result,pass:allPass(result),count:tests.length,passed:r.passed,stage:r.stage,note:clip(note,2200),ms:r.ms,
-    proof:r.failures.map(contrast).filter(Boolean).slice(0,3)}
+    observed:r.observed?.filter(x=>!x.id.startsWith('own#')),proof:r.failures.map(contrast).filter(Boolean).slice(0,3)}
  }
  async function audit(files,rev){
   let t=parseTest(files),legal=!needsTest

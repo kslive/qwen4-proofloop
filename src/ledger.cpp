@@ -124,17 +124,20 @@ static Tip append(Db& d,const Tip& t,const string& kind,const string& body){
     u.set(1,t.n+1);u.set(2,h);u.set(3,t.hash);u.next();check(sqlite3_changes(d.db)==1,"stale-head");
     return {t.n+1,h};
 }
-static string replay(Db& d,Tip t) {
+// A named frame is read under the same transaction and integrity checks as
+// the head. Looking up an old revision must not rewind the journal.
+static string replay(Db& d,Tip t,int64_t frame=0) {
     string last="root", state="null";
     int64_t n=0;
     Stmt s(d,"SELECT seq,created,kind,prev,digest,body FROM records ORDER BY seq");
     while(s.next()){
         auto kind=s.text(2), body=s.text(5);
         check(s.num(0)==++n&&s.text(3)==last&&link(last,n,s.num(1),kind,body)==s.text(4),"journal-integrity");
-        if(kind=="snapshot")state=std::move(body);
+        if(kind=="snapshot"&&(!frame||n==frame))state=std::move(body);
         last=s.text(4);
     }
     check(n==t.n&&last==t.hash,"head-integrity");
+    check(!frame||state!="null","unknown-snapshot");
     return state;
 }
 static string projection(const string& raw){
@@ -158,11 +161,11 @@ static string projection(const string& raw){
 int main(int argc,char** argv){
     try{
         umask(0077);
-        check(argc==3||argc==4,"usage: proofdb <file> <save|restore|status|begin|settle|lookup> [previous-head]");
+        check(argc==3||argc==4,"usage: proofdb <file> <save|restore|frame|status|begin|settle|lookup> [previous-head|sequence]");
         string op=argv[2];
         bool write=op=="save"||op=="begin"||op=="settle";
-        check(write||op=="lookup"||op=="restore"||op=="status","unknown-operation");
-        check((op=="save")==bool(argc==4),"head-required-only-on-save");
+        check(write||op=="lookup"||op=="restore"||op=="frame"||op=="status","unknown-operation");
+        check((op=="save"||op=="frame")==bool(argc==4),"wrong-parameters");
         string input;
         if(write||op=="lookup")input=string(istreambuf_iterator<char>(cin),{});
         Db db(argv[1],write);
@@ -181,6 +184,10 @@ int main(int argc,char** argv){
                 }
             }
             t=append(db,t,"snapshot",input);
+        }else if(op=="frame"){
+            const string arg=argv[3];
+            check(!arg.empty()&&arg.size()<19&&arg.front()!='0'&&arg.find_first_not_of("0123456789")==string::npos,"invalid-frame");
+            data=replay(db,t,stoll(arg));
         }else if(op=="restore"||op=="status"){
             data=replay(db,t);
             if(op=="status")data=projection(data);

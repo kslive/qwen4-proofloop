@@ -54,7 +54,7 @@ const api=createServer(async(q,r)=>{
  r.write(emit({model,choices:[{delta:{content:JSON.stringify(value)},finish_reason:'stop'}]}))
  r.end(emit({choices:[],usage:{completion_tokens:10,prompt_tokens:22}})+'data: [DONE]\n')
 })
-const trials=[id+'-one',id+'-team',id+'-miss']
+const trials=[id+'-one',id+'-team',id+'-miss',id+'-brief',id+'-brief-team']
 try{
  write(base)
  const valid=p()
@@ -92,7 +92,7 @@ try{
  const plan={criteria:['orders'],risks:['ties'],checks:['sums']}
  const review={verdict:'pass',evidence:'checked rows and totals independently'}
  const done={done:'bundle ready'}
- for(const [index,trial] of trials.entries()){
+ for(const [index,trial] of trials.slice(0,3).entries()){
   if(index===2&&!queryBuild())continue
   const team=index===1
   const args=['work',tmp,trial,port,pin,...(team?['--team']:[])]
@@ -119,6 +119,87 @@ try{
   fs.writeFileSync(join(folder,'out/keep.json'),'["changed"]')
   await cli(args,1)
   assert.equal(fs.readFileSync(join(folder,'out/keep.json'),'utf8'),'["changed"]')
+  assert.equal(calls,total)
+ }
+ const {audit,checks,...brief}=base
+ brief.format='proofloop/brief-1'
+ const briefPath=join(tmp,'brief.json')
+ fs.writeFileSync(briefPath,JSON.stringify(brief))
+ const expected={rules:Object.entries(files).map(([path,data])=>({
+  quote:brief.request,targets:[path],test:{path,equals:JSON.parse(data)}
+ }))}
+ for(const [index,trial] of trials.slice(3).entries()){
+  const team=index===1
+  const mode=team?'team':'solo'
+  const args=['brief',tmp,trial,port,pin,...(team?['--team','--jobs=1']:[])]
+  const info=['brief-status',tmp,trial]
+  const before=calls
+  assert.equal((await cli(info))[0].stage,'unstarted')
+  const changes=Object.entries(files).map(([path,content])=>({path,content}))
+  tape=[plan,{changes:[{path:'assessment.json',content:expected}]},review,done,
+   {read:['*']},plan,...(team?[
+    {delegate:changes.map(e=>({goal:'Write the assigned result',write:[e.path]}))},
+    ...changes.map(e=>({changes:[e],done:'patch ready'}))
+   ]:[{changes}]),review,done]
+  const result=(await cli(args)).at(-1)
+  assert.equal(tape.length,0)
+  assert.equal(result.mode,mode)
+  assert.equal(result.calls,calls-before)
+  assert.equal(result.proposals,team?2:0)
+  assert.equal(result.exported,2)
+  assert.equal(result.accepted,false)
+  assert.equal(result.authority,'model')
+  const folder=join(H,'runs',trial,id,mode,'work')
+  assert(!fs.existsSync(join(folder,'delivery')))
+  for(const [path,data] of Object.entries(files))assert.equal(fs.readFileSync(join(folder,'candidate',path),'utf8'),data)
+  const total=calls
+  assert.deepEqual((await cli(args)).at(-1),result)
+  const status=(await cli(info))[0]
+  assert.equal(status.calls,total-before)
+  assert.equal(status.phases.length,2)
+  assert(status.phases.every(p=>p.frozen))
+  fs.writeFileSync(briefPath,JSON.stringify({...brief,request:'Updated user request'}))
+  await cli(info,1)
+  await cli(args,1)
+  fs.writeFileSync(briefPath,JSON.stringify(brief))
+  const verify=['verify-brief',tmp,trial,tmp]
+  write(next)
+  await cli(verify,1)
+  write(base)
+  const candidate=join(folder,'candidate/out/keep.json')
+  fs.writeFileSync(candidate,'["altered"]')
+  await cli(verify,1)
+  assert(!fs.existsSync(join(folder,'delivery')))
+  fs.writeFileSync(candidate,files['out/keep.json'])
+  const disputed=structuredClone(base)
+  disputed.audit[1].equals.wide=99
+  if(!team)write(disputed)
+  const result2=(await cli(verify))[0]
+  assert.equal(result2.accepted,team)
+  assert.equal(result2.modelCalls,0)
+  assert.equal(result2.authority,'operator')
+  assert.equal(result2.exported,team?2:0)
+  assert.deepEqual(result2.audit,team?[2,2]:[1,2])
+  assert.deepEqual((await cli(verify))[0],result2)
+  assert.equal(fs.existsSync(join(folder,'delivery')),team)
+  const delivered=(await cli(info))[0]
+  assert.deepEqual(delivered.independent,{passedAtCheck:team,copy:team?'intact':'withheld'})
+  const decision=join(folder,'..','independent-result.json')
+  const original=fs.readFileSync(decision)
+  fs.writeFileSync(decision,JSON.stringify({...JSON.parse(original),accepted:!team}))
+  await cli(info,1)
+  await cli(verify,1)
+  fs.writeFileSync(decision,original)
+  assert.deepEqual((await cli(info))[0].independent,delivered.independent)
+  if(team)for(const [path,data] of Object.entries(files))assert.equal(fs.readFileSync(join(folder,'delivery',path),'utf8'),data)
+  if(team){
+   fs.writeFileSync(join(folder,'delivery/out/keep.json'),'["changed"]')
+   assert.equal((await cli(info))[0].independent.copy,'changed')
+   await cli(verify,1)
+  }
+  write(team?disputed:base)
+  await cli(verify,1)
+  write(base)
   assert.equal(calls,total)
  }
  console.log('Unregistered project, private checks, solo, team, quarantine and exact export passed')

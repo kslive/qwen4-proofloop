@@ -1,6 +1,6 @@
 # Bring a project
 
-[Overview](../README.md) · [Build and model setup](quickstart.md) · [Subagents](delegation.md) · [Dawn files](../examples/dawn/)
+[Overview](../README.md) · [Build and model setup](quickstart.md) · [Subagents](delegation.md) · [Without tests](brief.md) · [Dawn files](../examples/dawn/)
 
 ![Dawn. The original observation log stays in place. A private copy goes through open and withheld checks.](../art/workspace.svg)
 
@@ -79,6 +79,14 @@ A solver can ask for a temporary edit with `trial` and run the project's open ch
 When the calculator is available, a solver can ask for a read-only `query`. It can turn rows into JSON, or propose a set of destination files in one operation. Output paths must already belong to the requesting context. The host validates every result before applying the group. A calculation cannot mark a task complete. A Boolean `run` on a query requests fresh open checks. Use `unicode`, `char`, `hex` and `printf` for text inspection and formatting. Column labels count toward the output size budget, so a long expression can still return a single Boolean.
 
 The [C++ query program](../src/query.cpp) uses an in-memory table, an allowlist of functions, SQLite's [authorizer](https://www.sqlite.org/c3ref/set_authorizer.html), [resource limits](https://www.sqlite.org/c3ref/limit.html) and an [interrupt callback](https://www.sqlite.org/c3ref/progress_handler.html). It only receives visible project files. Use current SQLite with JSON functions and the hard heap guard. There is no shell tool in the project format.
+
+### When a repair breaks another check
+
+The guided loop keeps the identities of passing and failing open checks with each verified revision. For stable groups of examples it tracks individual outcomes. A test written by the model can change with a patch, so it has no stable example number. The controller can flag a loss even at the same total score.
+
+If the current revision fails, the agent can inspect a previous version with `{"compare":"R1"}`. The host reads a checked frame from its local journal, validates the chain through the present head and shows the first differing fragment per file. It never gives the model the database or any hidden results.
+
+The action `{"restore":{"from":"R1","paths":["out/time.json"]}}` restores only the named files. The ordinary edit validator checks the complete group before writing. A successful restore keeps newer changes elsewhere, invalidates the previous review and runs fresh checks. This is a new revision. History and the original source directory stay intact.
 
 ## Scope of the evidence
 

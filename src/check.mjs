@@ -113,13 +113,14 @@ export function divergence(expected,observed,path='$'){
 export async function suite(stack,files,cases,{blind=false}={}){
  if(!cases?.length)throw Error("empty suite")
  let r=await execute(stack,files,cases.map(t=>t.x))
- let failures=[],passed=0,by={}
+ let failures=[],passed=0,by={},observed=[]
  let outputs=r.out;delete r.out
  if(r.ok)for(let i=0;i<cases.length;i++){
    let t=cases[i],match=equal(outputs[i],t.y);let k=t.name??'case'
    const q=by[k]??={passed:0,total:0};q.total++
+   if(!blind)observed.push({id:k+'#'+q.total,ok:match})
    if(match){passed++;q.passed++}
    else failures.push(blind?{i,name:k}:{i,name:k,difference:divergence(t.y,outputs[i]),input:show(t.x),want:show(t.y),actual:show(outputs[i])})
  }
- return {...r,by,count:cases.length,passed,pass:r.ok&&passed===cases.length,failures:failures.slice(0,blind?cases.length:4),digest:r.ok?hash(outputs):null}
+ return {...r,by,...(!blind&&r.ok?{observed}:{}),count:cases.length,passed,pass:r.ok&&passed===cases.length,failures:failures.slice(0,blind?cases.length:4),digest:r.ok?hash(outputs):null}
 }
