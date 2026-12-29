@@ -34,7 +34,7 @@ export function adapter(d){
  }
  const onlyFiles=files=>Object.fromEntries(Object.keys(d.initial).map(k=>[k,files[k]]))
  const reds=new Map()
- async function probe(t){
+ async function originalRun(t){
    if(!t)return null
    const k=hash([spec,d.stack,d.initial,t.x])
    if(reds.has(k))return reds.get(k)
@@ -46,7 +46,7 @@ export function adapter(d){
   const rev=hash(files),f=onlyFiles(files),own=parseTest(files)
   let tests=[...d.visible.map(q=>({...q,name:'examples'})),...d.more.map(q=>({...q,name:'integration'})),...(own?[own]:[])]
   const r=await suite(d.stack,f,tests)
-  let original=own&&r.ok?await probe(own):null
+  let original=own&&r.ok?await originalRun(own):null
   let red=Boolean(original?.ok&&!equal(original.out[0],own.y))
   const pass=k=>r.ok&&r.by[k]?.passed===r.by[k]?.total&&r.by[k]?.total>0
   let checks={scope:d.editable.every(p=>typeof f[p]==='string')&&d.editable.some(p=>f[p]!==d.initial[p]),compile:r.ok,examples:pass('examples'),integration:pass('integration')}

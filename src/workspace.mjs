@@ -161,7 +161,7 @@ export function applyAction(a,t,r){
    for(let e of v.changes){
     if(!e||Array.isArray(e)||typeof e!=='object'||!Object.keys(e).every(k=>(Object.hasOwn(e,'content')?['path','content']:['path','old','new']).includes(k)))throw Error('Неоднозначная правка')
     let p=e?.path
-    if(typeof p!=='string'||!Object.hasOwn(m.files,p))throw Error('Файл недоступен для записи. Правки отклонены.')
+    if(typeof p!=='string'||!Object.hasOwn(m.files,p))throw Error('Файл недоступен для записи: '+JSON.stringify(String(p).slice(0,200))+'. Группа правок целиком отклонена. Используй только пути с отметкой +.')
     let source=snapshot[p]
     if(Object.hasOwn(e,'content'))source=typeof e.content==='string'?e.content:JSON.stringify(e.content)
     else if(validEntry(e.old,Number.MAX_SAFE_INTEGER)&&typeof e.new==='string'){

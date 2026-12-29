@@ -43,9 +43,9 @@ int allow(void*,int code,const char* name,const char* value,const char*,const ch
    break;
   case SQLITE_FUNCTION:{
    static const char *const allowed[]={
-    "abs","avg","coalesce","count","dense_rank","first_value","glob","group_concat",
+    "abs","avg","char","coalesce","count","dense_rank","first_value","glob","group_concat","hex",
     "ifnull","iif","instr","lag","last_value","lead","length","like","lower",
-    "ltrim","max","min","nth_value","ntile","nullif","rank","replace","round",
+    "ltrim","max","min","nth_value","ntile","nullif","printf","rank","replace","round",
     "row_number","rtrim","substr","substring","sum","total","trim","typeof","unicode","upper",
     "json","json_array","json_array_length","json_extract","json_group_array","json_group_object",
     "json_insert","json_object","json_patch","json_quote","json_remove","json_replace","json_set",
@@ -163,12 +163,15 @@ void run(){
  const int cols=sqlite3_column_count(q.get());
  need(cols>0,"empty projection");
  JSON rows(json_object_new_array(),json_object_put),keys(json_object_new_array(),json_object_put);
+ size_t bytes=0,cells=0;
  for(int i=0;i<cols;i++){
   const char* name=sqlite3_column_name(q.get(),i);
-  need(name&&strlen(name)<=512,"give long expressions a short alias");
+  need(name,"column label unavailable");
+  // A computed predicate can have a long generated label. Preserve it exactly.
+  bytes+=strlen(name);
+  need(bytes<=24*MiB,"result too large, give expressions concise labels");
   json_object_array_add(keys.get(),json_object_new_string(name));
  }
- size_t bytes=0,cells=0;
  while((rc=sqlite3_step(q.get()))==SQLITE_ROW){
   cells+=size_t(cols);
   need(cells<=200000,"too many cells, use aggregation or LIMIT");
