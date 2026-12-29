@@ -4,8 +4,9 @@ import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
+import {field} from './field.mjs'
 import {modes} from './modes.mjs'
-import {quality,recovery,workflow,contexts,workspace} from './figures.mjs'
+import {quality,recovery,workflow,contexts,workspace,fieldChart} from './figures.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=f=>fs.readFileSync(join(root,f),'utf8')
@@ -105,6 +106,9 @@ write('art/recovery.svg',recovery(d))
 write('art/workflow.svg',workflow())
 const folio=JSON.parse(read('bench/folio.json'))
 const study=modes(folio)
+const followup=field(JSON.parse(read('bench/field.json')))
+write('art/field.svg',fieldChart(followup.first))
+write('bench/FIELD.md',followup.report)
 write('art/contexts.svg',contexts(folio))
 write('art/workspace.svg',workspace(JSON.parse(read('examples/dawn/proofloop.json'))))
 const preview=`# Proofloop
@@ -162,6 +166,12 @@ ${scoreTable}
 
 A project counts once. One failed hidden check rejects it. A pass in one arm does not carry over to the other. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
 
+### Follow-up tests
+
+![Six short requests in three modes. Each column represents one complete task.](art/field.svg)
+
+${followup.notes} [Attempts and scoring rules](bench/FIELD.md)
+
 ## Recovery
 
 ![The controller compacts a long event history and retrieves one archived record after restart](art/recovery.svg)
@@ -201,7 +211,7 @@ function checkFrontPage(md){
  assert(!/\p{Script=Cyrillic}/u.test(md),'Non-English text in the overview')
  const poster=createHash('sha256').update(fs.readFileSync(join(root,'art/cover.png'))).digest('hex')
  assert.equal(poster,'e150fea811a306f1391a83fe5465b861c339c0a9234a34b6c2f401cfeeb173b7','Review the replacement cover for visible text')
- const allowed=new Set(['art/cover.png','art/workflow.svg','art/contexts.svg','art/quality.svg','art/recovery.svg'])
+ const allowed=new Set(['art/cover.png','art/workflow.svg','art/contexts.svg','art/quality.svg','art/recovery.svg','art/field.svg'])
  const refs=[...md.matchAll(/(?:!\[[^\]]*\]\(|<img\b[^>]*\bsrc=")([^)" ]+)/g)].map(v=>v[1])
  assert.deepEqual(new Set(refs),allowed,'Review all new inline images before publishing')
  for(const src of refs){
@@ -241,7 +251,7 @@ ${mdRows(d.projects,p=>`| ${link(p)} | ${p.set} | ${p.stack} | ${p.initial} / ${
 The seeded and reference columns cover both visible and hidden tests. The pilot runs separately.`
 const intro=`# Scorecard
 
-[Overview](../README.md) · [Protocol](../docs/method.md) · [JSON](results.json) · [Pilots](#pilots) · [Subagents](#one-endpoint-study) · [Memory](#memory) · [Android](#android) · [Calibration](#fixture-calibration)
+[Overview](../README.md) · [Protocol](../docs/method.md) · [Follow-up tests](FIELD.md) · [JSON](results.json) · [Pilots](#pilots) · [Subagents](#one-endpoint-study) · [Memory](#memory) · [Android](#android) · [Calibration](#fixture-calibration)
 
 ## Paired tasks
 

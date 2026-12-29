@@ -183,3 +183,36 @@ export function workspace(d){
  art+=text(550,493,21,'The source directory stays unchanged.',paper,700)
  return fig(h,'Dawn example. Read a project, prepare a private copy and check the final artifacts.',ink,art,ice)
 }
+
+export function fieldChart({arms,cases}){
+ const h=548
+ let art=rect(0,0,1200,152,blue)+rect(623,0,577,152,'url(#dots)')
+ const x=i=>334+i*93
+ // A printed ticket with a perforated edge, date wheels and six punches per row.
+ art+=tag(52,54,'FIELD TESTS    /    SMALL TASKS',ice,18)
+ art+=text(50,114,52,'Six short requests',paper,900)
+ art+=path('M665 34v91',ice,2,'stroke-dasharray="3 7"')
+ art+=tag(710,55,'MODEL',ice,15)+text(708,100,34,'Qwen4',paper,900)
+ art+=tag(891,55,'RUNS',ice,15)+text(891,100,34,arms.length*cases.length,paper,900)
+ art+=series(3,i=>path(`M977 ${69+i*15}q25 12 50 0t50 0t50 0`,ink,3))
+ art+=disc(1089,79,57,orange)+disc(1089,79,46,paper)+disc(1089,79,38,orange)
+ art+=path('M1068 78l15 14 29-34',ink,9)
+ art+=series(19,i=>path('M1003 '+(54+i*3)+'h26',ink,1))
+ art+=tag(54,205,'MODE',ink,16)+tag(969,205,'PASSED',ink,16,'middle')+tag(1111,205,'CALLS',ink,16,'middle')
+ cases.forEach((v,i)=>{art+=text(x(i),205,20,v.id[0].toUpperCase()+v.id.slice(1),ink,700,'middle')})
+ for(const [i,a] of arms.entries()){
+  const y=254+i*82
+  art+=line(52,y-32,1096,ink)
+  art+=text(54,y+9,27,a.title,ink,800)
+  art+=rect(286,y-21,559,46,ink,'rx="23"')
+  art+=path('M331 '+(y+2)+'H807',ice,3,'stroke-dasharray="4 8"')
+  a.list.forEach((v,j)=>{art+=tape(x(j),y+2,v.accepted)})
+  art+=text(968,y+12,32,a.ok+' / '+a.attempts,blue,900,'middle')
+  art+=text(1110,y+12,32,number(a.calls),ink,900,'middle')
+ }
+ art+=line(52,466,1096,ink)
+ art+=rect(55,489,19,19,blue)+path('M58 498l5 5 8-10',paper,3)
+ art+=text(88,506,20,'Passed the full task audit',ink,700)
+ art+=text(1146,506,20,'Subagents used on '+arms[2].used+' of '+cases.length+' optional team tasks',ink,700,'end')
+ return fig(h,'Six tasks. '+arms.map(r=>r.title+' passed '+r.ok+' and used '+r.calls+' calls').join('. ')+'.',paper,art,ink)
+}

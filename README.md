@@ -54,6 +54,12 @@ The benchmark covers **20 synthetic projects** with 626 checks, including 519 he
 
 A project counts once. One failed hidden check rejects it. A pass in one arm does not carry over to the other. The [full scorecard](bench/RESULTS.md) separates pilots, false completion claims, first edits, repeats and partial runs. [Method](docs/method.md) · [Data](bench/results.json)
 
+### Follow-up tests
+
+![Six short requests in three modes. Each column represents one complete task.](art/field.svg)
+
+**All three modes passed all 6 short requests.** The coordinator never delegated. The revised solo mode used 43 calls, compared with 31 for the earlier engine. These tasks show no quality gain from the extra work. [Attempts and scoring rules](bench/FIELD.md)
+
 ## Recovery
 
 ![The controller compacts a long event history and retrieves one archived record after restart](art/recovery.svg)
