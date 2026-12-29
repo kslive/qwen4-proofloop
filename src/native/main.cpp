@@ -22,6 +22,8 @@ constexpr string_view help=R"(Proofloop · synthetic local trials
   proofloop score <sample> <trial>
   proofloop profile <sample> <trial> <review|forecast> <port|socket> <deployment-sha256>
   proofloop compare <sample> <trial>
+  proofloop profile-work <directory> <trial> <review|forecast> <port|socket> <deployment-sha256>
+  proofloop compare-work <directory> <trial>
   proofloop study <directory> <trial> <standard|assured> <port|socket> <deployment-sha256> [--team]
   proofloop evaluate <directory> <trial>
 
@@ -87,7 +89,7 @@ Json status(const Environment& env,const fs::path& dir,const string& name){
     return report;
 }
 Json digest(const Json& verdict){
-    auto r=pick(verdict,{"project","allCalls","allTokens","arm","model","stop","forecast","local","review","formatErrors","compactions","assurance","evidence","recoveries"});
+    auto r=pick(verdict,{"project","allCalls","allTokens","arm","model","stop","forecast","local","review","formatErrors","compactions","assurance","evidence","recoveries","dataFrames","searches"});
     r["decision"]=text(verdict.at("gate"),"action");r["reason"]=text(verdict.at("gate"),"reason");
     r["accepted"]=r["decision"]=="accept";r["workers"]=num(field(verdict,"workers"),"workers");
     const auto& audit=verdict.at("hidden");
@@ -112,18 +114,19 @@ int run(const Environment& env,vector<string> a){
         r["compute"]=env.compute;r["computeJson"]=env.compute_json;emit(r);return 0;
     }
     const bool study=cmd=="study"||cmd=="evaluate";
-    const bool paired=cmd=="run"||cmd=="profile"||cmd=="study";
-    const bool score=cmd=="score"||cmd=="compare"||cmd=="evaluate";
+    const bool paired=cmd=="run"||cmd=="profile"||cmd=="profile-work"||cmd=="study";
+    const bool score=cmd=="score"||cmd=="compare"||cmd=="compare-work"||cmd=="evaluate";
     const bool solve=cmd=="solve"||cmd=="work"||cmd=="brief";
     const bool check=cmd=="status"||cmd=="progress"||cmd=="brief-status";
     const bool confirm=cmd=="verify-brief";
     const bool brief=cmd=="brief"||cmd=="brief-status"||confirm;
-    const bool project=brief||cmd=="work"||cmd=="progress"||study;
+    const bool external=cmd=="profile-work"||cmd=="compare-work";
+    const bool project=brief||cmd=="work"||cmd=="progress"||study||external;
     require((solve&&a.size()>=5&&a.size()<=7)||(paired&&(a.size()==6||(study&&a.size()==7)))||((score||check)&&a.size()==3)||
             (confirm&&a.size()==4),"invalid-arguments");
     auto p=project?load_project(env,a[1],brief):example(env,a[1]);
-    const bool variant=cmd=="profile"||cmd=="compare";
-    require(!variant||bool(p.predictions),"choose-a-sample-with-model-authored-tests");
+    const bool variant=cmd=="profile"||cmd=="compare"||external;
+    require(!variant||p.forecastable(),"prediction-inputs-required");
     const auto root=env.run(a[2],p.brief.id);
     const auto header=root/"pin.json";
     const string source=brief?"brief":project?"project":"catalog";

@@ -72,6 +72,35 @@ Each verification group needs its own `id`. The following three forms are availa
 
 Only describe requirements the user could know. Include boundary conditions and linked artifacts in the audit. Try a correct solution, the original broken state and plausible but incomplete alternatives. A validator that only checks for the existence of files is weak evidence. Proofloop can enforce the supplied rules but cannot supply missing requirements or certify arbitrary behavior.
 
+## Predict an answer before reading the work
+
+A public probe asks a fresh context of the same Qwen4 model to predict an answer from the instructions and read-only files. The host compares that prediction with a specific part of the output or a fresh execution of the program. A blind prediction can challenge an answer even if the visible checks pass. Both sessions can make the same mistake. Keep independent audit cases.
+
+For an artifact, add a `probes` array to `proofloop.json`. This example asks for the disposition of a single record.
+
+```json
+{
+  "probes": [
+    {"from":"requests.json", "select":"/3", "path":"decisions.json", "at":"/3/status"}
+  ]
+}
+```
+
+* `from` must name an immutable input in the manifest. `select` is a JSON Pointer. Omitting it supplies the complete input text for an artifact.
+* `path` names a declared output. `at` is a JSON Pointer into that output. An empty pointer means the whole value. A text file can only be checked as a whole.
+* For a program, use only `from` and an optional `select`. The chosen JSON value must be valid input for the adapter. The host runs the probes twice in separate processes and rejects unstable output.
+* Keep all probes public. Never put withheld answers in an input. An absent output location fails an open check. Every agreed prediction still needs a review and the independent audit.
+
+Compare review alone against prediction followed by review on the same input. Choose a new trial name for each pair.
+
+```sh
+build/bin/proofloop profile-work sample pair-1 review 8080 "$PIN"
+build/bin/proofloop profile-work sample pair-1 forecast 8080 "$PIN"
+build/bin/proofloop compare-work sample pair-1
+```
+
+Both variants run the same shape checks. Each starts with a fresh workspace. Scoring waits for both submissions to freeze. The grader repeats the measurements against the frozen files. A disagreement requires the reviewer to cite the original instructions or an immutable source before passing that revision. See the [implementation](../src/native/probes.cpp) and [control cases](../tests/native/probes.cpp).
+
 ## Inspection and repair
 
 A solver can ask for a temporary edit with `trial` and run the project's open checks. Code adapters also allow the solver to choose probe inputs and observe the actual outputs without asking for expected answers. A trial changes no active files. `adopt` checks the saved revision and patch, then forces a new verification. A fresh diagnostic context can inspect a repeated failure without inheriting the prior plan. The solver still needs the ordinary checks, review and audit.

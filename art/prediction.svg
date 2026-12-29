@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="heading">
+<title id="heading">Open cases, forecast, review, withheld behavior and delivery for each paired attempt</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#10172e" opacity=".23"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="590" fill="#ffeed5"/>
+<rect x="0" y="0" width="1200" height="152" fill="#10172e"/>
+<rect x="730" y="0" width="470" height="152" fill="url(#dots)"/>
+<text x="49" y="47" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">04   /   INDEPENDENT PREDICTION</text>
+<text x="47" y="113" font-size="57" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">Where work stopped</text>
+<path d="M836 53L936 53" fill="none" stroke="#9ecbff" stroke-width="5"/>
+<path d="M936 53L980 76" fill="none" stroke="#9ecbff" stroke-width="5"/>
+<path d="M836 99L936 99" fill="none" stroke="#9ecbff" stroke-width="5"/>
+<path d="M936 99L980 76" fill="none" stroke="#9ecbff" stroke-width="5"/>
+<path d="M980 76L1124 76" fill="none" stroke="#ffeed5" stroke-width="5"/>
+<circle cx="839" cy="53" r="10" fill="#9ecbff"/>
+<circle cx="839" cy="99" r="10" fill="#9ecbff"/>
+<circle cx="882" cy="53" r="10" fill="#9ecbff"/>
+<circle cx="882" cy="99" r="10" fill="#9ecbff"/>
+<circle cx="984" cy="76" r="33" fill="#fc481b"/>
+<circle cx="984" cy="76" r="17" fill="#ffeed5"/>
+<circle cx="984" cy="76" r="7" fill="#10172e"/>
+<circle cx="1124" cy="76" r="15" fill="#ffeed5"/>
+<text x="50" y="193" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#10172e" letter-spacing="1">TASK</text>
+<text x="270" y="193" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#10172e" letter-spacing="1">MODE</text>
+<text x="493" y="193" font-size="16" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#10172e" letter-spacing="1">OPEN</text>
+<text x="649" y="193" font-size="16" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#10172e" letter-spacing="1">PREDICTION</text>
+<text x="807" y="193" font-size="16" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#10172e" letter-spacing="1">REVIEW</text>
+<text x="964" y="193" font-size="16" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#10172e" letter-spacing="1">HIDDEN</text>
+<text x="1103" y="193" font-size="16" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="middle" fill="#10172e" letter-spacing="1">DELIVERED</text>
+<path d="M45 210L1155 210" fill="none" stroke="#10172e" stroke-width="2"/>
+<text x="50" y="277" font-size="31" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#10172e">Atlas</text>
+<text x="51" y="309" font-size="14" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">C2  /  FILES DIFFER</text>
+<path d="M247 284L1153 284" fill="none" stroke="#bdc1c6" stroke-width="1"/>
+<text x="269" y="256" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#10172e">Review</text>
+<text x="493" y="256" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">5/7</text>
+<text x="649" y="256" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#606173">Off</text>
+<text x="807" y="256" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#606173">No call</text>
+<text x="964" y="256" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">28/28</text>
+<circle cx="1103" cy="247" r="18" fill="#fc481b"/>
+<path d="M1097 241L1109 253" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M1097 253L1109 241" fill="none" stroke="#10172e" stroke-width="4"/>
+<text x="269" y="330" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#064cb9">Predict</text>
+<text x="493" y="330" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">5/7</text>
+<text x="649" y="330" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#606173">No call</text>
+<text x="807" y="330" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#606173">No call</text>
+<text x="964" y="330" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">28/28</text>
+<circle cx="1103" cy="321" r="18" fill="#fc481b"/>
+<path d="M1097 315L1109 327" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M1097 327L1109 315" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M45 358L1155 358" fill="none" stroke="#10172e" stroke-width="2"/>
+<text x="50" y="425" font-size="31" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#10172e">Lantern</text>
+<text x="51" y="457" font-size="14" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">C2  /  SAME FILES</text>
+<path d="M247 432L1153 432" fill="none" stroke="#bdc1c6" stroke-width="1"/>
+<text x="269" y="404" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#10172e">Review</text>
+<text x="493" y="404" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">5/5</text>
+<text x="649" y="404" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#606173">Off</text>
+<text x="807" y="404" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#10172e">Pass</text>
+<text x="964" y="404" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">25/25</text>
+<circle cx="1103" cy="395" r="18" fill="#064cb9"/>
+<path d="M1094 394L1100 401" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M1099 401L1112 388" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<text x="269" y="478" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#064cb9">Predict</text>
+<text x="493" y="478" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">5/5</text>
+<rect x="598" y="453" width="102" height="34" fill="#fc481b"/>
+<text x="649" y="478" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#10172e">Invalid</text>
+<text x="807" y="478" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#606173">No call</text>
+<text x="964" y="478" font-size="25" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="middle" fill="#10172e">25/25</text>
+<circle cx="1103" cy="469" r="18" fill="#fc481b"/>
+<path d="M1097 463L1109 475" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M1097 475L1109 463" fill="none" stroke="#10172e" stroke-width="4"/>
+<path d="M45 506L1155 506" fill="none" stroke="#10172e" stroke-width="2"/>
+<text x="50" y="553" font-size="21" font-family="Arial,'Liberation Sans',sans-serif" font-weight="600" text-anchor="start" fill="#10172e">Hidden counts behavior only. Delivery also requires a submission and the full independent audit.</text>
+<path d="M16 24L32 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 16L24 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M16 566L32 566" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 558L24 574" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 24L1184 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 16L1176 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 566L1184 566" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 558L1176 574" fill="none" stroke="#10172e" stroke-width="1"/>
+</svg>

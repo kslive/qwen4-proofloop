@@ -4,7 +4,7 @@
 
 **A C++20 agent harness for local Qwen4 35B A3B.** Work solo or delegate to other contexts of the same model. Both modes use a single endpoint. The harness tests the final files before accepting a task.
 
-[Run it](#run-it) · [Subagents](#subagents) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [All measurements](bench/RESULTS.md) · [MIT](LICENSE)
+[Run it](#run-it) · [Subagents](#subagents) · [Results](#results) · [Recovery](#recovery) · [Projects](#projects) · [Architecture](docs/design.md) · [MIT](LICENSE)
 
 ![Scope, plan, edit, check, review and freeze. A failure sends the task back for repair.](art/workflow.svg)
 
@@ -43,7 +43,7 @@ On **Estuary**, the coordinator assigned two modules to subagents. The first mer
 
 ## Results
 
-[Fixed baseline](bench/RESULTS.md) · [Native attempts](bench/NATIVE.md) · [Field tests](bench/FIELD.md) · [Microbenchmarks](bench/KERNELS.md) · [Earlier studies](bench/ARCHIVE.md)
+[Fixed baseline](bench/RESULTS.md) · [Native attempts](bench/NATIVE.md) · [Field tests](bench/FIELD.md) · [Prediction](bench/PREDICTION.md) · [Microbenchmarks](bench/KERNELS.md) · [Earlier studies](bench/ARCHIVE.md)
 
 Every chart below comes from the same checked input as its table. The fixed baseline predates the C++ port. [Input language and revisions](docs/method.md#input-language-and-revision)
 
@@ -81,6 +81,16 @@ Earlier solo **6/6** · Revised solo **6/6** · Optional team **6/6**
 The coordinator used subagents on 0 of 6 team attempts.
 
 [All attempts, seeded defects and task files](bench/FIELD.md)
+
+### Independent prediction
+
+[Stage diagram and attempt log](bench/PREDICTION.md) · [Raw counters](bench/prediction.json)
+
+| Cohort | Review accepted | Predict accepted | Usable predictions | Review hidden | Predict hidden |
+|---|---:|---:|---:|---:|---:|
+| C2 · Prior failures | 1/2 | 0/2 | 0/2 | 53/53 | 53/53 |
+
+The predict arm derives an answer in a fresh context before review. Cases that never reached that stage remain in the denominator.
 
 <!-- metrics:end -->
 

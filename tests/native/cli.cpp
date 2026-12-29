@@ -163,6 +163,37 @@ void exercise(test::Suite& s){
             !flag(evaluated[0],"assurance")&&flag(evaluated[1],"assurance"),"matched-project");
         s.check(!present(dir/"assured"/"delivery")&&!present(dir/"standard"/"delivery"),"measurement-only");
     }
+    private_dir("probes");
+    durable("probes/trees",text(b.inputs,"trees"),false);
+    auto probed=manifest_doc;
+    probed["probes"]=Json::array({Json{{"from","trees"},{"path","two.txt"}}});
+    bind_file("probes/proofloop.json",probed);
+    auto expected=parse(R"({"predictions":[{"value":"Pine"}],"evidence":"second tree capitalized"})");
+    vector<Json> sequence={test::plan,test::solve,test::pass,test::plan,test::solve,expected,test::pass};
+    std::atomic_int pcalls=0;
+    Server challenger([&](const string& path,const Json& q)->Reply{
+        if(path=="/v1/models")return {identity};
+        if(path=="/tokenize")return {R"({"tokens":[1,2,3]})"};
+        require(path=="/v1/chat/completions"&&q.dump().find("protected-first")==string::npos,"no-assessor-leak");
+        const auto i=pcalls++;
+        if(i==5)require(q.dump().find("Pine")==string::npos&&q.dump().find("filled")==string::npos,"no-answer-leak");
+        return {answer(sequence.at(i))};
+    });
+    cli({"profile-work","bundle","void","review",challenger.route,deployment},2);
+    vector<string> args={"profile-work","probes","pair-new","review",challenger.route,deployment};
+    cli(args);
+    cli({"compare-work","probes","pair-new"},2);
+    auto dir=s.dir/"runs"/"pair-new"/"trees";
+    s.check(!present(dir/"review"/"verdict.json")&&pcalls==3,"sealed-review");
+    args[3]="forecast";
+    cli(args);cli(args);
+    challenger.finish();
+    auto results=cli({"compare-work","probes","pair-new"});
+    s.check(pcalls==7&&results.size()==2&&flag(results.at(0),"accepted")&&flag(results.at(1),"accepted")&&
+        text(results.at(0),"forecast").empty()&&text(results.at(1),"forecast")=="agree","two-public-probes");
+    s.check(!present(dir/"forecast"/"delivery")&&!present(dir/"review"/"delivery"),"no-publishing");
+    cli({"evaluate","probes","pair-new"},2);
+    cli({"compare-work","bundle","pair-new"},2);
 }
 }
 int main(int,char** argv){

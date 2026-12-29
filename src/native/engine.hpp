@@ -38,8 +38,11 @@ Question pack(const Environment&,const Inference&,Json& state,const string& syst
               const string& base,const vector<Part>& parts,const string& tail,bool force);
 Json stats(const Json& state);
 Json state_gate(const Environment&,const Json& state,const Json& extra=obj());
+struct DataFrame {Json value,receipt;};
+optional<DataFrame> data_frame(const string& mode,string_view raw);
+i64 frame_count(const Json& state);
 optional<Json> structural_draft(string_view source);
-Json stimuli(const Project&,const Json& files);
+Json stimuli(const Project&,const Json& files,const Json& checks=Json());
 void verify_forecast(const Project&,const Json& state);
 Json obligations(const Brief&);
 void verify_coverage(const Project&,const Json& state);
@@ -66,6 +69,10 @@ struct Turn {
     void observe();
     bool investigate()const;
     bool handoff();
+    string branch_mode()const;
+    string branch_action(const Json&,const string&);
+    void branch_finish(const string&,bool);
+    void branch_prompt(const string&,string&,vector<Part>&,string&)const;
     void close_handoff(const string& mode,bool invalid);
     string strategy_prompt()const;
     string issue()const;

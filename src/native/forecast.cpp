@@ -1,8 +1,8 @@
 #include "engine.hpp"
 namespace proof {
 namespace {
-Json make_plan(const Project& project,const Json& files){
-    const auto claims=project.predictions(files);
+Json make_plan(const Project& project,const Json& files,const Json& report){
+    const auto claims=project.claims(files,report);
     require(!claims.empty(),"empty-prediction-plan");
     Json binding=arr();
     for(const auto& item:claims)binding.push_back(Json::array({item.group,item.stimulus,item.expected}));
@@ -10,13 +10,13 @@ Json make_plan(const Project& project,const Json& files){
     const auto ticket=fingerprint(Json::array({"prediction-v1",project.spec,revision,binding}));
     return {{"spec",project.spec},{"hash",revision},{"ticket",ticket},{"count",claims.size()}};
 }
-Json judge(const Project& project,const Json& files,const Json& op){
-    Json forecast=make_plan(project,files);
+Json judge(const Project& project,const Json& files,const Json& report,const Json& op){
+    Json forecast=make_plan(project,files,report);
     if(exactly(op,{"uncertain"})&&nonempty(field(op,"uncertain"))){
         forecast["outcome"]="uncertain";
     }else{
         const auto& guesses=field(op,"predictions");
-        const auto claims=project.predictions(files);
+        const auto claims=project.claims(files,report);
         require(exactly(op,{"predictions","evidence"})&&nonempty(field(op,"evidence"))&&guesses.is_array()&&
             guesses.size()==claims.size(),"one-prediction-per-input-and-evidence");
         Json disputed=arr();
@@ -35,10 +35,10 @@ Json judge(const Project& project,const Json& files,const Json& op){
     return forecast;
 }
 }
-Json stimuli(const Project& project,const Json& files){
+Json stimuli(const Project& project,const Json& files,const Json& report){
     Json samples=arr();
     // Never use a group label as input. A user-authored label can give the answer away.
-    for(const auto& claim:project.predictions(files))samples.push_back(claim.stimulus);
+    for(const auto& claim:project.claims(files,report))samples.push_back(claim.stimulus);
     return samples;
 }
 bool grounded(const Brief& b,const Json& citation){
@@ -78,22 +78,22 @@ void verify_citation(const Brief& b,const Json& review){
 }
 void Turn::prepare_forecast(){
     auto& t=state;
-    const bool needed=options.forecast&&options.arm=="full"&&!options.worker&&bool(project.predictions)&&
+    const bool needed=options.forecast&&options.arm=="full"&&!options.worker&&project.forecastable()&&
         flag(t,"updated")&&flag(t.at("tests"),"pass");
     t["forecastRequired"]=needed;
     if(!needed){
         t.erase("forecast");t.erase("forecastPlan");return;
     }
-    auto plan=make_plan(project,t.at("files"));
+    auto plan=make_plan(project,t.at("files"),t.at("tests"));
     if(!same(plan,field(t,"forecastPlan"))){
         t.erase("forecast");t.erase("review");t["forecastPlan"]=plan;
     }
 }
 string Turn::resolve_forecast(const Json& op){
     auto& t=state;
-    require(flag(t,"forecastRequired")&&project.predictions&&flag(field(t,"tests"),"pass")&&
-        same(field(t,"forecastPlan"),make_plan(project,t.at("files"))),"no-current-prediction");
-    auto result=judge(project,t.at("files"),op);
+    require(flag(t,"forecastRequired")&&project.forecastable()&&flag(field(t,"tests"),"pass")&&
+        same(field(t,"forecastPlan"),make_plan(project,t.at("files"),t.at("tests"))),"no-current-prediction");
+    auto result=judge(project,t.at("files"),t.at("tests"),op);
     t["forecast"]=result;t.erase("review");
     return "Independent expectation "+text(result,"outcome")+".";
 }
@@ -120,14 +120,14 @@ void Turn::assess_review(const Json& op){
 }
 void verify_forecast(const Project& project,const Json& t){
     verify_citation(project.brief,field(t,"review"));
-    bool needed=flag(t,"forecastEnabled")&&text(t,"arm")=="full"&&project.predictions&&flag(t,"updated")&&
+    bool needed=flag(t,"forecastEnabled")&&text(t,"arm")=="full"&&project.forecastable()&&flag(t,"updated")&&
         flag(field(t,"tests"),"pass");
     require(flag(t,"forecastRequired")==needed,"altered-forecast-binding");
     if(!needed){require(!has(t,"forecast"),"orphaned-forecast");return;}
-    require(same(make_plan(project,t.at("files")),field(t,"forecastPlan")),"altered-forecast-plan");
+    require(same(make_plan(project,t.at("files"),t.at("tests")),field(t,"forecastPlan")),"altered-forecast-plan");
     if(!has(t,"forecast"))return;
     const auto& prediction=t.at("forecast");
-    require(same(judge(project,t.at("files"),prediction.at("reply")),prediction),"altered-forecast");
+    require(same(judge(project,t.at("files"),t.at("tests"),prediction.at("reply")),prediction),"altered-forecast");
     const auto& review=field(t,"review");
     if(review.is_object()){
         require(text(review,"forecast")==text(prediction,"receipt"),"altered-review");

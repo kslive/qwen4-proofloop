@@ -38,6 +38,7 @@ bool same(const Json& a,const Json& b){
     return a==b;
 }
 Json parse(string_view s,const string& reason){
+    require(s.find('\0')==string_view::npos,reason);
     using Event=Json::parse_event_t;
     vector<set<string>> stack;
     try{

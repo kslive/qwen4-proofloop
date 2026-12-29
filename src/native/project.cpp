@@ -137,9 +137,9 @@ Project load_project(const Environment& env,const fs::path& directory,bool brief
     Reader root(directory);
     const auto manifest=brief?"brief.json":"proofloop.json";
     const auto doc=parse(root.load(manifest).value());
-    require(only(doc,{"format","synthetic","id","request","update","contract","inputs","outputs","stack","checks","audit"})&&
+    require(only(doc,{"format","synthetic","id","request","update","contract","inputs","outputs","stack","checks","audit","probes"})&&
         text(doc,"format")==(brief?"proofloop/brief-1":"proofloop/1")&&flag(doc,"synthetic"),"expected-synthetic-project");
-    require(!brief||(!has(doc,"checks")&&!has(doc,"audit")),"brief-with-operator-checks");
+    require(!brief||(!has(doc,"checks")&&!has(doc,"audit")&&!has(doc,"probes")),"brief-with-operator-checks");
     Project p;
     auto& b=p.brief;
     b.id=text(doc,"id");b.request=text(doc,"request");b.update=text(doc,"update");b.contract=text(doc,"contract");
@@ -164,6 +164,7 @@ Project load_project(const Environment& env,const fs::path& directory,bool brief
     p.kind=brief?"brief":"project";
     p.origin=fingerprint(Json::array({doc,b.identity()}));
     if(!brief){
+        if(has(doc,"probes"))p.define_probes(doc.at("probes"));
         p.visible=field(doc,"checks");p.hidden=field(doc,"audit");p.seal(env);
     }
     p.unchanged=[env,source=fs::absolute(directory),brief,origin=p.origin](){
@@ -214,11 +215,19 @@ void Project::seal(const Environment& env){
         require(!code()||executable,"code-needs-runnable-cases");
     }
     spec=fingerprint(Json::array({kind,origin,brief.identity(),visible,hidden,model_checks}));
+    if(!probes.empty()){
+        require(kind=="project"&&!predictions&&!model_checks&&!contains(required,Json("probe-shape")),
+            "invalid-public-probes");
+        required.push_back("probe-shape");
+        Json bindings=arr();
+        for(const auto& row:probes)bindings.push_back(Json::array({row.stimulus,row.path,row.at}));
+        spec=fingerprint(Json::array({"public-probes-1",spec,bindings}));
+    }
 }
 Json Project::inspect()const{
     return Json{{"project",brief.id},{"stack",brief.stack},{"revision",spec.empty()?origin:spec},
         {"inputs",brief.inputs.size()},{"outputs",brief.files.size()},{"checks",required.size()},
-        {"audit",final_checks.size()},{"authority",model_checks?"model":"operator"}};
+        {"audit",final_checks.size()},{"authority",model_checks?"model":"operator"},{"probes",probes.size()}};
 }
 Project load_fixture(const Environment& env,const string& id){
     require(slug(id),"invalid-catalog-id");
@@ -427,7 +436,17 @@ Json Project::evaluate(const Environment& env,const Json& files,bool audit)const
             }
         }
     }
+    Json measured;
+    if(!audit&&!probes.empty()){
+        string message;
+        if(count==passed){
+            try{measured=observe_probes(env,files);}
+            catch(const Error& ex){message=clean_message(ex.what());}
+        }else message="Resolve open failures first.";
+        report("probe-shape",1,measured.is_object()?1:0,message);
+    }
     auto r=open_receipt(spec,files,values,audit);
+    if(measured.is_object())r["probeResults"]=std::move(measured);
     require(count>0&&values.size()==(audit?final_checks:required).size(),"incomplete-checkset");
     r["count"]=count;r["passed"]=passed;r["ms"]=elapsed(start);
     if(code())r["executed"]=executed;

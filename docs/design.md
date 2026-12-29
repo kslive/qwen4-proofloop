@@ -35,6 +35,16 @@ For tasks with an authored regression test, [prediction](../src/native/forecast.
 
 [Measurement policy](autonomy.md) · [Coverage](../src/native/coverage.cpp) · [Recovery logic](../src/native/recovery.cpp) · [Trial edits](../src/native/workspace.cpp)
 
+## Independent repair attempts
+
+With `--assure`, a second stall on the same visible failures can open two [scratch branches](../src/native/alternatives.cpp). One checks the smallest failing step and the other rebuilds the rule from the request. Each sees the same starting revision. Neither sees the other proposal. A separate context chooses a candidate or discards both.
+
+A candidate must fix at least one named check and preserve every previously passing one. Another run must reproduce this result before the host changes the workspace. The ordinary review, evidence requirements and final audit still apply. The branch mechanism has [scripted controls](../tests/native/alternatives.cpp). They measure the controller's decisions. Only a live trial can test a model's ability to propose a useful change.
+
+### Handling damaged replies
+
+The strict parser rejects duplicate keys, raw null bytes and multiple actions. For read-only lookups and independent predictions, the host can recognize one [complete data object](../src/native/framing.cpp) followed by redundant closing delimiters. It records both the raw reply and the exact boundary, then applies the normal schema checks. A write, a review verdict, a worker assignment or a submission cannot use this exception. A damaged edit can produce a separately checked [draft](../src/native/draft.cpp). Only a new explicit action can adopt it.
+
 ## Recovery
 
 Before sending a request the host commits a waiting state. The answer is written atomically with the request fingerprint. A restart can replay a matching, fully received answer. If no answer arrived, the request is abandoned and may be regenerated. A mismatch fails closed.

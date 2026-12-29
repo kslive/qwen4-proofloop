@@ -15,6 +15,10 @@ struct Expectation {
     Json stimulus,expected;
     string group;
 };
+struct Checkpoint {
+    Json stimulus;
+    string path,at;
+};
 struct Project {
     Brief brief;
     string spec,origin,kind;
@@ -24,7 +28,12 @@ struct Project {
     // The host supplies verifiers. No generated action can install one.
     std::function<Json(const Json&,bool)> checker;
     std::function<vector<Expectation>(const Json&)> predictions;
+    vector<Checkpoint> probes;
     bool code()const {return brief.stack!="artifact";}
+    bool forecastable()const {return bool(predictions)||!probes.empty();}
+    void define_probes(const Json&);
+    Json observe_probes(const Environment&,const Json& files)const;
+    vector<Expectation> claims(const Json& files,const Json& visible_results)const;
     void seal(const Environment&);
     Json evaluate(const Environment&,const Json& files,bool audit=false)const;
     Json probe(const Environment&,const Json& files,const Json& inputs)const;

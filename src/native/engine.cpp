@@ -30,6 +30,8 @@ void ensure_bound(const Environment& env,const Project& project,const Options& o
 }
 Json validate_calls(const fs::path& directory,const Json& t){
     i64 tokens=0;
+    Json last_prediction;
+    string predicted_revision;
     for(size_t i=0;i<t.at("meter").size();i++){
         const auto& m=t.at("meter").at(i);
         auto r=read_json(directory/("turn-"+std::to_string(i+1)+".json"));
@@ -37,12 +39,28 @@ Json validate_calls(const fs::path& directory,const Json& t){
             fingerprint(r.at("result"))==text(m,"resultHash")&&text(r.at("result"),"model")==model&&
             num(r.at("result"),"tokens")==num(m,"tokens")&&
             text(t.at("context")[i],"request")==text(m,"requestHash"),"invalid-call-receipt");
+        const auto& result=r.at("result");
+        const auto& mode=text(m,"action");
+        const auto& raw=text(result,"text");
+        require(text(t.at("context")[i],"action")==mode,"reply-mode-mismatch");
+        if(has(m,"dataFrame")){
+            auto recovered=data_frame(mode,raw);
+            require(flag(t,"guided")&&!flag(t,"worker")&&text(result,"finish")=="stop"&&
+                recovered&&same(recovered->receipt,m.at("dataFrame")),"data-frame-receipt-mismatch");
+        }
+        if(mode=="forecast"&&!flag(m,"invalid")){
+            require(text(result,"role")=="check"&&text(result,"finish")=="stop","wrong-prediction-source");
+            last_prediction=has(m,"dataFrame")?data_frame(mode,raw)->value:action(raw);
+            predicted_revision=text(m,"revision");
+        }
         if(has(t,"coverage")&&i+1==t.at("meter").size()){
             require(text(m,"action")=="coverage"&&text(r.at("result"),"role")=="check"&&
                 same(action(text(r.at("result"),"text")),t.at("coverage").at("response")),"coverage-reply-mismatch");
         }
         tokens+=num(m,"tokens");
     }
+    if(has(t,"forecast"))require(predicted_revision==text(t,"hash")&&
+        same(last_prediction,t.at("forecast").at("reply")),"forecast-reply-mismatch");
     require(tokens==num(t,"tokens"),"token-total-mismatch");
     return {{"calls",num(t,"calls")},{"tokens",tokens}};
 }
@@ -150,12 +168,21 @@ void Turn::tick(const string& mode){
     bool invalid=false;
     bool integrated=false;
     const bool pivot=mode=="alternate"||mode=="investigate";
+    const bool branching=has(t,"repairSearch");
+    if(branching)require(branch_mode()==mode,"wrong-proposal-step");
     Json op;
+    optional<DataFrame> frame;
     if(complete){
         try{
-            op=action(answer);
+            try{op=action(answer);}
+            catch(const Error& ex){
+                if(!options.guided||options.worker||string_view(ex.what())!="return-one-json-action")throw;
+                frame=data_frame(mode,answer);
+                if(!frame)throw;
+                op=frame->value;
+            }
             if(has(op,"delegate")){
-                require(options.team&&!options.worker&&flag(t,"planOK")&&flag(t,"updated")&&
+                require(!branching&&options.team&&!options.worker&&flag(t,"planOK")&&flag(t,"updated")&&
                     mode!="review"&&mode!="forecast"&&mode!="design"&&mode!="coverage"&&exactly(op,{"delegate"}),"delegation-not-available-here");
             }
         }catch(const Error& e){
@@ -188,7 +215,7 @@ void Turn::tick(const string& mode){
     }else if(!invalid&&!integrated){
         try{
             if(options.worker)require(only(op,{"done","changes","find","read","history","page","recall"}),"worker-scope");
-            message=apply(op,mode);
+            message=branching?branch_action(op,mode):apply(op,mode);
         }catch(const Error& e){invalid=true;reject(t,e.what(),message);}
     }
     if(!flag(t,"updated")){
@@ -203,9 +230,11 @@ void Turn::tick(const string& mode){
     meter["revision"]=before;meter["action"]=mode;meter["call"]=call;
     meter["invalid"]=invalid;meter["requestHash"]=ticket;meter["resultHash"]=fingerprint(reply);
     meter["outputBytes"]=answer.size();
+    if(frame)meter["dataFrame"]=frame->receipt;
     t["meter"].push_back(std::move(meter));
     close_handoff(mode,invalid);
-    remember(t,mode,answer,message,before);
+    if(branching)branch_finish(mode,invalid);
+    else remember(t,mode,answer,message,before);
     record(t,mode,message);save();
     options.on_event(stats(t));
 }
@@ -238,6 +267,11 @@ Json play(const Environment& env,const Project& project,const fs::path& path,con
         turn.save();
     }
     for(;;){
+        if(has(t,"repairSearch")){
+            if(!opts.can_start())return t;
+            turn.tick(turn.branch_mode());
+            continue;
+        }
         if(flag(t,"pendingRun")){
             require(!opts.worker,"worker-cannot-run-parent-checks");
             turn.test();turn.save();opts.on_event(stats(t));
@@ -268,7 +302,7 @@ Json frozen_files(const Environment& env,const Project& project,const fs::path& 
     require(present(path/"progress.sqlite"),"missing-trial");
     Journal log(env,path);
     auto& t=log.previous;
-    require(flag(t,"frozen")&&!flag(t,"waiting")&&!log.pending&&!has(t,"batch"),"incomplete-trial");
+    require(flag(t,"frozen")&&!flag(t,"waiting")&&!log.pending&&!has(t,"batch")&&!has(t,"repairSearch"),"incomplete-trial");
     ensure_bound(env,project,opts,t);
     validate_calls(path,t);
     require(same(t,read_json(path/"state.json"))&&same(read_json(path/"frozen.json"),frozen_body(t)),"changed-submission");
@@ -278,6 +312,10 @@ Json grade(const Environment& env,const Project& project,const fs::path& path,co
     require(!opts.worker,"worker-has-no-audit");
     auto t=frozen_files(env,project,path,opts);
     auto workers=check_batches(env,project,path,t);
+    if(!project.probes.empty()&&flag(field(t,"tests"),"pass")){
+        const auto measured=project.observe_probes(env,t.at("files"));
+        require(same(measured,field(field(t,"tests"),"probeResults")),"non-reproducible-public-probe");
+    }
     auto hidden=project.evaluate(env,t.at("files"),true);
     require(flag(hidden,"fresh")&&flag(hidden,"sealed"),"missing-independent-audit");
     project.unchanged();
@@ -288,6 +326,8 @@ Json grade(const Environment& env,const Project& project,const fs::path& path,co
     result["local"]=flag(field(t,"tests"),"pass");result["review"]=text(field(t,"review"),"verdict");
     result["forecast"]=text(field(t,"forecast"),"outcome");result["restores"]=t.at("restores").size();
     result["recoveries"]=t.at("recoveries").size();
+    result["dataFrames"]=frame_count(t);
+    result["searches"]=field(t,"searches").size();
     result["assurance"]=flag(t,"assurance");
     if(has(t,"coverage"))result["evidence"]=pick(t.at("coverage"),{"covered","required","decision"});
     result["firstHash"]=text(field(t,"first"),"hash");

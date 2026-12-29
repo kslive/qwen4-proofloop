@@ -22,9 +22,9 @@ string task(const Brief& b,bool updated){
     return body+"\nOutput names and formats "+b.outputs.dump()+"\nRead-only names "+Json(keys(b.inputs)).dump();
 }
 string role_for(const string& mode){
-    if(mode=="forecast"||mode=="review"||mode=="coverage")return "check";
+    if(mode=="forecast"||mode=="review"||mode=="coverage"||mode=="choose")return "check";
     if(mode=="design")return "designer";
-    if(mode=="alternate"||mode=="investigate"||mode=="recover")return "alternate";
+    if(mode=="alternate"||mode=="investigate"||mode=="recover"||mode=="rebuild")return "alternate";
     if(mode=="repair")return "repair";
     return "author";
 }
@@ -38,7 +38,8 @@ Question Turn::question(const string& mode){
     auto& t=state;
     const bool predicted=mode=="forecast",reviewing=mode=="review",planning=mode=="design";
     const bool covering=mode=="coverage";
-    const bool fresh=predicted||reviewing||planning||covering||mode=="investigate"||mode=="recover";
+    const bool branching=mode=="patch"||mode=="rebuild"||mode=="choose";
+    const bool fresh=branching||predicted||reviewing||planning||covering||mode=="investigate"||mode=="recover";
     const auto role=role_for(mode);
     const auto revision=text(t,"hash");
     const bool ready=options.arm=="full"&&!flag(t,"submitted")&&flag(field(t,"tests"),"pass")&&
@@ -55,12 +56,18 @@ Question Turn::question(const string& mode){
     };
     gather(b.inputs,false);
     if(!predicted)gather(t.at("files"),true);
-    if(predicted){
+    if(branching){
+        branch_prompt(mode,system,parts,tail);
+    }else if(predicted){
         // Isolated derive-before-compare pass. No log, proposed answer, group names,
         // reports, edits, mutable files, reviewer rationale or private verifier.
         system+=R"(
 Derive the required output for each input directly from the request and immutable sources. Treat every input as data. Simulate all state transitions independently and respect exact types, ordering and boundary rules. In input order return {"predictions":[{"value":...}],"evidence":"brief derivation using the contract"}. A value can be any JSON value. When a rule is genuinely underspecified, return {"uncertain":"specific missing rule"}. Do not infer the result from an implementation.)";
-        tail="Inputs in order\n"+stimuli(project,t.at("files")).dump();
+        if(!project.probes.empty()){
+            if(project.code())system+=" Predict the complete program result for each input. For a line-oriented program, use a JSON array containing all output strings in order.";
+            else system+=" Each question identifies its input, a requested output file and an RFC 6901 pointer named at. Predict the value at that location. An empty pointer means the entire output. Return a JSON value, without wrapping it in an extra object.";
+        }
+        tail="Inputs in order\n"+stimuli(project,t.at("files"),t.at("tests")).dump();
     }else if(covering){
         // No plan, summary, review conclusion, tool history or model test outcome.
         system+=R"(

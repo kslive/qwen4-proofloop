@@ -92,6 +92,7 @@ Json stats(const Json& t){
         r["certified"]=has(t,"coverage");
     }
     r["recoveries"]=field(t,"recoveries").size();
+    r["dataFrames"]=frame_count(t);r["searches"]=field(t,"searches").size();
     if(has(t,"handoff"))r["strategy"]=text(t.at("handoff"),"goal");
     r["drafts"]=field(t,"drafts").size();r["adoptions"]=field(t,"adoptions").size();
     r["restores"]=field(t,"restores").size();r["delegations"]=field(t,"batches").size();

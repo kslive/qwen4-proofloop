@@ -33,7 +33,17 @@ bool Turn::handoff(){
     const auto goal=strategy(t);
     const auto outcomes=observation(t);
     const auto key=fingerprint(Json::array({project.spec,goal,outcomes}));
-    for(const auto& prior:t.at("recoveries"))if(text(prior,"key")==key)return false;
+    for(const auto& prior:t.at("recoveries"))if(text(prior,"key")==key){
+        if(!options.guided||!options.assure||flag(v,"pass")||(goal!="repair"&&goal!="construct")||
+            has(t,"repairSearch"))return false;
+        for(const auto& search:field(t,"searches"))if(text(search,"key")==key)return false;
+        t["repairSearch"]={{"key",key},{"base",t.at("hash")},{"spec",project.spec},
+            {"tests",fingerprint(v)},{"proposals",arr()},{"at",t.at("calls")}};
+        t["loop"]=false;t["stalled"]=false;t["submitted"]=false;
+        t.erase("excerpt");t.erase("switchedAt");
+        record(t,"search","Same open failures after a fresh start. Requesting independent scratch proposals.");
+        return true;
+    }
     Json request={{"key",key},{"goal",goal},{"base",t.at("hash")},{"after",t.at("calls")},
         {"open",pick(v,{"passed","count","pass"})}};
     // Preserve all work. A checked ancestor is a reference, never a silently
