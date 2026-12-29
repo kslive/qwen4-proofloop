@@ -1,0 +1,108 @@
+// All geometry and labels are derived from the validated benchmark summary.
+const ink='#10172e',paper='#ffeed5',blue='#064cb9',orange='#fc481b',ice='#9ecbff'
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const text=(x,y,n,s,fill=ink,weight=700,anchor='start',extra='')=>`<text x="${x}" y="${y}" fill="${fill}" font-family="Arial, Helvetica, sans-serif" font-size="${n}" font-weight="${weight}" text-anchor="${anchor}" ${extra}>${escape(s)}</text>`
+const tag=(x,y,s,color=ink,size=16,end='start')=>text(x,y,size,s,color,700,end,'letter-spacing="1.7"')
+const rect=(x,y,w,h,fill,attr='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${attr}/>`
+const path=(d,c,w=1,attr='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${attr}/>`
+const disc=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const line=(x,y,w,c)=>path('M'+x+' '+y+'h'+w,c,1.3)
+const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const marks=(h,c)=>[24,1176].map(x=>[24,h-24].map(y=>path(`M${x-8} ${y}h16M${x} ${y-8}v16`,c,1.4)).join('')).join('')
+const fig=(h,title,bg,stuff,accent)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${h}" viewBox="0 0 1200 ${h}" role="img" aria-labelledby="heading">
+<title id="heading">${escape(title)}</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="${accent}" opacity=".24"/></pattern>
+<pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0 V9" stroke="${accent}" stroke-width="2" opacity=".3"/></pattern></defs>
+${rect(0,0,1200,h,bg)}${stuff}${marks(h,accent)}
+</svg>
+`
+const number=n=>n.toLocaleString('en-US')
+function sprockets(y,c){
+ return series(39,i=>rect(23+i*30,y,14,7,c,'rx="1.5"'))
+}
+function tape(x,y,check=true){
+ const a=check?paper:orange
+ return disc(x,y,19,a)+(check?path(`M${x-10} ${y}l7 7 14 -15`,blue,5):path(`M${x-6} ${y-6}l12 12m0 -12l-12 12`,ink,4))
+}
+export function quality({projects,primary}){
+ const sets=[['swift','Swift'],['kt','Kotlin'],['rn','React Native'],['js','JavaScript'],['artifact','Artifacts']]
+ const paired=primary.length/2
+ const data=paired?primary:projects
+ const measure=(rows,k)=>paired?rows.filter(v=>v.arm===k&&v.accepted).length:rows.reduce((s,v)=>s+v[k],0)
+ const left=paired?'control':'initial',right=paired?'full':'reference'
+ const h=583
+ let art=rect(859,0,341,h,blue)+rect(859,0,341,h,'url(#dots)')
+ art+=tag(52,52,'01    /    '+(paired?'PAIRED TRIALS':'FIXTURE CALIBRATION'),ice)
+ art+=text(50,119,53,paired?'Tasks accepted':'Do the tests catch defects?',paper,900,'start','letter-spacing="-1.7"')
+ art+=text(52,156,22,paired?'A pass requires every check on the frozen submission.':'Seeded projects and reference fixes, before any model runs.',ice,400)
+ const total=paired?paired:measure(data,right)
+ const label=paired?'MATCHED TASKS':'CHECKS RUN'
+ const caption=paired?'of '+projects.length+' planned':'per version'
+ art+=tag(902,57,label,paper)
+ art+=text(896,149,91,number(total),paper,900,'start','letter-spacing="-4"')
+ art+=text(903,185,24,caption,paper,400)
+ art+=line(902,212,246,paper)
+ art+=tag(52,214,paired?'FAMILY':'SUITE',ice)
+ art+=tag(463,214,paired?'CONTROL':'SEEDED',ice,15,'end')
+ art+=tag(625,214,paired?'PROOFLOOP':'REFERENCE',paper,15,'end')
+ art+=tag(796,214,paired?'PAIRS':'HIDDEN',ice,15,'end')
+ art+=line(52,232,744,'#5e6e8d')
+ sets.forEach(([k,name],i)=>{
+  const rows=data.filter(v=>v.stack===k)
+  const n=paired?rows.length/2:measure(rows,right)
+  const v=measure(rows,left),u=measure(rows,right),last=paired?n:measure(rows,'held'),y=271+i*58
+  art+=text(53,y,25,name,paper,700)+text(461,y,26,n?v:'—',ice,700,'end')+text(624,y,27,n?u:'—',paper,800,'end')+text(795,y,25,last||'—',ice,400,'end')+line(52,y+18,744,'#3b4966')
+ })
+ const score=measure(data,right),other=measure(data,left)
+ art+=tag(904,255,paired?'PROOFLOOP':'REFERENCE',paper,15)
+ art+=text(901,313,53,score+' / '+total,paper,900)
+ art+=rect(904,334,238,9,ink)+rect(904,334,238*score/total,9,orange)
+ art+=tag(904,395,paired?'CONTROL':'SEEDED',paper,15)
+ art+=text(901,452,53,other+' / '+total,paper,900)
+ art+=rect(904,473,238,9,ink)+rect(904,473,238*other/total,9,orange)
+ art+=series(11,i=>path(`M${905+i*21} 547 l14 -22`,paper,5))
+ art+=text(52,554,17,paired?'Only completed pairs count here. Repeat trials are listed separately.':'These counts measure fixture sensitivity. Model quality is scored separately.',ice,400)
+ return fig(h,paired?'Accepted tasks by stack on completed pairs':'Test calibration on seeded and reference projects',ink,art,paper)
+}
+export function recovery(d){
+ const h=430,counts=d.compaction.reduce((s,v)=>s+v.pass,0),checks=d.compaction.reduce((s,v)=>s+v.checks,0)
+ const trials=d.retrieval.filter(v=>v.version==='revised')
+ const latest=trials.reduce((v,r)=>v.measured>r.measured?v:r,trials[0])
+ const metric=Math.max(...d.compaction.map(v=>v.history))
+ let art=rect(0,0,1200,95,ink)+sprockets(7,paper)+sprockets(81,paper)
+ art+=tag(54,58,'02    /    CONTEXT RECOVERY',paper,20)
+ art+=tag(1150,58,'QWEN4     +     SQLITE WAL',paper,17,'end')
+ art+=text(49,174,55,number(metric),blue,900,'start','letter-spacing="-2"')
+ art+=text(53,207,21,'tokens across the longest history',ink,500)
+ art+=text(52,248,20,'Only selected context goes to the model.',ink,400)
+ art+=text(52,279,20,'The journal retains the original events.',ink,400)
+ art+=text(53,326,20,'State checks after load and recovery',ink)
+ art+=text(52,385,49,counts+' / '+checks,blue,900)
+ art+=series(6,i=>disc(283+i*33,367,11,orange)+disc(283+i*33,367,5,paper))
+ art+=rect(543,95,657,335,blue)+rect(543,95,657,335,'url(#dots)')
+ art+=tag(592,146,'FIND ONE RECORD AFTER A RESTART',paper)
+ art+=text(590,211,52,number(latest.lines)+' rows',paper,900)
+ art+=text(591,248,20,'The prompt contains the key. Its value is archived.',paper,400)
+ art+=path('M591 274H1150',paper,1)
+ art+=tape(614,316,false)+text(650,323,21,'First run repeated the lookup',paper)
+ art+=tape(614,371,trials.every(v=>v.closed))+text(650,378,21,`Revised protocol    ${trials.filter(v=>v.closed).length} / ${trials.length} accepted`,paper)
+ return fig(h,'History size, state checks and independent archive retrieval after restart',paper,art,ink)
+}
+export function workflow(){
+ let h=316
+ let art=rect(0,0,1200,h,paper)+rect(0,0,1200,85,'url(#dots)')
+ art+=text(49,65,41,'How a change earns a pass',ink,900,'start','letter-spacing="-1"')
+ art+=tag(1144,59,'C++20    /    LOCAL ONLY',blue,16,'end')
+ art+=path('M0 148 H1072 C1188 148 1188 254 1072 254 H444 C372 254 372 148 444 148',orange,58)
+ art+=sprockets(124,paper)+sprockets(164,paper)
+ art+=path('M482 254h-35l12 -11m-12 11 12 11',ink,4)+path('M1050 254h-35l12 -11m-12 11 12 11',ink,4)
+ art+=tag(747,261,'FAILED CHECK   /   REPAIR AND RETEST',ink,16,'middle')
+ const labels=[['Scope','Pin the request'],['Plan','Explore risks'],['Edit','Apply one patch'],['Check','Build and test'],['Review','Fresh context'],['Freeze','Run the audit']]
+ for(const [i,[name,caption]] of labels.entries()){
+  const x=110+i*182
+  art+=disc(x+4,152,34,ink)+disc(x,148,34,blue)+text(x,157,24,'0'+(i+1),paper,900,'middle')
+  art+=text(x,211,24,name,ink,800,'middle')
+  if(i<2)art+=text(x,247,17,caption,ink,400,'middle')
+ }
+ return fig(h,'A proposed completion still requires current checks and a fresh audit',paper,art,ink)
+}

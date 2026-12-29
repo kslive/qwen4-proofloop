@@ -1,0 +1,15 @@
+/build*/
+/lab/
+/runs/
+/sandbox/
+/node_modules/
+/kits/
+*.sqlite*
+*.pending-*
+*.pem
+*.p12
+*.key
+*.sock
+.DS_Store
+.env
+.env.*

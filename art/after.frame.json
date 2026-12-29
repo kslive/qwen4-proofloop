@@ -1,0 +1,798 @@
+{
+  "shot": {
+    "sha": "16ab52a8b5f3c9df7fdb8b7877b0e31aaf9665f0382698ee3da9728926d3d6f3",
+    "w": 864,
+    "h": 1836
+  },
+  "metrics": {
+    "density": 2.700000047683716,
+    "font": 1.399999976158142,
+    "nodes": [
+      {
+        "id": "screen",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          0,
+          0,
+          864,
+          1836
+        ],
+        "shown": [
+          0,
+          0,
+          864,
+          1836
+        ]
+      },
+      {
+        "id": "subtitle",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          49,
+          130,
+          815,
+          183
+        ],
+        "shown": [
+          49,
+          130,
+          815,
+          183
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -14594645,
+        "text": "ПУНКТИР    /    ОТПРАВЛЕНИЯ"
+      },
+      {
+        "id": "heading",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          49,
+          207,
+          815,
+          302
+        ],
+        "shown": [
+          49,
+          207,
+          815,
+          302
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -15523267,
+        "text": "Маршруты"
+      },
+      {
+        "id": "summary",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          49,
+          313,
+          815,
+          380
+        ],
+        "shown": [
+          49,
+          313,
+          815,
+          380
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -11902849,
+        "text": "На сегодня   ·   7 из 7"
+      },
+      {
+        "id": "navigation",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          49,
+          434,
+          815,
+          574
+        ],
+        "shown": [
+          49,
+          434,
+          815,
+          574
+        ]
+      },
+      {
+        "id": "filter_any",
+        "tap": true,
+        "selected": true,
+        "rect": [
+          49,
+          434,
+          214,
+          574
+        ],
+        "shown": [
+          49,
+          434,
+          214,
+          574
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -1,
+        "text": "Все",
+        "bg": -14594645
+      },
+      {
+        "id": "filter_waiting",
+        "tap": true,
+        "selected": false,
+        "rect": [
+          230,
+          434,
+          558,
+          574
+        ],
+        "shown": [
+          230,
+          434,
+          558,
+          574
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -14594645,
+        "text": "Ожидают",
+        "bg": -1905667
+      },
+      {
+        "id": "filter_sent",
+        "tap": true,
+        "selected": false,
+        "rect": [
+          574,
+          434,
+          815,
+          574
+        ],
+        "shown": [
+          574,
+          434,
+          815,
+          574
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -14594645,
+        "text": "В пути",
+        "bg": -1905667
+      },
+      {
+        "id": "list",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          49,
+          590,
+          815,
+          2403
+        ],
+        "shown": [
+          49,
+          590,
+          815,
+          1749
+        ]
+      },
+      {
+        "id": "card_0",
+        "tap": true,
+        "selected": false,
+        "rect": [
+          49,
+          617,
+          815,
+          849
+        ],
+        "shown": [
+          49,
+          617,
+          815,
+          849
+        ],
+        "bg": -1
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          655,
+          772,
+          733
+        ],
+        "shown": [
+          95,
+          655,
+          772,
+          733
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -15523267,
+        "text": "Север"
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          747,
+          772,
+          811
+        ],
+        "shown": [
+          95,
+          747,
+          772,
+          811
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -11902849,
+        "text": "Аметист · 04   ·   Ожидает"
+      },
+      {
+        "id": "card_1",
+        "tap": true,
+        "selected": false,
+        "rect": [
+          49,
+          876,
+          815,
+          1108
+        ],
+        "shown": [
+          49,
+          876,
+          815,
+          1108
+        ],
+        "bg": -1
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          914,
+          772,
+          992
+        ],
+        "shown": [
+          95,
+          914,
+          772,
+          992
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -15523267,
+        "text": "Пихта"
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          1006,
+          772,
+          1070
+        ],
+        "shown": [
+          95,
+          1006,
+          772,
+          1070
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -11902849,
+        "text": "Лазурь · 16   ·   В пути"
+      },
+      {
+        "id": "card_2",
+        "tap": true,
+        "selected": false,
+        "rect": [
+          49,
+          1135,
+          815,
+          1367
+        ],
+        "shown": [
+          49,
+          1135,
+          815,
+          1367
+        ],
+        "bg": -1
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          1173,
+          772,
+          1251
+        ],
+        "shown": [
+          95,
+          1173,
+          772,
+          1251
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -15523267,
+        "text": "Кварц"
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          1265,
+          772,
+          1329
+        ],
+        "shown": [
+          95,
+          1265,
+          772,
+          1329
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -11902849,
+        "text": "Гранит · 27   ·   В пути"
+      },
+      {
+        "id": "card_3",
+        "tap": true,
+        "selected": false,
+        "rect": [
+          49,
+          1394,
+          815,
+          1626
+        ],
+        "shown": [
+          49,
+          1394,
+          815,
+          1626
+        ],
+        "bg": -1
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          1432,
+          772,
+          1510
+        ],
+        "shown": [
+          95,
+          1432,
+          772,
+          1510
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -15523267,
+        "text": "Река"
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          1524,
+          772,
+          1588
+        ],
+        "shown": [
+          95,
+          1524,
+          772,
+          1588
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -11902849,
+        "text": "Кобальт · 31   ·   Ожидает"
+      },
+      {
+        "id": "card_4",
+        "tap": true,
+        "selected": false,
+        "rect": [
+          49,
+          1653,
+          815,
+          1885
+        ],
+        "shown": [
+          49,
+          1653,
+          815,
+          1749
+        ],
+        "bg": -1
+      },
+      {
+        "id": "",
+        "tap": false,
+        "selected": false,
+        "rect": [
+          95,
+          1691,
+          772,
+          1769
+        ],
+        "shown": [
+          95,
+          1691,
+          772,
+          1749
+        ],
+        "ellipsis": false,
+        "cropped": false,
+        "lines": 1,
+        "brokenWord": false,
+        "fg": -15523267,
+        "text": "Орбита"
+      }
+    ]
+  },
+  "out": [
+    {
+      "id": "subtitle",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        130,
+        815,
+        183
+      ]
+    },
+    {
+      "id": "heading",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        207,
+        815,
+        302
+      ]
+    },
+    {
+      "id": "summary",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        313,
+        815,
+        380
+      ]
+    },
+    {
+      "id": "filter_any",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": true,
+      "box": [
+        49,
+        434,
+        214,
+        574
+      ]
+    },
+    {
+      "id": "filter_waiting",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        230,
+        434,
+        558,
+        574
+      ]
+    },
+    {
+      "id": "filter_sent",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        574,
+        434,
+        815,
+        574
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": true,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        590,
+        815,
+        1749
+      ]
+    },
+    {
+      "id": "card_0",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        617,
+        815,
+        849
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        655,
+        772,
+        733
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        747,
+        772,
+        811
+      ]
+    },
+    {
+      "id": "card_1",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        876,
+        815,
+        1108
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        914,
+        772,
+        992
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        1006,
+        772,
+        1070
+      ]
+    },
+    {
+      "id": "card_2",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        1135,
+        815,
+        1367
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        1173,
+        772,
+        1251
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        1265,
+        772,
+        1329
+      ]
+    },
+    {
+      "id": "card_3",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        1394,
+        815,
+        1626
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        1432,
+        772,
+        1510
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        1524,
+        772,
+        1588
+      ]
+    },
+    {
+      "id": "card_4",
+      "tap": true,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        49,
+        1653,
+        815,
+        1749
+      ]
+    },
+    {
+      "id": "",
+      "tap": false,
+      "edit": false,
+      "scroll": false,
+      "focused": false,
+      "selected": false,
+      "box": [
+        95,
+        1691,
+        772,
+        1749
+      ]
+    }
+  ]
+}

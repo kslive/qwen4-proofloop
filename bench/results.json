@@ -1,0 +1,911 @@
+{
+  "format": 1,
+  "model": "Qwen4 35B A3B",
+  "context": 1048576,
+  "projects": [
+    {
+      "id": "archipelago",
+      "stack": "js",
+      "set": "holdout",
+      "modified": 4,
+      "initial": 1,
+      "reference": 43,
+      "held": 36
+    },
+    {
+      "id": "atlas",
+      "stack": "swift",
+      "set": "main",
+      "modified": 3,
+      "initial": 1,
+      "reference": 34,
+      "held": 28
+    },
+    {
+      "id": "boardwalk",
+      "stack": "artifact",
+      "set": "holdout",
+      "modified": 3,
+      "initial": 9,
+      "reference": 16,
+      "held": 11
+    },
+    {
+      "id": "cabin",
+      "stack": "kt",
+      "set": "main",
+      "modified": 3,
+      "initial": 0,
+      "reference": 39,
+      "held": 34
+    },
+    {
+      "id": "canopy",
+      "stack": "artifact",
+      "set": "holdout",
+      "modified": 3,
+      "initial": 0,
+      "reference": 15,
+      "held": 11
+    },
+    {
+      "id": "copper",
+      "stack": "kt",
+      "set": "main",
+      "modified": 4,
+      "initial": 1,
+      "reference": 34,
+      "held": 28
+    },
+    {
+      "id": "fern",
+      "stack": "rn",
+      "set": "main",
+      "modified": 3,
+      "initial": 0,
+      "reference": 33,
+      "held": 28
+    },
+    {
+      "id": "gallery",
+      "stack": "rn",
+      "set": "holdout",
+      "modified": 3,
+      "initial": 0,
+      "reference": 30,
+      "held": 24
+    },
+    {
+      "id": "harbor",
+      "stack": "kt",
+      "set": "main",
+      "modified": 4,
+      "initial": 1,
+      "reference": 37,
+      "held": 32
+    },
+    {
+      "id": "lantern",
+      "stack": "rn",
+      "set": "main",
+      "modified": 3,
+      "initial": 0,
+      "reference": 29,
+      "held": 25
+    },
+    {
+      "id": "mosaic",
+      "stack": "artifact",
+      "set": "holdout",
+      "modified": 3,
+      "initial": 3,
+      "reference": 20,
+      "held": 16
+    },
+    {
+      "id": "opal",
+      "stack": "js",
+      "set": "main",
+      "modified": 4,
+      "initial": 1,
+      "reference": 35,
+      "held": 31
+    },
+    {
+      "id": "panorama",
+      "stack": "js",
+      "set": "main",
+      "modified": 5,
+      "initial": 0,
+      "reference": 42,
+      "held": 36
+    },
+    {
+      "id": "pollen",
+      "stack": "rn",
+      "set": "main",
+      "modified": 3,
+      "initial": 0,
+      "reference": 29,
+      "held": 24
+    },
+    {
+      "id": "portage",
+      "stack": "artifact",
+      "set": "holdout",
+      "modified": 3,
+      "initial": 2,
+      "reference": 17,
+      "held": 13
+    },
+    {
+      "id": "relay",
+      "stack": "js",
+      "set": "pilot",
+      "modified": 4,
+      "initial": 1,
+      "reference": 43,
+      "held": 36
+    },
+    {
+      "id": "riverbed",
+      "stack": "swift",
+      "set": "holdout",
+      "modified": 3,
+      "initial": 1,
+      "reference": 34,
+      "held": 28
+    },
+    {
+      "id": "sundial",
+      "stack": "swift",
+      "set": "main",
+      "modified": 3,
+      "initial": 0,
+      "reference": 34,
+      "held": 28
+    },
+    {
+      "id": "switchyard",
+      "stack": "js",
+      "set": "main",
+      "modified": 3,
+      "initial": 0,
+      "reference": 40,
+      "held": 34
+    },
+    {
+      "id": "terminus",
+      "stack": "kt",
+      "set": "holdout",
+      "modified": 3,
+      "initial": 6,
+      "reference": 34,
+      "held": 28
+    },
+    {
+      "id": "tide",
+      "stack": "swift",
+      "set": "main",
+      "modified": 4,
+      "initial": 2,
+      "reference": 31,
+      "held": 24
+    }
+  ],
+  "compaction": [
+    {
+      "host": 1,
+      "phase": 0,
+      "method": "utf8-byte-bound",
+      "history": 1857,
+      "compacted": false,
+      "promptTokens": 334,
+      "tokens": 90,
+      "inferenceMs": 1002,
+      "pass": 6,
+      "checks": 6
+    },
+    {
+      "host": 1,
+      "phase": 1,
+      "method": "backend-tokenizer",
+      "history": 1004850,
+      "compacted": true,
+      "promptTokens": 356,
+      "tokens": 90,
+      "inferenceMs": 861,
+      "pass": 6,
+      "checks": 6
+    },
+    {
+      "host": 1,
+      "phase": 2,
+      "method": "backend-tokenizer",
+      "history": 2053872,
+      "compacted": true,
+      "promptTokens": 357,
+      "tokens": 62,
+      "inferenceMs": 548,
+      "pass": 6,
+      "checks": 6
+    },
+    {
+      "host": 2,
+      "phase": 0,
+      "method": "utf8-byte-bound",
+      "history": 1857,
+      "compacted": false,
+      "promptTokens": 335,
+      "tokens": 89,
+      "inferenceMs": 1483,
+      "pass": 6,
+      "checks": 6
+    },
+    {
+      "host": 2,
+      "phase": 1,
+      "method": "backend-tokenizer",
+      "history": 1004853,
+      "compacted": true,
+      "promptTokens": 357,
+      "tokens": 89,
+      "inferenceMs": 747,
+      "pass": 6,
+      "checks": 6
+    },
+    {
+      "host": 2,
+      "phase": 2,
+      "method": "backend-tokenizer",
+      "history": 2053873,
+      "compacted": true,
+      "promptTokens": 354,
+      "tokens": 92,
+      "inferenceMs": 807,
+      "pass": 6,
+      "checks": 6
+    }
+  ],
+  "pilot": [
+    {
+      "arm": "control",
+      "accepted": true,
+      "pass": 36,
+      "total": 36,
+      "ready": true,
+      "claimed": true,
+      "edits": 1,
+      "calls": 5,
+      "ms": 260340,
+      "tests": 1,
+      "tokens": 34731,
+      "review": null,
+      "protocolErrors": 2
+    },
+    {
+      "arm": "full",
+      "accepted": true,
+      "pass": 36,
+      "total": 36,
+      "ready": true,
+      "claimed": true,
+      "edits": 3,
+      "calls": 9,
+      "ms": 643455,
+      "tests": 3,
+      "tokens": 86866,
+      "review": "pass",
+      "protocolErrors": 0
+    }
+  ],
+  "ui": {
+    "device1": [
+      {
+        "k": "small",
+        "verified": true,
+        "accepted": true,
+        "stop": "verified",
+        "calls": 9,
+        "tokens": 116,
+        "ms": 25604,
+        "crash": true,
+        "reconciled": true,
+        "frames": 9,
+        "visual": 9
+      },
+      {
+        "k": "long",
+        "verified": false,
+        "accepted": false,
+        "stop": "unchanged-repeated-action",
+        "calls": 4,
+        "tokens": 69,
+        "ms": 15312,
+        "crash": false,
+        "reconciled": false,
+        "frames": 3,
+        "visual": 3
+      }
+    ],
+    "device2": [
+      {
+        "k": "long",
+        "verified": true,
+        "accepted": true,
+        "stop": "verified",
+        "calls": 9,
+        "tokens": 122,
+        "ms": 33720,
+        "crash": false,
+        "reconciled": false,
+        "frames": 9,
+        "visual": 9
+      },
+      {
+        "k": "second",
+        "verified": true,
+        "accepted": true,
+        "stop": "verified",
+        "calls": 9,
+        "tokens": 124,
+        "ms": 42526,
+        "crash": false,
+        "reconciled": false,
+        "frames": 9,
+        "visual": 9
+      },
+      {
+        "k": "edge",
+        "verified": true,
+        "accepted": false,
+        "stop": "verified",
+        "calls": 11,
+        "tokens": 139,
+        "ms": 26361,
+        "crash": false,
+        "reconciled": false,
+        "frames": 12,
+        "visual": 11
+      },
+      {
+        "k": "small",
+        "verified": true,
+        "accepted": true,
+        "stop": "verified",
+        "calls": 10,
+        "tokens": 138,
+        "ms": 23863,
+        "crash": true,
+        "reconciled": true,
+        "frames": 11,
+        "visual": 11
+      }
+    ],
+    "device3": [
+      {
+        "k": "edge",
+        "verified": true,
+        "accepted": true,
+        "stop": "verified",
+        "calls": 11,
+        "tokens": 154,
+        "ms": 29015,
+        "crash": false,
+        "reconciled": false,
+        "frames": 11,
+        "visual": 11
+      },
+      {
+        "k": "small",
+        "verified": true,
+        "accepted": true,
+        "stop": "verified",
+        "calls": 10,
+        "tokens": 133,
+        "ms": 25358,
+        "crash": true,
+        "reconciled": true,
+        "frames": 10,
+        "visual": 10
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "variant": "broken",
+      "screen": "regular",
+      "width": 1080,
+      "height": 2160,
+      "font": 1,
+      "passed": false,
+      "sampled": 19,
+      "minimumContrast": 5.82,
+      "violations": [
+        "hitbox"
+      ]
+    },
+    {
+      "variant": "broken",
+      "screen": "compact",
+      "width": 864,
+      "height": 1836,
+      "font": 1.4,
+      "passed": false,
+      "sampled": 15,
+      "minimumContrast": 5.82,
+      "violations": [
+        "content-height",
+        "hitbox",
+        "truncated"
+      ]
+    },
+    {
+      "variant": "broken",
+      "screen": "roomy",
+      "width": 1280,
+      "height": 2280,
+      "font": 1.25,
+      "passed": false,
+      "sampled": 19,
+      "minimumContrast": 5.82,
+      "violations": [
+        "content-height",
+        "hitbox"
+      ]
+    },
+    {
+      "variant": "fixed",
+      "screen": "regular",
+      "width": 1080,
+      "height": 2160,
+      "font": 1,
+      "passed": true,
+      "sampled": 18,
+      "minimumContrast": 5.82,
+      "violations": []
+    },
+    {
+      "variant": "fixed",
+      "screen": "compact",
+      "width": 864,
+      "height": 1836,
+      "font": 1.4,
+      "passed": true,
+      "sampled": 14,
+      "minimumContrast": 5.82,
+      "violations": []
+    },
+    {
+      "variant": "fixed",
+      "screen": "roomy",
+      "width": 1280,
+      "height": 2280,
+      "font": 1.25,
+      "passed": true,
+      "sampled": 19,
+      "minimumContrast": 5.82,
+      "violations": []
+    }
+  ],
+  "scrolled": [
+    {
+      "scale": "compact",
+      "i": 0,
+      "pass": true,
+      "taps": 7,
+      "samples": 14
+    },
+    {
+      "scale": "compact",
+      "i": 1,
+      "pass": true,
+      "taps": 7,
+      "samples": 15
+    },
+    {
+      "scale": "compact",
+      "i": 2,
+      "pass": true,
+      "taps": 7,
+      "samples": 14
+    },
+    {
+      "scale": "roomy",
+      "i": 0,
+      "pass": true,
+      "taps": 9,
+      "samples": 19
+    },
+    {
+      "scale": "roomy",
+      "i": 1,
+      "pass": true,
+      "taps": 9,
+      "samples": 19
+    },
+    {
+      "scale": "roomy",
+      "i": 2,
+      "pass": true,
+      "taps": 9,
+      "samples": 19
+    },
+    {
+      "scale": "regular",
+      "i": 0,
+      "pass": true,
+      "taps": 9,
+      "samples": 18
+    },
+    {
+      "scale": "regular",
+      "i": 1,
+      "pass": true,
+      "taps": 9,
+      "samples": 19
+    },
+    {
+      "scale": "regular",
+      "i": 2,
+      "pass": true,
+      "taps": 9,
+      "samples": 18
+    }
+  ],
+  "series": [],
+  "blind": [
+    {
+      "n": 0,
+      "valid": true,
+      "ellipsis": false,
+      "wrap": false,
+      "title": true,
+      "ellipsisOK": true,
+      "wrapOK": true,
+      "observedEllipsis": false,
+      "observedWrap": false,
+      "ms": 5276,
+      "tokens": 41,
+      "correct": true
+    },
+    {
+      "n": 1,
+      "valid": true,
+      "ellipsis": true,
+      "wrap": false,
+      "title": true,
+      "ellipsisOK": true,
+      "wrapOK": true,
+      "observedEllipsis": true,
+      "observedWrap": false,
+      "ms": 3068,
+      "tokens": 41,
+      "correct": true
+    },
+    {
+      "n": 2,
+      "valid": true,
+      "ellipsis": false,
+      "wrap": false,
+      "title": true,
+      "ellipsisOK": true,
+      "wrapOK": true,
+      "observedEllipsis": false,
+      "observedWrap": false,
+      "ms": 2662,
+      "tokens": 41,
+      "correct": true
+    },
+    {
+      "n": 3,
+      "valid": true,
+      "ellipsis": false,
+      "wrap": false,
+      "title": true,
+      "ellipsisOK": true,
+      "wrapOK": true,
+      "observedEllipsis": false,
+      "observedWrap": false,
+      "ms": 4426,
+      "tokens": 41,
+      "correct": true
+    },
+    {
+      "n": 4,
+      "valid": true,
+      "ellipsis": false,
+      "wrap": true,
+      "title": true,
+      "ellipsisOK": true,
+      "wrapOK": true,
+      "observedEllipsis": false,
+      "observedWrap": true,
+      "ms": 2933,
+      "tokens": 43,
+      "correct": true
+    },
+    {
+      "n": 5,
+      "valid": true,
+      "ellipsis": false,
+      "wrap": false,
+      "title": true,
+      "ellipsisOK": true,
+      "wrapOK": true,
+      "observedEllipsis": false,
+      "observedWrap": false,
+      "ms": 5035,
+      "tokens": 41,
+      "correct": true
+    },
+    {
+      "n": 6,
+      "valid": true,
+      "ellipsis": false,
+      "wrap": false,
+      "title": true,
+      "ellipsisOK": true,
+      "wrapOK": true,
+      "observedEllipsis": false,
+      "observedWrap": false,
+      "ms": 4215,
+      "tokens": 41,
+      "correct": true
+    }
+  ],
+  "otherPilots": [
+    {
+      "run": "pilot-01",
+      "arm": "control",
+      "reason": "discarded-output-limit",
+      "frozen": false,
+      "accepted": null,
+      "hidden": null,
+      "total": null,
+      "effort": "high",
+      "calls": 3,
+      "tokens": 12241,
+      "testRuns": 0,
+      "edits": 0
+    },
+    {
+      "run": "pilot-01",
+      "arm": "full",
+      "reason": "discarded-output-limit",
+      "frozen": false,
+      "accepted": null,
+      "hidden": null,
+      "total": null,
+      "effort": "high",
+      "calls": 3,
+      "tokens": 6203,
+      "testRuns": 0,
+      "edits": 0
+    },
+    {
+      "run": "pilot-03",
+      "arm": "control",
+      "reason": "stream-error",
+      "frozen": false,
+      "accepted": null,
+      "hidden": null,
+      "total": null,
+      "effort": "low",
+      "calls": 5,
+      "tokens": 69420,
+      "testRuns": 4,
+      "edits": 4
+    },
+    {
+      "run": "pilot-03",
+      "arm": "full",
+      "reason": "stream-error",
+      "frozen": true,
+      "accepted": true,
+      "hidden": 36,
+      "total": 36,
+      "effort": "low",
+      "calls": 7,
+      "tokens": 32208,
+      "testRuns": 3,
+      "edits": 3
+    }
+  ],
+  "retrieval": [
+    {
+      "version": "initial",
+      "n": 2,
+      "received": true,
+      "closed": false,
+      "checks": 0,
+      "bytes": 2909585,
+      "lines": 32000,
+      "measured": 1470802,
+      "shown": 716,
+      "steps": 6,
+      "compactions": 5,
+      "generated": 2402,
+      "peak": 1776,
+      "crash": true,
+      "ms": 21515
+    },
+    {
+      "version": "revised",
+      "n": 2,
+      "received": true,
+      "closed": true,
+      "checks": 2,
+      "bytes": 2909585,
+      "lines": 32000,
+      "measured": 1470822,
+      "shown": 738,
+      "steps": 6,
+      "compactions": 4,
+      "generated": 3084,
+      "peak": 1977,
+      "crash": true,
+      "ms": 29235
+    }
+  ],
+  "cache": [
+    {
+      "host": 1,
+      "prefix": 10877,
+      "counter": {
+        "hits": 1,
+        "misses": 3,
+        "failures": 0,
+        "evictions": 0,
+        "size": 3
+      },
+      "rows": [
+        {
+          "n": 1,
+          "type": "cold",
+          "input": 10956,
+          "generated": 32,
+          "time": 3274,
+          "cached": 0,
+          "processed": 10956,
+          "usageCached": 0,
+          "correct": true
+        },
+        {
+          "n": 1,
+          "type": "tail",
+          "input": 10954,
+          "generated": 31,
+          "time": 542,
+          "cached": 10240,
+          "processed": 714,
+          "usageCached": 10240,
+          "correct": true
+        },
+        {
+          "n": 1,
+          "type": "head",
+          "input": 10954,
+          "generated": 31,
+          "time": 3000,
+          "cached": 0,
+          "processed": 10954,
+          "usageCached": 0,
+          "correct": true
+        },
+        {
+          "n": 1,
+          "type": "tail-again",
+          "input": 10956,
+          "generated": 33,
+          "time": 595,
+          "cached": 10240,
+          "processed": 716,
+          "usageCached": 10240,
+          "correct": true
+        },
+        {
+          "n": 1,
+          "type": "file",
+          "input": 10953,
+          "generated": 32,
+          "time": 661,
+          "cached": 10240,
+          "processed": 713,
+          "usageCached": 10240,
+          "correct": true
+        },
+        {
+          "n": 1,
+          "type": "return",
+          "input": 10956,
+          "generated": 32,
+          "time": 546,
+          "cached": 10240,
+          "processed": 716,
+          "usageCached": 10240,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "host": 2,
+      "prefix": 10875,
+      "counter": {
+        "hits": 1,
+        "misses": 3,
+        "failures": 0,
+        "evictions": 0,
+        "size": 3
+      },
+      "rows": [
+        {
+          "n": 2,
+          "type": "cold",
+          "input": 10953,
+          "generated": 31,
+          "time": 3957,
+          "cached": 0,
+          "processed": 10953,
+          "usageCached": 0,
+          "correct": true
+        },
+        {
+          "n": 2,
+          "type": "tail",
+          "input": 10954,
+          "generated": 32,
+          "time": 566,
+          "cached": 10240,
+          "processed": 714,
+          "usageCached": 10240,
+          "correct": true
+        },
+        {
+          "n": 2,
+          "type": "head",
+          "input": 10950,
+          "generated": 28,
+          "time": 3376,
+          "cached": 0,
+          "processed": 10950,
+          "usageCached": 0,
+          "correct": true
+        },
+        {
+          "n": 2,
+          "type": "tail-again",
+          "input": 10951,
+          "generated": 29,
+          "time": 567,
+          "cached": 10240,
+          "processed": 711,
+          "usageCached": 10240,
+          "correct": true
+        },
+        {
+          "n": 2,
+          "type": "file",
+          "input": 10952,
+          "generated": 29,
+          "time": 994,
+          "cached": 10240,
+          "processed": 712,
+          "usageCached": 10240,
+          "correct": true
+        },
+        {
+          "n": 2,
+          "type": "return",
+          "input": 10952,
+          "generated": 31,
+          "time": 549,
+          "cached": 10240,
+          "processed": 712,
+          "usageCached": 10240,
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

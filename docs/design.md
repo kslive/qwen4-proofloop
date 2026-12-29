@@ -1,0 +1,53 @@
+# The acceptance loop
+
+[Overview](../README.md) · [Run locally](quickstart.md) · [Measurements](../bench/RESULTS.md)
+
+## Who decides what
+
+The local Qwen4 endpoint serves all roles. Roles receive separate prompts. They share the task contract and relevant files, but no private reasoning trace. A second call to the same model can repeat its mistakes. Executable checks remain necessary.
+
+| Responsibility | Implementation | What crosses the boundary |
+|---|---|---|
+| Action selection | [C++ state machine](../src/loop.inc) | Required IDs, current specification and tree fingerprints, sealed receipts |
+| Generation | [C++ streaming client](../src/q4.cpp) | Fixed alias, allowed role, system and user message, effort |
+| Workspace | [Editing protocol](../src/workspace.mjs) | Explicitly writable files and read-only resources |
+| Working set | [C++ selector](../src/compact.cpp) and [assembler](../src/context.mjs) | Pinned text, costs, identifiers and retrieval priorities |
+| Persistence | [C++ journal](../src/ledger.cpp) and [host interface](../src/journal.mjs) | Committed state, outstanding effect intents and proof of settlement |
+| Evaluation | [Adapter](../src/adapters.mjs) and [isolated runner](../src/check.mjs) | Test inputs enter the sandbox. Expected results remain with the host. |
+
+The core has no task-name branches. A trusted adapter supplies the scope, acceptance criteria, verifier and audit. The controller checks that the current version and exactly the required criterion IDs appear in each receipt. It rejects missing, duplicated, stale and unsuccessful checks. A model cannot submit its own receipts through the edit protocol.
+
+## One task
+
+1. Read the initial request, file tree and tool syntax. If a synthetic follow-up exists, it arrives after the first response in both arms. A premature completion is discarded.
+2. In full mode a fresh planner proposes criteria, risks and a new test. The editing role can read, search, page through history, propose atomic replacements, request tests and offer a result. It cannot issue an arbitrary shell command.
+3. A changed tree invalidates the review and old checks. The host applies a group of edits only if every path and replacement is valid. In full mode every revision triggers local checks. A failure includes bounded diagnostics.
+4. After visible checks pass, a separate review gets the current files, the contract and check results. It can flag a concrete issue. The editor may repair it or present a reasoned counterexample for another review.
+5. The host freezes the proposed version. The scorer sees a frozen pair and evaluates independent hidden conditions. These results never feed back into the evaluated attempts. A rejected or stalled task remains visible.
+
+The live runner uses the service context window. There is no cumulative output-token or turn budget. Tool pages, finite context, process isolation, stall detection and a transport inactivity timeout still apply. The model can ask for more pages.
+
+## Recovery
+
+Before sending a request the host commits a waiting state. The answer is written atomically with the request fingerprint. A restart can replay a matching, fully received answer. If no answer arrived, the request is abandoned and may be regenerated. A mismatch fails closed.
+
+A local journal uses SQLite WAL, checksums and a compare-and-swap head. A stale writer cannot append to the current revision. The state JSON file is a convenient mirror. A damaged mirror can be rebuilt from the journal. Nothing in that design protects against a malicious operator with write access to the entire machine.
+
+For a real effect, persist the intent before acting. Reconcile against an independent observation before retrying an ambiguous action. An unresolved intent alone cannot prove success or guarantee exactly-once delivery. See the [failure injection tests](../tests/store.mjs) and [Android example](android.md).
+
+## Context and liveness
+
+The request, latest clarification, current progress and open obligations stay pinned. UTF-8 bytes give a conservative first estimate on the tested tokenizer. Near the window boundary the runner asks the actual tokenizer for counts, reserves room for a response, selects relevant items and checks the packed prompt again. The journal retains omitted items. A caller can search for matching lines or request a page by event ID and offset. A summary cannot clear a pending check.
+
+If unchanged actions repeat, the full loop asks for a different hypothesis. Repeated reversals or no new evidence after a strategy change can end a task as stalled. During streaming, the client can abandon a long exactly periodic reasoning suffix. It uses in-memory fragment fingerprints, without storing the reasoning text. A retry of that revision can use thinking off. A stall counts as a failure even if some tests passed. These detectors are heuristics and may miss non-identical loops.
+
+## Cache boundaries
+
+* Keep the request, contract, tool instructions, plan and file order stable. Mutable progress follows the evidence. A server may reuse matching KV prefixes. Its eviction and allocation policy is external to the harness.
+* [Token counts](../src/cache.mjs) use a bounded, per-run memory cache tied to the deployment pin, model, contract and content. Identical concurrent counts share a pending operation. Failed counts are evicted. No prompts persist in this cache.
+* A successful execution of the unchanged original tree on an identical proposed regression input may be reused while editing. The frozen audit executes the regression again on both versions.
+* Model generations do not enter an answer cache. The only replay is recovery of a previously received response at its exact journal position. Fresh tests, a separate review and a terminal audit remain distinct.
+
+## Extend the harness
+
+Start with [the JSON adapter](../examples/manifest.mjs). Define a deterministic specification identifier, a set of initial files, readable resources and two disjoint lists of required checks. Keep verification and any effectful tools under trusted host control. Never embed credentials in a manifest. The model only sees data exposed by the adapter. The supplied interface supports synthetic, scoped projects. Adapting a real workspace requires a separate isolation and permission design.

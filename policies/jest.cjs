@@ -1,0 +1,1 @@
+const root=process.env.NODE_PATH;const preset=require("react-native/jest-preset");module.exports={...preset,rootDir:__dirname,cacheDirectory:__dirname+"/tmp/jest",moduleDirectories:[root,"node_modules"],transform:{"^.+\\.[jt]sx?$":[root+"/babel-jest",{presets:[root+"/@react-native/babel-preset"],babelrc:false,configFile:false}]},haste:{...preset.haste},watchman:false};
