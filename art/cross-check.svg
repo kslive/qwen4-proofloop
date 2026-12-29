@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="heading">
+<title id="heading">Independent predictions agreed with both editor solutions. One faulty control escaped.</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#10172e" opacity=".23"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="500" fill="#ffeed5"/>
+<rect x="0" y="0" width="1200" height="121" fill="#064cb9"/>
+<text x="44" y="40" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">09 / CAIRN   +   POST-STUDY REPLAY</text>
+<text x="44" y="93" font-size="47" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">One forecast, two solutions</text>
+<text x="1150" y="40" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">CANDIDATE ORDER</text>
+<text x="1150" y="91" font-size="36" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">A + B   /   B + A</text>
+<rect x="0" y="121" width="675" height="293" fill="#10172e"/>
+<text x="44" y="171" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">ACTUAL QWEN4 OUTPUTS</text>
+<text x="626" y="171" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">MATCHES</text>
+<text x="44" y="234" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">A    Review only</text>
+<text x="565" y="236" font-size="33" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">3/3</text>
+<circle cx="607" cy="226" r="18" fill="#064cb9"/>
+<path d="M598 225L604 232" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M603 232L616 219" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M44 260L627 260" fill="none" stroke="#394762" stroke-width="1"/>
+<text x="44" y="304" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">B    Independent prediction</text>
+<text x="565" y="306" font-size="33" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">3/3</text>
+<circle cx="607" cy="296" r="18" fill="#064cb9"/>
+<path d="M598 295L604 302" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M603 302L616 289" fill="none" stroke="#ffeed5" stroke-width="4"/>
+<path d="M44 330L627 330" fill="none" stroke="#394762" stroke-width="1"/>
+<text x="44" y="381" font-size="23" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#ffeed5">Different files. The same observed behavior.</text>
+<text x="719" y="171" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">SEEDED FAULTS AFTER OPEN CHECKS</text>
+<text x="718" y="242" font-size="62" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#10172e" letter-spacing="-1.6">5/6</text>
+<text x="1154" y="236" font-size="26" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#10172e">faults exposed</text>
+<rect x="720" y="275" width="65" height="41" fill="#064cb9"/>
+<text x="752" y="305" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#ffeed5">×</text>
+<rect x="792" y="275" width="65" height="41" fill="#064cb9"/>
+<text x="824" y="305" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#ffeed5">×</text>
+<rect x="864" y="275" width="65" height="41" fill="#064cb9"/>
+<text x="896" y="305" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#ffeed5">×</text>
+<rect x="936" y="275" width="65" height="41" fill="#064cb9"/>
+<text x="968" y="305" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#ffeed5">×</text>
+<rect x="1008" y="275" width="65" height="41" fill="#064cb9"/>
+<text x="1040" y="305" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#ffeed5">×</text>
+<rect x="1080" y="275" width="65" height="41" fill="#fc481b"/>
+<text x="1112" y="305" font-size="24" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="middle" fill="#10172e">=</text>
+<text x="719" y="381" font-size="23" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#10172e">1 still matched every prediction.</text>
+<rect x="0" y="414" width="1200" height="86" fill="#064cb9"/>
+<text x="44" y="465" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#ffeed5" letter-spacing="1">RESULT  /  TIE</text>
+<text x="1153" y="466" font-size="22" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="end" fill="#ffeed5">No automatic selection. Final checks still required.</text>
+<path d="M16 24L32 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 16L24 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M16 476L32 476" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M24 468L24 484" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 24L1184 24" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 16L1176 32" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1168 476L1184 476" fill="none" stroke="#10172e" stroke-width="1"/>
+<path d="M1176 468L1176 484" fill="none" stroke="#10172e" stroke-width="1"/>
+</svg>

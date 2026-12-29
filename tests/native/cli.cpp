@@ -181,6 +181,49 @@ void exercise(test::Suite& s){
         s.check(!present(dir/"assured"/"delivery")&&!present(dir/"standard"/"delivery"),"measurement-only");
     }
     {
+        const vector<string> settings={"high-greedy","high-sampled","xhigh-greedy","xhigh-sampled"};
+        const vector<Json> sequence={test::plan,test::solve,test::pass,cover};
+        std::atomic_int calls=0;
+        Server server([&](const string& path,const Json& q)->Reply{
+            if(path=="/v1/models")return {identity};
+            if(path=="/tokenize")return {R"({"tokens":[1,2,3]})"};
+            require(path=="/v1/chat/completions"&&q.dump().find("protected-first")==string::npos,"no-audit-leak");
+            const auto n=size_t(calls++);
+            const auto& setting=settings.at(n/sequence.size());
+            require(text(q,"reasoning_effort")==string(setting.starts_with("xhigh-")?"xhigh":"high"),"selected-grid-effort");
+            require(setting.ends_with("-sampled")?num(q,"top_k")==20&&q.at("temperature")==Json(1.0):
+                    num(q,"temperature")==0&&!has(q,"top_k"),"selected-grid-recipe");
+            return {answer(sequence.at(n%sequence.size()))};
+        });
+        auto dir=s.dir/"runs"/"settings"/"trees";
+        vector<string> args={"generation-study","bundle","settings","unknown",server.route,deployment};
+        cli(args,2);
+        args[3]=settings.front();
+        auto extra=args;extra.push_back("--sampling=qwen");cli(extra,2);
+        extra.back()="--team";cli(extra,2);
+        extra.back()="--effort=xhigh";cli(extra,2);
+        for(const auto& setting:settings){
+            args[3]=setting;
+            auto run=cli(args);
+            s.check(text(run.back(),"stage")=="frozen"&&text(run.back(),"variant")==setting,"grid-wrote-arm");
+            auto t=read_json(dir/setting/"state.json");
+            s.check(flag(t,"qwenSampling")==setting.ends_with("-sampled")&&
+                    text(t,"effort")==string(setting.starts_with("xhigh-")?"xhigh":"high"),"grid-identity");
+            if(setting!=settings.back())cli({"generation-score","bundle","settings"},2);
+            s.check(!present(dir/settings.front()/"verdict.json"),"no-early-scoring");
+        }
+        cli({"relation-score","bundle","settings"},2);
+        auto state=cli({"progress","bundle","settings"});
+        s.check(state.size()==4,"all-grid-arms-visible");
+        cli(args);  // Reopen the last frozen state without another inference.
+        server.finish();
+        auto results=cli({"generation-score","bundle","settings"});
+        s.check(results.size()==4&&calls==16,"grid-inference-count");
+        for(size_t i=0;i<results.size();++i)
+            s.check(text(results.at(i),"variant")==settings[i]&&flag(results.at(i),"accepted")&&
+                flag(results.at(i),"assurance")&&!present(dir/settings[i]/"delivery"),"grid-no-delivery");
+    }
+    {
         vector<Json> tape={test::plan,test::solve,test::pass,cover,test::plan,test::solve,test::pass,cover};
         std::atomic_int calls=0;
         Server server([&](const string& path,const Json& q)->Reply{

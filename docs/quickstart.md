@@ -68,7 +68,7 @@ build/bin/proofloop progress examples/buoys verified
 
 ### Keep the model fixed and vary generation
 
-The standalone `work`, `solve` and `brief` commands accept two optional flags at the end of the command. Use a fresh run name for each comparison. The defaults are `--effort=high --sampling=greedy`. Explicit options apply to the coordinator and every delegated call. Resume a run with the original options.
+The standalone `work`, `solve` and `brief` commands accept two optional flags at the end of the command. Use a fresh run name for each comparison. The defaults are `--effort=high --sampling=greedy`. Delegates inherit the coordinator's settings. When a reply stops early, a format recovery request can temporarily turn thinking off. The request log records the effective effort for that call. Resume a run with the original options.
 
 ```sh
 build/bin/proofloop work examples/buoys sampled 8080 "$PIN" --assure --sampling=qwen
@@ -82,6 +82,21 @@ build/bin/proofloop work examples/buoys deeper 8080 "$PIN" --assure --sampling=q
 | Qwen with effort off | 0.7 | 0.8 | 20 | 0 | 1.5 | 1 |
 
 Confirm the effective settings on your server before attributing a change to sampling or effort. These values describe the request. A backend can ignore unsupported options. The locked comparisons below reject these flags to protect the original controls. See the [experiment design](research.md#what-could-close-the-gap-to-a-stronger-agent).
+
+### Compare generation settings on the same project
+
+Use a separate run name for this four-way comparison. All four settings use the same local Qwen4 endpoint, a single coordinator, the same project and the same independent verification loop. The trial fixes the deployment on its first call and refuses manual overrides. For a multi-project study, rotate the order across projects and finish every run before scoring.
+
+```sh
+for setting in high-greedy high-sampled xhigh-sampled xhigh-greedy
+do
+  build/bin/proofloop generation-study examples/buoys experiment "$setting" 8080 "$PIN" || break
+done
+build/bin/proofloop progress examples/buoys experiment
+build/bin/proofloop generation-score examples/buoys experiment
+```
+
+A sampled arm uses the Qwen recipe above. Compare greedy against sampled at each effort, then compare high against xhigh within each recipe. The score command checks all four frozen states first. It writes verdicts separately from the work and does not export a delivery. Reuse an interrupted trial by repeating the exact command. To measure variability, start a new trial under a fresh name and retain all failures.
 
 ## Compare two policies
 

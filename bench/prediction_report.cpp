@@ -1,6 +1,56 @@
 #include "report.hpp"
 namespace report {
 namespace {
+string cross_plot(const Json& actual,const Json& calibration){
+    const auto& cases=actual.at("rows");
+    const auto& pair=one(cases,"task","cairn");
+    const auto& missed=one(cases,"task","marquee");
+    const auto& controls=pair.at("controls");
+    const auto& comparison=pair.at("comparison");
+    i64 faults=integer(controls,"passedOpen"),detected=integer(controls,"faultIndicated");
+    const i64 samples=integer(pair,"probes");
+    require(text(actual,"format")=="proofloop/post-study-cross-check-1"&&boolean(actual,"diagnostic")&&
+        cases.size()==2&&!boolean(missed,"usable")&&text(missed,"reason")=="no-prediction"&&
+        boolean(pair,"usable")&&boolean(pair,"distinct")&&boolean(pair,"repeated")&&
+        integer(pair,"candidates")==2&&integer(pair,"matchesReference")==2&&integer(pair,"validDisputes")==0&&
+        text(comparison,"action")=="tie"&&integer(comparison,"same")==samples&&integer(pair,"correctPredictions")==samples&&
+        integer(calibration,"prompts")==samples&&integer(calibration,"defects")==integer(controls,"total")&&
+        integer(calibration,"passedOpen")==faults&&integer(calibration,"distinguished")==detected&&
+        integer(controls,"indistinguishable")==faults-detected&&faults>detected&&faults<=10&&detected>0&&
+        !integer(controls,"wrongSide")&&!integer(controls,"split")&&!integer(controls,"premiseConflict")&&
+        !integer(comparison,"commonConflict")&&!integer(comparison,"leftOnly")&&
+        !integer(comparison,"rightOnly")&&!integer(comparison,"neither"),"inconsistent-cross-check");
+    Plate p(500,"Independent predictions agreed with both editor solutions. One faulty control escaped.",paper,ink);
+    p.box(0,0,1200,121,blue);
+    p.cap(44,40,"09 / CAIRN   +   POST-STUDY REPLAY",ice);
+    p.label(44,93,47,"One forecast, two solutions",paper);
+    p.cap(1150,40,"CANDIDATE ORDER",ice,"end");
+    p.label(1150,91,36,"A + B   /   B + A",paper,700,"end");
+    p.box(0,121,675,293,ink);
+    p.cap(44,171,"ACTUAL QWEN4 OUTPUTS",ice);
+    p.cap(626,171,"MATCHES",ice,"end");
+    for(int i=0;i<2;++i){
+        int y=226+70*i;
+        p.label(44,y+8,26,i?"B    Independent prediction":"A    Review only",paper);
+        p.label(565,y+10,33,ratio(samples,samples),paper,700,"end");
+        p.check(607,y,true);
+        p.line(44,y+34,627,y+34,"#394762",1);
+    }
+    p.label(44,381,23,"Different files. The same observed behavior.",paper,400);
+    p.cap(719,171,"SEEDED FAULTS AFTER OPEN CHECKS",blue);
+    p.label(718,242,62,ratio(detected,faults),ink);
+    p.label(1154,236,26,"faults exposed",ink,700,"end");
+    int step=432/int(faults);
+    for(int i=0;i<int(faults);++i){
+        p.box(720+step*i,275,step-7,41,i<detected?blue:red);
+        p.label(720+step*i+(step-7)/2,305,24,i<detected?"×":"=",i<detected?paper:ink,700,"middle");
+    }
+    p.label(719,381,23,number(faults-detected)+" still matched every prediction.",ink,400);
+    p.box(0,414,1200,86,blue);
+    p.cap(44,465,"RESULT  /  TIE",paper);
+    p.label(1153,466,22,"No automatic selection. Final checks still required.",paper,400,"end");
+    return p.finish();
+}
 string forecast_step(const Json& r){
     if(text(r,"arm")=="review")return "Off";
     if(!num(r,"forecastCalls"))return "No call";
@@ -176,6 +226,19 @@ For new files, use [public inputs](../docs/projects.md#predict-an-answer-before-
             "There was no gain in tasks delivered in this block. [Audit counters](probe-audit.json)\n\n"
             "To regenerate the calibration with the optional toolchains, use `build/questions --write new-cases "+
             std::to_string(integer(audit,"seed"))+" --programs`. The command regenerates the tasks. Model replies can vary.\n\n";
+        auto cross=read_json("bench/cross-check.json");
+        save("art/cross-check.svg",cross_plot(cross,editor));
+        report+=R"md(## One forecast on different solutions
+
+![Cairn replay with both real implementations and the faulty controls](../art/cross-check.svg)
+
+This diagnostic reuses the original blind forecast. We ran its inputs against both frozen editor programs in both orders. The programs were different and both matched every prediction. Marquee produced no usable forecast, so the comparison covered one of the two projects.
+
+The second panel counts synthetic controls that survived the open checks. A comparison can identify a discrepancy only where the inputs exercise one. A tie cannot certify a program. No model call or score was changed by this analysis.
+
+Run `build/cross-check --measure new-cases blind` after scoring both arms of `blind-cairn` and `blind-marquee` with the same build. The tool validates the frozen files and original forecast, repeats the observations, then opens the controls. [Counters](cross-check.json) · [Comparison](questions/contrast.hpp) · [Replay](questions/cross.cpp)
+
+)md";
         page.insert(page.find("## Repeat a comparison"),report);
     }
     save("bench/PREDICTION.md",page);

@@ -28,6 +28,10 @@ constexpr string_view help=R"(Proofloop · synthetic local trials
   proofloop evaluate <directory> <trial>
   proofloop review-study <directory> <trial> <reason|verify> <port|socket> <deployment-sha256>
   proofloop review-score <directory> <trial>
+  proofloop relation-study <directory> <trial> <assured|relations> <port|socket> <deployment-sha256>
+  proofloop relation-score <directory> <trial>
+  proofloop generation-study <directory> <trial> <high-greedy|high-sampled|xhigh-greedy|xhigh-sampled> <port|socket> <deployment-sha256>
+  proofloop generation-score <directory> <trial>
 
 Run from the repository root. Every live trial uses a single local qwen4-local endpoint.
 Append --assure to work, solve or brief for an independent evidence check on every output.
@@ -137,14 +141,15 @@ int run(const Environment& env,vector<string> a){
     const bool study=cmd=="study"||cmd=="evaluate";
     const bool tools=cmd=="review-study"||cmd=="review-score";
     const bool comparisons=cmd=="relation-study"||cmd=="relation-score";
-    const bool paired=cmd=="relation-study"||cmd=="run"||cmd=="profile"||cmd=="profile-work"||cmd=="study"||cmd=="review-study";
-    const bool score=cmd=="relation-score"||cmd=="score"||cmd=="compare"||cmd=="compare-work"||cmd=="evaluate"||cmd=="review-score";
+    const bool generation=cmd=="generation-study"||cmd=="generation-score";
+    const bool paired=cmd=="generation-study"||cmd=="relation-study"||cmd=="run"||cmd=="profile"||cmd=="profile-work"||cmd=="study"||cmd=="review-study";
+    const bool score=cmd=="generation-score"||cmd=="relation-score"||cmd=="score"||cmd=="compare"||cmd=="compare-work"||cmd=="evaluate"||cmd=="review-score";
     const bool solve=cmd=="solve"||cmd=="work"||cmd=="brief";
     const bool check=cmd=="status"||cmd=="progress"||cmd=="brief-status";
     const bool confirm=cmd=="verify-brief";
     const bool brief=cmd=="brief"||cmd=="brief-status"||confirm;
     const bool external=cmd=="profile-work"||cmd=="compare-work";
-    const bool project=brief||cmd=="work"||cmd=="progress"||study||external||tools||comparisons;
+    const bool project=brief||cmd=="work"||cmd=="progress"||study||external||tools||comparisons||generation;
     require((solve&&a.size()>=5&&a.size()<=7)||(paired&&(a.size()==6||(study&&a.size()==7)))||((score||check)&&a.size()==3)||
             (confirm&&a.size()==4),"invalid-arguments");
     auto p=project?load_project(env,a[1],brief):example(env,a[1]);
@@ -159,7 +164,9 @@ int run(const Environment& env,vector<string> a){
     if(study)arms={"standard","assured"};
     if(tools)arms={"reason","verify"};
     if(comparisons)arms={"assured","relations"};
-    const string comparison=comparisons?"relation-pair":tools?"review-pair":study?"assurance-pair":variant?"prediction-pair":"baseline-pair";
+    const vector<string> settings={"high-greedy","high-sampled","xhigh-greedy","xhigh-sampled"};
+    if(generation)arms=settings;
+    const string comparison=generation?"generation-grid":comparisons?"relation-pair":tools?"review-pair":study?"assurance-pair":variant?"prediction-pair":"baseline-pair";
     if(solve||paired){
 #ifndef __APPLE__
         require(!p.code(),"source-target-requires-macos-sandbox");
@@ -172,7 +179,7 @@ int run(const Environment& env,vector<string> a){
         require(!paired||std::find(arms.begin(),arms.end(),a[3])!=arms.end(),"incorrect-mode");
         identity["deployment"]=deployment;identity["mode"]=paired?comparison:(team?"team":"solo");
         identity["team"]=team;
-        identity["parallelism"]=limit;identity["assurance"]=evidence;
+        identity["parallelism"]=limit;identity["assurance"]=evidence||generation;
         if(relate)identity["relations"]=true;
         if(effort&&*effort!="high")identity["effort"]=*effort;
         if(sampling&&*sampling=="qwen")identity["sampling"]="qwen";
@@ -187,8 +194,11 @@ int run(const Environment& env,vector<string> a){
         identity=previous;
     }
     auto mode=text(identity,"mode");
-    require(mode=="solo"||mode=="team"||mode=="baseline-pair"||mode=="prediction-pair"||mode=="assurance-pair"||mode=="review-pair"||mode=="relation-pair","bad-trial-mode");
-    const bool pair=mode.ends_with("-pair");
+    require(mode=="solo"||mode=="team"||mode=="baseline-pair"||mode=="prediction-pair"||mode=="assurance-pair"||mode=="review-pair"||mode=="relation-pair"||mode=="generation-grid","bad-trial-mode");
+    const bool pair=mode.ends_with("-pair")||mode=="generation-grid";
+    if(mode=="generation-grid")
+        require(flag(identity,"assurance")&&!flag(identity,"team")&&!has(identity,"effort")&&
+                !has(identity,"sampling")&&!flag(identity,"relations"),"generation-settings-are-fixed");
     if((brief||solve)&&pair)throw Error("standalone-trial-required");
     Options opts;
     if(has(identity,"effort"))opts.effort=text(identity,"effort");
@@ -207,11 +217,17 @@ int run(const Environment& env,vector<string> a){
         if(study)o.assure=arm=="assured";
         if(comparisons){o.assure=true;o.relations=arm=="relations";}
         if(tools){o.assure=true;o.review_tools=arm=="verify";}
+        if(generation){
+            require(std::find(settings.begin(),settings.end(),arm)!=settings.end(),"unknown-generation-setting");
+            o.effort=arm.starts_with("xhigh-")?"xhigh":"high";
+            o.qwen_sampling=arm.ends_with("-sampled");
+        }
         return o;
     };
     if(check){
         if(brief)emit(brief_status(env,p,root/mode,opts));
         else if(pair){
+            if(mode=="generation-grid")arms=settings;
             if(mode=="prediction-pair")arms={"review","forecast"};
             if(mode=="assurance-pair")arms={"standard","assured"};
             if(mode=="relation-pair")arms={"assured","relations"};

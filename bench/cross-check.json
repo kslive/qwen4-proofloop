@@ -1,0 +1,41 @@
+{
+  "format": "proofloop/post-study-cross-check-1",
+  "diagnostic": true,
+  "rows": [
+    {
+      "task": "marquee",
+      "distinct": false,
+      "probes": 5,
+      "usable": false,
+      "reason": "no-prediction"
+    },
+    {
+      "task": "cairn",
+      "distinct": true,
+      "probes": 3,
+      "usable": true,
+      "candidates": 2,
+      "repeated": true,
+      "comparison": {
+        "action": "tie",
+        "same": 3,
+        "commonConflict": 0,
+        "leftOnly": 0,
+        "rightOnly": 0,
+        "neither": 0
+      },
+      "validDisputes": 0,
+      "matchesReference": 2,
+      "correctPredictions": 3,
+      "controls": {
+        "total": 7,
+        "passedOpen": 6,
+        "faultIndicated": 5,
+        "indistinguishable": 1,
+        "wrongSide": 0,
+        "split": 0,
+        "premiseConflict": 0
+      }
+    }
+  ]
+}

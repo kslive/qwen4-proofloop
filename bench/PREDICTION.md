@@ -52,6 +52,16 @@ In calibration, public probes separated **9 / 12** of the faulty controls that p
 
 To regenerate the calibration with the optional toolchains, use `build/questions --write new-cases 731138312 --programs`. The command regenerates the tasks. Model replies can vary.
 
+## One forecast on different solutions
+
+![Cairn replay with both real implementations and the faulty controls](../art/cross-check.svg)
+
+This diagnostic reuses the original blind forecast. We ran its inputs against both frozen editor programs in both orders. The programs were different and both matched every prediction. Marquee produced no usable forecast, so the comparison covered one of the two projects.
+
+The second panel counts synthetic controls that survived the open checks. A comparison can identify a discrepancy only where the inputs exercise one. A tie cannot certify a program. No model call or score was changed by this analysis.
+
+Run `build/cross-check --measure new-cases blind` after scoring both arms of `blind-cairn` and `blind-marquee` with the same build. The tool validates the frozen files and original forecast, repeats the observations, then opens the controls. [Counters](cross-check.json) · [Comparison](questions/contrast.hpp) · [Replay](questions/cross.cpp)
+
 ## Repeat a comparison
 
 Build with the [quickstart](../docs/quickstart.md). These development runs used earlier builds and the original task language. The public fixtures now use English. The commands exercise the current loop.
