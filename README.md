@@ -4,7 +4,7 @@
 
 **A C++20 coding harness for local Qwen4 35B A3B.** Give it a project and a way to check the result. It edits files, runs tests, reviews its changes and saves a journal so an interrupted run can resume.
 
-[Run the demo](#run-it) · [Results](#results) · [Other harnesses](bench/COMPARISONS.md#public-harness-results) · [Bring a project](#projects) · [Architecture](docs/design.md) · [MIT](LICENSE)
+[Run the demo](#run-it) · [Coding results](#results) · [100 autonomy trials](#how-often-can-qwen4-finish-on-its-own) · [Other harnesses](bench/COMPARISONS.md#public-harness-results) · [Bring a project](#projects) · [Architecture](docs/design.md) · [MIT](LICENSE)
 
 ## Results
 
@@ -18,13 +18,13 @@ The first edit passed 303/352 hidden checks with Proofloop and 211/352 with the 
 
 ![Both delivered 9 of 12. Proofloop passed 328 of 352 final checks in a median 7:23. Control passed 284 in 4:00.](art/matched.svg)
 
-All 44 extra checks came from two projects. Proofloop gained **Panorama** in JavaScript and lost **Lantern** in React Native to a faulty test expectation. Swift and Kotlin tied on delivery. The original protocol predates the C++ port.
+All 44 extra checks came from two projects. Proofloop gained **Panorama** in JavaScript and lost **Lantern** in React Native to a faulty test expectation. Swift and Kotlin tied on delivery. Proofloop was faster on 3/12 projects. This study predates the C++ port.
 
 [Breakdown by language](bench/COMPARISONS.md) · [Project outcomes](bench/RESULTS.md) · [Timing](bench/TIMING.md) · [Protocol](docs/method.md)
 
 ### How often can Qwen4 finish on its own?
 
-**76 attempts in 6 separate studies.** We tested the same local Qwen4 35B A3B on synthetic coding and data tasks. These results apply to the research builds tested. The controller shipped here differs from some of those builds.
+**100 attempts in 8 separate studies.** We tested the same local Qwen4 35B A3B on synthetic coding and data tasks. These results apply to the research builds tested. The controller shipped here differs from some of those builds.
 
 Each arrow compares two settings on the same tasks. Some projects recur, and each study has its own acceptance rules.
 
@@ -36,6 +36,11 @@ Each arrow compares two settings on the same tasks. Some projects recur, and eac
 | Test design | 6/6 → 4/6 | Switching from supplied tests to model-written tests yielded two fewer correct candidates. |
 | Related inputs | 3/4 → 1/4 | Requiring paired predictions cost two deliveries. |
 | Review | 4/4 → 4/4 | Giving the reviewer tools left delivery unchanged. |
+| SQL feedback | 1/4 → 3/4 | All four pairs produced identical files. Only one of the two gains involved SQL. [Details](bench/AUTONOMY.md#did-feedback-fix-the-sql) |
+| Greedy decoding | 3/4 → 2/4 | High to xhigh effort, with temperature zero. |
+| Sampling enabled | 3/4 → 3/4 | High to xhigh effort with sampling. [Four settings by project](bench/AUTONOMY.md#generation-settings) |
+
+**Which setting would we try first?** High effort at temperature zero passed 64/64 checks, delivered 3/4 projects and had a median active time of 13m 35s. At the same temperature, xhigh delivered 2/4 with a median of 38m 12s. All four settings solved both coding projects. Only the data tasks changed outcome. [Results for each project](bench/AUTONOMY.md#attempts-by-project) · [One retry, estimated from saved runs](bench/AUTONOMY.md#what-would-one-retry-cost)
 
 **A passing test can hide a regression.** In eight attempts, six versions passed all independent checks when local tests first turned green. At first review approval, seven passed. At delivery, all eight passed. On Carousel, the reviewer approved a change that broke two of three cases.
 

@@ -182,6 +182,27 @@ void Report::comparisons(const Json& baseline,const Json& trials){
     require(num(one(right,"id","panorama"),"pass")-num(one(left,"id","panorama"),"pass")==36
         &&num(one(right,"id","harbor"),"pass")-num(one(left,"id","harbor"),"pass")==8,"wrong-check-gains");
     save("art/matched.svg",race(a,b));
+    int firstBetter=0,firstWorse=0,finalBetter=0,finalWorse=0,faster=0,slower=0,gained=0,lost=0;
+    i64 overrun=0;
+    double low=100,high=-100;
+    for(const auto& x:left){
+        auto key=text(x,"id");
+        auto& y=one(right,"id",key);
+        auto init=num(y.at("first"),"pass")-num(x.at("first"),"pass");
+        auto last=num(y,"pass")-num(x,"pass");
+        firstBetter+=init>0; firstWorse+=init<0;
+        finalBetter+=last>0; finalWorse+=last<0;
+        faster+=num(y,"ms")<num(x,"ms");
+        slower+=num(y,"ms")>num(x,"ms");
+        gained+=flag(y,"accepted")&&!flag(x,"accepted");
+        lost+=!flag(y,"accepted")&&flag(x,"accepted");
+        double points=100.0*(b.passed-a.passed-last)/(a.checks-num(x,"total"));
+        low=std::min(low,points); high=std::max(high,points);
+        if(key=="atlas"||key=="lantern")overrun+=num(y,"ms")-num(x,"ms");
+    }
+    const auto extra=sum(right,"ms")-sum(left,"ms");
+    require(firstBetter==5&&firstWorse==1&&finalBetter==2&&finalWorse==0&&faster==3&&
+            extra>0&&overrun>0&&overrun<extra&&slower==9&&gained==1&&lost==1,"wrong-project-contrast");
     string doc="# What does the harness change?\n\n"
         "[Home](../README.md) · [Local protocol](../docs/method.md) · [Autonomy](AUTONOMY.md) · [Public results](#public-harness-results)\n\n"
         "## Matched local projects\n\n"
@@ -198,10 +219,20 @@ void Report::comparisons(const Json& baseline,const Json& trials){
     doc+=a.summary("All","Control")+b.summary("All","Proofloop")+
         "\nTime is minutes and seconds per project, including failed attempts. It covers recorded model calls and local checks. "
         "The independent audit ran later. Checking each revision retrospectively kept hidden results away from the solver.\n\n"
+        "### How many projects improved?\n\n"
+        "Count each project once. Better and worse describe Proofloop relative to the control. A tie includes joint failures.\n\n"
+        "| Outcome | Better | Tied | Worse |\n|---|---:|---:|---:|\n"+
+        table({"First edit checks",number(firstBetter),number(a.tasks-firstBetter-firstWorse),number(firstWorse)})+
+        table({"Final checks",number(finalBetter),number(a.tasks-finalBetter-finalWorse),number(finalWorse)})+
+        table({"Full delivery",number(gained),number(a.tasks-gained-lost),number(lost)})+
+        table({"Active time",number(faster),number(a.tasks-faster-slower),number(slower)})+
+        "\nAcross 12 projects the full loop used an additional "+clock_mmss(extra)+" of active time in minutes and seconds. "
+        "Atlas and Lantern accounted for "+percentage(overrun,extra)+" of that difference. Both failed delivery.\n\n"
         "### Where did the gains come from?\n\n"
         "The difference in final checks was **"+number(b.passed-a.passed)+" out of "+number(a.checks)+"**. "
         "Panorama accounted for 36 extra checks and Harbor for eight. All other projects tied on the final check count. "
-        "Checks within a project are correlated, so treating them as independent tasks would exaggerate precision.\n\n"
+        "Leaving out one project at a time moves the gap between "+fixed(low,1)+" and "+fixed(high,1)+" percentage points. "
+        "That range measures sensitivity to the project mix. Checks within a project are correlated.\n\n"
         "| Project | Control | Proofloop | Why it mattered |\n|---|---|---|---|\n";
     for(auto& [key,reason]:vector<std::pair<string,string>>{
         {"panorama","Only Proofloop delivered this JavaScript project."},
@@ -228,7 +259,7 @@ void Report::comparisons(const Json& baseline,const Json& trials){
         fixed(double(b.median)/a.median)+"× as long at the median.\n\n"
         "![Both delivered 9 of 12. Proofloop passed 328 of 352 final checks in a median 7:23. Control passed 284 in 4:00.](art/matched.svg)\n\n"
         "All 44 extra checks came from two projects. Proofloop gained **Panorama** in JavaScript and lost **Lantern** in React Native to a faulty test expectation. "
-        "Swift and Kotlin tied on delivery. The original protocol predates the C++ port.\n\n"
+        "Swift and Kotlin tied on delivery. Proofloop was faster on "+ratio(faster,a.tasks)+" projects. This study predates the C++ port.\n\n"
         "[Breakdown by language](bench/COMPARISONS.md) · [Project outcomes](bench/RESULTS.md) · [Timing](bench/TIMING.md) · [Protocol](docs/method.md)\n\n";
     autonomy(trials);
     front+="### How does it compare with other harnesses?\n\n"

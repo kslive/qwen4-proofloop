@@ -23,9 +23,22 @@ The same local Qwen4 35B A3B model ran in two modes. Both could read files, edit
 
 Time is minutes and seconds per project, including failed attempts. It covers recorded model calls and local checks. The independent audit ran later. Checking each revision retrospectively kept hidden results away from the solver.
 
+### How many projects improved?
+
+Count each project once. Better and worse describe Proofloop relative to the control. A tie includes joint failures.
+
+| Outcome | Better | Tied | Worse |
+|---|---:|---:|---:|
+| First edit checks | 5 | 6 | 1 |
+| Final checks | 2 | 10 | 0 |
+| Full delivery | 1 | 10 | 1 |
+| Active time | 3 | 0 | 9 |
+
+Across 12 projects the full loop used an additional 63:33 of active time in minutes and seconds. Atlas and Lantern accounted for 68.1% of that difference. Both failed delivery.
+
 ### Where did the gains come from?
 
-The difference in final checks was **44 out of 352**. Panorama accounted for 36 extra checks and Harbor for eight. All other projects tied on the final check count. Checks within a project are correlated, so treating them as independent tasks would exaggerate precision.
+The difference in final checks was **44 out of 352**. Panorama accounted for 36 extra checks and Harbor for eight. All other projects tied on the final check count. Leaving out one project at a time moves the gap between 2.5 and 13.8 percentage points. That range measures sensitivity to the project mix. Checks within a project are correlated.
 
 | Project | Control | Proofloop | Why it mattered |
 |---|---|---|---|

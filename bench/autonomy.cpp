@@ -82,6 +82,174 @@ void verify_order(const TrialGroup& group,const Json& subset,const Json& design)
     }
     require(cursor==subset.size(),"missing-design-row");
 }
+void verify_sets(const Json& rows){
+    std::map<string,std::map<i64,std::pair<i64,i64>>> known;
+    for(const auto& r:rows){
+        auto& table=known[text(r,"task")];
+        auto index=integer(r,"fileSet");
+        auto key=std::make_pair(integer(r,"passed"),integer(r,"cases"));
+        require(index>0&&index<=i64(table.size()+1),"wrong-output-label");
+        require(table.emplace(index,key).second||table.at(index)==key,"equal-files-different-checks");
+    }
+    require(known.size()==4,"wrong-experimental-task-count");
+}
+string feedback(const Json& rows){
+    verify_sets(rows);
+    string queries=table({"Build","Queries","Rejected","SQL errors","Eligible","Next query","Valid next","Read-only next"})+
+                   "|---|---:|---:|---:|---:|---:|---:|---:|\n";
+    for(const string k:{"c16","c17"}){
+        auto sample=select_rows(rows,"setting",k);
+        Json counts=arr();
+        int exposed=0;
+        for(auto& r:sample){
+            auto& sql=r.at("sql");
+            i64 limit=integer(r,"calls");
+            for(const auto& key:{"queries","rejectedQueries","sqlDiagnostics","returned","eligible","nextQuery","validNext","readOnlyNext"}){
+                auto n=integer(sql,key);
+                require(n<=limit,"invalid-query-funnel");
+                limit=n;
+            }
+            require(integer(sql,"changed")<=integer(sql,"nextQuery")&&
+                    integer(sql,"identicalRejected")<=integer(sql,"nextQuery")-integer(sql,"changed"),"invalid-query-retry");
+            auto opportunities=integer(r,"feedbackOpportunities");
+            require(opportunities==(k=="c17"?integer(sql,"eligible"):0),"wrong-feedback-attribution");
+            exposed+=opportunities>0;
+            counts.push_back(sql);
+        }
+        require(exposed==(k=="c16"?0:2)&&sum(sample,"fileSet")==4&&sum(sample,"cases")==12&&sum(sample,"passed")==9,
+                "unexpected-sql-outcomes");
+        require(sum(sample,"complete")==i64(k=="c16"?1:3)&&sum(sample,"lost")==i64(k=="c16"?0:6),"unexpected-sql-deliveries");
+        require(num(one(sample,"task","signal").at("sql"),"queries")==0&&
+                num(one(sample,"task","keystone"),"passed")==0,"changed-feedback-projects");
+        vector<string> values{k};
+        for(auto key:{"queries","rejectedQueries","sqlDiagnostics","eligible","nextQuery","validNext","readOnlyNext"})
+            values.push_back(number(sum(counts,key)));
+        queries+=table(values);
+    }
+    return "\n## Did feedback fix the SQL?\n\n"
+           "**Every pair produced identical final files.** C16 delivered 1/4 and C17 delivered 3/4. Both passed 9/12 independent cases. "
+           "C16 stalled on Signal and Switchback even though their final files passed. Both builds delivered Corridor. "
+           "On Keystone, both passed local checks and review but failed all three independent cases.\n\n"+queries+
+           "\nEligible means the same role returned to the same files after a recognized SQL error and the recorded response could support a hint. "
+           "We applied this rule retrospectively to C16. Only C17 could show the hint. "
+           "Next query counts eligible events immediately followed by another query. Valid means the tool accepted it.\n\n"
+           "Of the two gains, only Switchback involved a chance to show feedback. Neither Signal attempt used SQL. "
+           "C17 also had six interrupted requests without saved answers. Counting those interruptions, its median elapsed time was longer. "
+           "The extra deliveries alone cannot establish that the hint caused an improvement.\n";
+}
+string generation_plate(const Json& rows){
+    verify_sets(rows);
+    Plate p(715,"Four Qwen4 client settings on the same coding and data tasks. Each cell shows independent cases passed.",paper,ink);
+    p.cap(52,54,"04   /   GENERATION STUDY",blue,"start",20);
+    p.chevrons(1088,56,3,red);
+    p.label(51,123,54,"Four ways to run Qwen4",ink,900);
+    p.label(52,170,26,"Each cell counts independent checks. Color and symbols show delivery.",ink,400);
+    const vector<string> projects{"parcel","quartz","pebble","mural"};
+    const vector<string> labels{"Parcel","Quartz","Pebble","Mural"};
+    const vector<string> stacks{"C++","DATA","SWIFT","DATA"};
+    for(int col=0;col<4;col++){
+        int x=421+202*col;
+        p.label(x,234,32,labels[col],blue,700,"middle");
+        p.cap(x,267,stacks[col],ink,"middle",18);
+    }
+    p.line(52,282,1148,282,ink);
+    for(int i=0;i<4;i++){
+        auto setting=cohorts.at(7).settings.at(i);
+        auto runs=select_rows(rows,"setting",setting);
+        require(runs.size()==4&&sum(runs,"cases")==64,"missing-generation-checks");
+        int y=305+77*i;
+        p.label(52,y+40,28,setting,ink,700);
+        for(int j=0;j<4;j++){
+            auto& r=one(runs,"task",projects[j]);
+            auto n=integer(r,"passed"),total=integer(r,"cases");
+            require(total==(j%2?3:29),"wrong-generation-case-count");
+            bool ok=boolean(r,"complete");
+            int x=324+202*j;
+            p.box(x,y,194,61,ok?blue:n==total?ice:red);
+            p.label(x+27,y+42,30,ok?"+":n==total?"=":"×",ok?paper:ink,900,"middle");
+            p.label(x+113,y+42,30,ratio(n,total),ok?paper:ink,700,"middle",true);
+        }
+    }
+    p.box(0,630,1200,85,ink);
+    int index=0;
+    for(auto& [label,color]:vector<std::pair<string,string>>{{"+   Delivered",blue},{"=   Cases only",ice},{"×   Incomplete",red}}){
+        int x=52+380*index++;
+        p.box(x,659,26,26,color);
+        p.label(x+45,682,26,label,paper,700);
+    }
+    return p.finish();
+}
+string generation_detail(const Json& rows){
+    string doc="\n## Generation settings\n\n"
+        "![Independent checks and final decisions by project and client settings](../art/settings.svg)\n\n"
+        "Parcel is C++ and Pebble is Swift. Quartz and Mural are structured data tasks. Each project used all four settings once. "
+        "Launch order varied by project. To isolate one change, compare sampling at a fixed effort or effort at a fixed sampling policy. "
+        "One run per cell cannot estimate sampling variance.\n\n"
+        "The greedy policy requested temperature 0 and top-p 1. Sampling with thinking on requested temperature 1, top-p 0.95 and no presence penalty. "
+        "With thinking off it requested temperature 0.7, top-p 0.8 and presence penalty 1.5. Both sampling configurations requested top-k 20, min-p 0 and repeat penalty 1. "
+        "The counts below refer to individual calls. An attempt can include calls with different requested effort.\n\n"
+        "| Setting | Off | Low | High | Xhigh | Total calls |\n|---|---:|---:|---:|---:|---:|\n";
+    for(auto& setting:cohorts.at(7).settings){
+        auto runs=select_rows(rows,"setting",setting);
+        vector<string> cells{setting};
+        i64 total=0;
+        for(auto effort:{"off","low","high","xhigh"}){
+            i64 n=0;
+            for(auto& r:runs)n+=num(r.at("requested"),effort,0);
+            cells.push_back(number(n));
+            total+=n;
+        }
+        require(total==sum(runs,"calls"),"unbalanced-effort-counts");
+        cells.push_back(number(total));
+        doc+=table(cells);
+    }
+    // Evaluate the previously defined one-retry rule with no access to the
+    // independent verdict when choosing whether to request another attempt.
+    const auto cold=select_rows(rows,"setting","high-sampled");
+    const auto warm=select_rows(rows,"setting","xhigh-sampled");
+    const auto greedy=select_rows(rows,"setting","high-greedy");
+    const auto& g=one(greedy,"task","mural");
+    const auto& w=one(warm,"task","mural");
+    require(num(g,"fileSet")==num(w,"fileSet")&&boolean(g,"claimed")&&!boolean(g,"complete")&&
+            boolean(g,"stalled")&&boolean(w,"complete"),"mural-delivery-changed");
+    require(sum(greedy,"complete")==3&&sum(greedy,"passed")==64&&sum(cold,"complete")==3&&
+            sum(warm,"complete")==3,"generation-headline-changed");
+    i64 complete=0,active=0,retries=0;
+    for(const auto& r:cold){
+        active+=integer(r,"activeMs");
+        if(boolean(r,"claimed"))complete+=boolean(r,"complete");
+        else{
+            const auto& next=one(warm,"task",text(r,"task"));
+            require(text(next,"task")=="mural","changed-retry-trigger");
+            ++retries;
+            active+=integer(next,"activeMs");
+            complete+=boolean(next,"complete");
+        }
+    }
+    require(retries==1&&complete==4,"incomplete-retry-replay");
+    doc+="\n**The same files can receive different decisions.** On Mural, high-greedy and xhigh-sampled produced identical final files. "
+         "The former claimed completion but stalled during coverage verification. The latter delivered. "
+         "The reverse risk appeared on Quartz, where xhigh-greedy passed review with just one of three independent checks.\n\n"
+         "### What would one retry cost?\n\n"
+         "A separate calculation starts with high-sampled and charges for a fresh xhigh-sampled attempt only when there was no submission. "
+         "This rule would retry Mural once. Combining the recorded attempts yields "+ratio(complete,cold.size())+
+         " in "+duration(active)+". Always using xhigh-sampled delivered "+ratio(sum(warm,"complete"),warm.size())+" in "+duration(sum(warm,"activeMs"))+
+         ". Times are totals for four projects. The choice of this pairing followed inspection of the outcomes. "
+         "These are reused attempts. A live evaluation on new projects is still needed. The rule would miss a stalled claim such as high-greedy on Mural.\n";
+    return doc;
+}
+string details_by_task(const Json& all){
+    string s="\n## Attempts by project\n\n"
+        "File set numbers group identical final contents within each project and study. They restart at one for every project. "
+        "The build label describes the client at evaluation time. Active and elapsed times are defined above.\n\n"
+        "| Project | Build | Setting | File set | Delivered | Cases | Calls | Lost | Active | Elapsed |\n"
+        "|---|---|---|---:|---|---:|---:|---:|---:|---:|\n";
+    for(const auto& r:all)if(text(r,"group")=="guidance"||text(r,"group")=="generation")
+        s+=table({text(r,"task"),text(r,"build"),text(r,"setting"),number(integer(r,"fileSet")),
+             boolean(r,"complete")?"Yes":"No",ratio(integer(r,"passed"),integer(r,"cases")),number(integer(r,"calls")),
+             number(integer(r,"lost")),duration(integer(r,"activeMs")),duration(integer(r,"elapsedMs"))});
+    return s;
+}
 struct Checks {
     i64 shared=0,existing=0,extra=0,escaped=0,alternatives=0,admitted=0;
     void read(const Json& data,const Json& rows){
@@ -354,7 +522,13 @@ void Report::autonomy(const Json& data){
          "Every supplied correct variant for a completed authored suite passed (5/5). Three others had no authored suite available.\n\n"
          "We tested the same 27 seeded defects in both modes. A detection requires a rule passing every known correct alternative on that project. "
          "Both suites caught "+number(defects.shared)+", supplied tests alone caught "+number(defects.existing)+", authored tests alone caught "+number(defects.extra)+
-         " and both missed "+number(defects.escaped)+". Missing suites contribute zero detections. Coverage over planted defects is distinct from task completion.\n\n"
+         " and both missed "+number(defects.escaped)+". Missing suites contribute zero detections. Coverage over planted defects is distinct from task completion.\n\n";
+    if(groups.size()==8){
+        const auto generation=select_rows(all,"group","generation");
+        save("art/settings.svg",generation_plate(generation));
+        doc+=feedback(select_rows(all,"group","guidance"))+generation_detail(generation)+details_by_task(all)+"\n";
+    }
+    doc+=
          "## Reproducibility\n\nBuild the native report target and run the check from the repository root.\n\n"
          "\x60\x60\x60sh\ncmake --build build --target measurements\nbuild/measurements --check\n\x60\x60\x60\n\n"
          "The report validates matched arms, time counters, paired changes, edit milestones and control outcomes from aggregate records. "
@@ -380,8 +554,16 @@ void Report::autonomy(const Json& data){
     front+=table({"Related inputs",vs("relations","assured","relations"),"Requiring paired predictions cost two deliveries."});
     front+=table({"Review",vs("reviews","reason","verify"),"Giving the reviewer tools left delivery unchanged."});
     if(groups.size()==8){
-        front+=table({"SQL feedback",vs("guidance","c16","c17"),"Compare the original and revised feedback on rejected queries."});
-        front+=table({"Generation settings","4 × 4","Four projects with two reasoning levels and two sampling policies. [Results by setting](bench/AUTONOMY.md#completion-by-setting)"});
+        front+=table({"SQL feedback",vs("guidance","c16","c17"),"All four pairs produced identical files. Only one of the two gains involved SQL. [Details](bench/AUTONOMY.md#did-feedback-fix-the-sql)"});
+        front+=table({"Greedy decoding",vs("generation","high-greedy","xhigh-greedy"),"High to xhigh effort, with temperature zero."});
+        front+=table({"Sampling enabled",vs("generation","high-sampled","xhigh-sampled"),"High to xhigh effort with sampling. [Four settings by project](bench/AUTONOMY.md#generation-settings)"});
+        const auto first=arm("generation","high-greedy");
+        const auto deep=arm("generation","xhigh-greedy");
+        front+="\n**Which setting would we try first?** High effort at temperature zero passed "+
+               ratio(sum(first,"passed"),sum(first,"cases"))+" checks, delivered "+tally(first)+" projects and had a median active time of "+
+               duration(midpoint(first,"activeMs"))+". At the same temperature, xhigh delivered "+tally(deep)+" with a median of "+
+               duration(midpoint(deep,"activeMs"))+". All four settings solved both coding projects. Only the data tasks changed outcome. "
+               "[Results for each project](bench/AUTONOMY.md#attempts-by-project) · [One retry, estimated from saved runs](bench/AUTONOMY.md#what-would-one-retry-cost)\n";
     }
     front+="\n**A passing test can hide a regression.** In eight attempts, six versions passed all independent checks when local tests first turned green. "
          "At first review approval, seven passed. At delivery, all eight passed. On Carousel, the reviewer approved a change that broke two of three cases.\n\n"
