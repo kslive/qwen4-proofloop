@@ -74,3 +74,16 @@ The [client options](quickstart.md#keep-the-model-fixed-and-vary-generation) req
 Following [Anthropic's evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), distinguish at least one successful attempt from success on every attempt. Keep the first attempt, every repeat, disagreements and any help from a human visible. A replay after diagnosing an error measures recoverability. Only a fresh run on an unseen task measures transfer. Count a failed attempt even if another attempt later solves the same problem.
 
 A solo controller can run separate contexts serially. If subagents are available, report actual calls, the evidence they produced and any regressions. Use the same tasks and permissions for the solo comparison. Do not treat available parallelism or context length as a quality result.
+
+## Harness Hub snapshot
+
+[Compare the results](../bench/COMPARISONS.md#public-harness-results) · [Aggregated counts](../bench/harnesses.json)
+
+The external benchmark uses [Harness Hub's published scoring rules](https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md). The source is release 0.1.25, snapshot 20261229T073602Z. The release includes an [index](https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/releases/v0.1.25/20261229T073602Z/index.json) and a [compressed attempt table](https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/releases/v0.1.25/20261229T073602Z/trials.csv.gz). Both SHA-256 digests are recorded in the aggregate file.
+
+1. Select the Qwen4 35B A3B FP8 model with high effort. Keep scored attempts from the same provider. Count infrastructure exclusions separately.
+2. Within each harness and benchmark, group by task and verify one scored record for each attempt number from one through three. Require identical task sets across harnesses.
+3. Count tasks with zero, one, two or three successes in that order. Multiply each count by its number of successes and divide the sum by the number of scored attempts. The last count divided by the number of tasks gives the all-three rate.
+4. Sum agent seconds over scored attempts, round the total to milliseconds and divide by the attempt count for the mean. Check the counts against the published index before rendering.
+
+The repository carries aggregate counts only. The native renderer checks the fixed input digest, histograms, sample sizes and figures offline. Downloading the release is only necessary to recalculate the aggregates. Proofloop did not take part in this public comparison.

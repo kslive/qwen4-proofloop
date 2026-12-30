@@ -53,6 +53,8 @@ struct Report {
     string traces(const Json&);
     void continuations(const Json&);
     void kernels(const Json&);
+    void autonomy(const Json&);
+    void comparisons(const Json&,const Json&);
     void archive(const Json&);
     void run(bool check);
 };

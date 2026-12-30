@@ -1,0 +1,823 @@
+{
+  "format": 1,
+  "release": "0.1.25",
+  "snapshot": "20261229T073602Z",
+  "indexSha256": "61a59a66ad058c2898ef4bf0f316d91cf149563140d94efed29b4efa2e632e5e",
+  "trialsSha256": "5789f773b3d66a5d6ff57d08b6d26d35765b9481227958fde8d1e0bba1206537",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "effort": "high",
+  "cells": [
+    {
+      "harness": "antigravity",
+      "benchmark": "deep-swe",
+      "passed": 167,
+      "scored": 324,
+      "excluded": 1,
+      "successesPerTask": [
+        25,
+        24,
+        34,
+        25
+      ],
+      "agentMs": 465218217
+    },
+    {
+      "harness": "antigravity",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 165,
+      "scored": 261,
+      "excluded": 11,
+      "successesPerTask": [
+        14,
+        17,
+        20,
+        36
+      ],
+      "agentMs": 177338318
+    },
+    {
+      "harness": "bionic",
+      "benchmark": "deep-swe",
+      "passed": 162,
+      "scored": 324,
+      "excluded": 1,
+      "successesPerTask": [
+        20,
+        35,
+        32,
+        21
+      ],
+      "agentMs": 445994996
+    },
+    {
+      "harness": "bionic",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 172,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        14,
+        14,
+        19,
+        40
+      ],
+      "agentMs": 181064438
+    },
+    {
+      "harness": "claude-code",
+      "benchmark": "deep-swe",
+      "passed": 196,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        20,
+        22,
+        24,
+        42
+      ],
+      "agentMs": 754645467
+    },
+    {
+      "harness": "claude-code",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 165,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        22,
+        9,
+        12,
+        44
+      ],
+      "agentMs": 236378055
+    },
+    {
+      "harness": "cline",
+      "benchmark": "deep-swe",
+      "passed": 156,
+      "scored": 324,
+      "excluded": 9,
+      "successesPerTask": [
+        27,
+        28,
+        31,
+        22
+      ],
+      "agentMs": 360393975
+    },
+    {
+      "harness": "cline",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 173,
+      "scored": 261,
+      "excluded": 7,
+      "successesPerTask": [
+        17,
+        9,
+        19,
+        42
+      ],
+      "agentMs": 162305150
+    },
+    {
+      "harness": "codex",
+      "benchmark": "deep-swe",
+      "passed": 144,
+      "scored": 324,
+      "excluded": 2,
+      "successesPerTask": [
+        32,
+        26,
+        32,
+        18
+      ],
+      "agentMs": 392136925
+    },
+    {
+      "harness": "codex",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 180,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        10,
+        14,
+        23,
+        40
+      ],
+      "agentMs": 138850086
+    },
+    {
+      "harness": "copilot-cli",
+      "benchmark": "deep-swe",
+      "passed": 150,
+      "scored": 324,
+      "excluded": 1,
+      "successesPerTask": [
+        26,
+        33,
+        30,
+        19
+      ],
+      "agentMs": 430124268
+    },
+    {
+      "harness": "copilot-cli",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 178,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        16,
+        8,
+        19,
+        44
+      ],
+      "agentMs": 144545648
+    },
+    {
+      "harness": "crush",
+      "benchmark": "deep-swe",
+      "passed": 140,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        33,
+        27,
+        31,
+        17
+      ],
+      "agentMs": 410706245
+    },
+    {
+      "harness": "crush",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 155,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        19,
+        19,
+        11,
+        38
+      ],
+      "agentMs": 177616170
+    },
+    {
+      "harness": "deepseek-harness",
+      "benchmark": "deep-swe",
+      "passed": 197,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        20,
+        15,
+        37,
+        36
+      ],
+      "agentMs": 712294964
+    },
+    {
+      "harness": "deepseek-harness",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 154,
+      "scored": 261,
+      "excluded": 2,
+      "successesPerTask": [
+        22,
+        13,
+        15,
+        37
+      ],
+      "agentMs": 229170335
+    },
+    {
+      "harness": "freehand",
+      "benchmark": "deep-swe",
+      "passed": 169,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        22,
+        29,
+        31,
+        26
+      ],
+      "agentMs": 326909448
+    },
+    {
+      "harness": "freehand",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 174,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        15,
+        12,
+        18,
+        42
+      ],
+      "agentMs": 178819298
+    },
+    {
+      "harness": "freehand-013",
+      "benchmark": "deep-swe",
+      "passed": 169,
+      "scored": 324,
+      "excluded": 3,
+      "successesPerTask": [
+        28,
+        21,
+        29,
+        30
+      ],
+      "agentMs": 363799819
+    },
+    {
+      "harness": "freehand-013",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 171,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        17,
+        10,
+        19,
+        41
+      ],
+      "agentMs": 184732519
+    },
+    {
+      "harness": "fx",
+      "benchmark": "deep-swe",
+      "passed": 162,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        20,
+        33,
+        36,
+        19
+      ],
+      "agentMs": 440086659
+    },
+    {
+      "harness": "fx",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 178,
+      "scored": 261,
+      "excluded": 6,
+      "successesPerTask": [
+        13,
+        11,
+        22,
+        41
+      ],
+      "agentMs": 179604033
+    },
+    {
+      "harness": "goose",
+      "benchmark": "deep-swe",
+      "passed": 172,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        23,
+        28,
+        27,
+        30
+      ],
+      "agentMs": 468698923
+    },
+    {
+      "harness": "goose",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 167,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        17,
+        13,
+        17,
+        40
+      ],
+      "agentMs": 183677386
+    },
+    {
+      "harness": "grok-build",
+      "benchmark": "deep-swe",
+      "passed": 191,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        18,
+        25,
+        29,
+        36
+      ],
+      "agentMs": 618527401
+    },
+    {
+      "harness": "grok-build",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 158,
+      "scored": 261,
+      "excluded": 3,
+      "successesPerTask": [
+        20,
+        14,
+        15,
+        38
+      ],
+      "agentMs": 237751361
+    },
+    {
+      "harness": "hermes",
+      "benchmark": "deep-swe",
+      "passed": 178,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        22,
+        24,
+        32,
+        30
+      ],
+      "agentMs": 758681975
+    },
+    {
+      "harness": "hermes",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 161,
+      "scored": 261,
+      "excluded": 11,
+      "successesPerTask": [
+        17,
+        16,
+        17,
+        37
+      ],
+      "agentMs": 207364176
+    },
+    {
+      "harness": "kimi-code",
+      "benchmark": "deep-swe",
+      "passed": 164,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        25,
+        30,
+        25,
+        28
+      ],
+      "agentMs": 452929748
+    },
+    {
+      "harness": "kimi-code",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 177,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        13,
+        17,
+        11,
+        46
+      ],
+      "agentMs": 169860384
+    },
+    {
+      "harness": "mini-swe-agent",
+      "benchmark": "deep-swe",
+      "passed": 168,
+      "scored": 324,
+      "excluded": 1,
+      "successesPerTask": [
+        24,
+        28,
+        28,
+        28
+      ],
+      "agentMs": 348348616
+    },
+    {
+      "harness": "mini-swe-agent",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 169,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        18,
+        11,
+        16,
+        42
+      ],
+      "agentMs": 178233947
+    },
+    {
+      "harness": "minimax-code",
+      "benchmark": "deep-swe",
+      "passed": 142,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        32,
+        30,
+        26,
+        20
+      ],
+      "agentMs": 567894399
+    },
+    {
+      "harness": "minimax-code",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 148,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        23,
+        13,
+        18,
+        33
+      ],
+      "agentMs": 192971022
+    },
+    {
+      "harness": "mistral-vibe",
+      "benchmark": "deep-swe",
+      "passed": 169,
+      "scored": 324,
+      "excluded": 7,
+      "successesPerTask": [
+        31,
+        18,
+        26,
+        33
+      ],
+      "agentMs": 800143798
+    },
+    {
+      "harness": "mistral-vibe",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 115,
+      "scored": 261,
+      "excluded": 4,
+      "successesPerTask": [
+        34,
+        14,
+        16,
+        23
+      ],
+      "agentMs": 230743292
+    },
+    {
+      "harness": "oh-my-pi",
+      "benchmark": "deep-swe",
+      "passed": 181,
+      "scored": 324,
+      "excluded": 1,
+      "successesPerTask": [
+        21,
+        23,
+        34,
+        30
+      ],
+      "agentMs": 617798153
+    },
+    {
+      "harness": "oh-my-pi",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 155,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        21,
+        14,
+        15,
+        37
+      ],
+      "agentMs": 199315410
+    },
+    {
+      "harness": "openclaw",
+      "benchmark": "deep-swe",
+      "passed": 186,
+      "scored": 324,
+      "excluded": 1,
+      "successesPerTask": [
+        20,
+        22,
+        34,
+        32
+      ],
+      "agentMs": 469130391
+    },
+    {
+      "harness": "openclaw",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 155,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        22,
+        13,
+        14,
+        38
+      ],
+      "agentMs": 170776575
+    },
+    {
+      "harness": "opencode",
+      "benchmark": "deep-swe",
+      "passed": 172,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        25,
+        24,
+        29,
+        30
+      ],
+      "agentMs": 626297391
+    },
+    {
+      "harness": "opencode",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 160,
+      "scored": 261,
+      "excluded": 2,
+      "successesPerTask": [
+        24,
+        10,
+        9,
+        44
+      ],
+      "agentMs": 229350436
+    },
+    {
+      "harness": "openhands-sdk",
+      "benchmark": "deep-swe",
+      "passed": 184,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        21,
+        25,
+        27,
+        35
+      ],
+      "agentMs": 606406878
+    },
+    {
+      "harness": "openhands-sdk",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 174,
+      "scored": 261,
+      "excluded": 6,
+      "successesPerTask": [
+        12,
+        13,
+        25,
+        37
+      ],
+      "agentMs": 220024045
+    },
+    {
+      "harness": "oppi",
+      "benchmark": "deep-swe",
+      "passed": 160,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        26,
+        25,
+        36,
+        21
+      ],
+      "agentMs": 431315064
+    },
+    {
+      "harness": "oppi",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 168,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        16,
+        9,
+        27,
+        35
+      ],
+      "agentMs": 182691125
+    },
+    {
+      "harness": "pi",
+      "benchmark": "deep-swe",
+      "passed": 145,
+      "scored": 324,
+      "excluded": 1,
+      "successesPerTask": [
+        34,
+        31,
+        15,
+        28
+      ],
+      "agentMs": 430319431
+    },
+    {
+      "harness": "pi",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 163,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        21,
+        9,
+        17,
+        40
+      ],
+      "agentMs": 172373942
+    },
+    {
+      "harness": "prime-agent",
+      "benchmark": "deep-swe",
+      "passed": 155,
+      "scored": 324,
+      "excluded": 6,
+      "successesPerTask": [
+        29,
+        23,
+        36,
+        20
+      ],
+      "agentMs": 459519137
+    },
+    {
+      "harness": "prime-agent",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 159,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        17,
+        17,
+        17,
+        36
+      ],
+      "agentMs": 140446588
+    },
+    {
+      "harness": "qwen-code",
+      "benchmark": "deep-swe",
+      "passed": 184,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        21,
+        22,
+        33,
+        32
+      ],
+      "agentMs": 648021889
+    },
+    {
+      "harness": "qwen-code",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 165,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        14,
+        19,
+        16,
+        38
+      ],
+      "agentMs": 222752403
+    },
+    {
+      "harness": "reasonix",
+      "benchmark": "deep-swe",
+      "passed": 157,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        28,
+        22,
+        39,
+        19
+      ],
+      "agentMs": 549735878
+    },
+    {
+      "harness": "reasonix",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 166,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        19,
+        11,
+        16,
+        41
+      ],
+      "agentMs": 196209072
+    },
+    {
+      "harness": "rlm",
+      "benchmark": "deep-swe",
+      "passed": 8,
+      "scored": 324,
+      "excluded": 2,
+      "successesPerTask": [
+        100,
+        8,
+        0,
+        0
+      ],
+      "agentMs": 294713526
+    },
+    {
+      "harness": "rlm",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 124,
+      "scored": 261,
+      "excluded": 0,
+      "successesPerTask": [
+        31,
+        14,
+        16,
+        26
+      ],
+      "agentMs": 175588158
+    },
+    {
+      "harness": "zcode",
+      "benchmark": "deep-swe",
+      "passed": 184,
+      "scored": 324,
+      "excluded": 0,
+      "successesPerTask": [
+        21,
+        22,
+        33,
+        32
+      ],
+      "agentMs": 585105595
+    },
+    {
+      "harness": "zcode",
+      "benchmark": "terminal-bench-2.1",
+      "passed": 161,
+      "scored": 261,
+      "excluded": 1,
+      "successesPerTask": [
+        18,
+        17,
+        12,
+        40
+      ],
+      "agentMs": 220673171
+    }
+  ]
+}

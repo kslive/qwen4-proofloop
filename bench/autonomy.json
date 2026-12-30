@@ -1,0 +1,3974 @@
+{
+  "format": 1,
+  "groups": [
+    "short",
+    "large",
+    "drafts",
+    "transfer",
+    "relations",
+    "reviews"
+  ],
+  "runs": [
+    {
+      "group": "short",
+      "task": "ribbon",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 2,
+      "passed": 2,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 22686,
+      "elapsedMs": 23223,
+      "calls": 5,
+      "modelMs": 22676,
+      "reportedOutput": 2452,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "ribbon",
+      "round": "single",
+      "setting": "solo",
+      "cases": 2,
+      "passed": 2,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 48734,
+      "elapsedMs": 49719,
+      "calls": 8,
+      "modelMs": 48727,
+      "reportedOutput": 6129,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "ribbon",
+      "round": "single",
+      "setting": "team",
+      "cases": 2,
+      "passed": 2,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 59375,
+      "elapsedMs": 60823,
+      "calls": 10,
+      "modelMs": 59363,
+      "reportedOutput": 7188,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "quarry",
+      "round": "single",
+      "setting": "solo",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 18245,
+      "elapsedMs": 19081,
+      "calls": 5,
+      "modelMs": 18242,
+      "reportedOutput": 1929,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "quarry",
+      "round": "single",
+      "setting": "team",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 20419,
+      "elapsedMs": 21061,
+      "calls": 5,
+      "modelMs": 20413,
+      "reportedOutput": 2313,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "quarry",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 16798,
+      "elapsedMs": 17334,
+      "calls": 5,
+      "modelMs": 16791,
+      "reportedOutput": 1811,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "nacre",
+      "round": "single",
+      "setting": "team",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 17990,
+      "elapsedMs": 18917,
+      "calls": 6,
+      "modelMs": 17983,
+      "reportedOutput": 2010,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 0,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "nacre",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 14099,
+      "elapsedMs": 14683,
+      "calls": 5,
+      "modelMs": 14093,
+      "reportedOutput": 1607,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 0,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "nacre",
+      "round": "single",
+      "setting": "solo",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 29084,
+      "elapsedMs": 30195,
+      "calls": 9,
+      "modelMs": 29079,
+      "reportedOutput": 3518,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 0,
+      "refused": 3,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "trill",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 62881,
+      "elapsedMs": 63642,
+      "calls": 6,
+      "modelMs": 62870,
+      "reportedOutput": 7167,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "trill",
+      "round": "single",
+      "setting": "solo",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 65855,
+      "elapsedMs": 67271,
+      "calls": 9,
+      "modelMs": 65852,
+      "reportedOutput": 7789,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "trill",
+      "round": "single",
+      "setting": "team",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 93901,
+      "elapsedMs": 95264,
+      "calls": 10,
+      "modelMs": 93894,
+      "reportedOutput": 11771,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "orbit",
+      "round": "single",
+      "setting": "solo",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 23714,
+      "elapsedMs": 24404,
+      "calls": 6,
+      "modelMs": 23709,
+      "reportedOutput": 2962,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "orbit",
+      "round": "single",
+      "setting": "team",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 23333,
+      "elapsedMs": 24066,
+      "calls": 6,
+      "modelMs": 23327,
+      "reportedOutput": 2948,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "orbit",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 16759,
+      "elapsedMs": 17449,
+      "calls": 5,
+      "modelMs": 16753,
+      "reportedOutput": 2096,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "ferry",
+      "round": "single",
+      "setting": "team",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 27139,
+      "elapsedMs": 27944,
+      "calls": 6,
+      "modelMs": 27132,
+      "reportedOutput": 3143,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "ferry",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 17545,
+      "elapsedMs": 18168,
+      "calls": 5,
+      "modelMs": 17539,
+      "reportedOutput": 1999,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "short",
+      "task": "ferry",
+      "round": "single",
+      "setting": "solo",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 25520,
+      "elapsedMs": 26373,
+      "calls": 6,
+      "modelMs": 25517,
+      "reportedOutput": 3036,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "large",
+      "task": "breakwater",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 6,
+      "passed": 6,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 326944,
+      "elapsedMs": 327790,
+      "calls": 5,
+      "modelMs": 326931,
+      "reportedOutput": 53607,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "large",
+      "task": "breakwater",
+      "round": "single",
+      "setting": "solo",
+      "cases": 6,
+      "passed": 6,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 262913,
+      "elapsedMs": 267357,
+      "calls": 8,
+      "modelMs": 262901,
+      "reportedOutput": 41738,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "large",
+      "task": "breakwater",
+      "round": "single",
+      "setting": "team",
+      "cases": 6,
+      "passed": 6,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 400108,
+      "elapsedMs": 413698,
+      "calls": 21,
+      "modelMs": 400098,
+      "reportedOutput": 62361,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 7,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "large",
+      "task": "meridian",
+      "round": "single",
+      "setting": "solo",
+      "cases": 3,
+      "passed": 0,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 180665,
+      "elapsedMs": 183065,
+      "calls": 8,
+      "modelMs": 180637,
+      "reportedOutput": 21320,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 0,
+      "refused": 5,
+      "delegates": 0,
+      "openPassed": false,
+      "reviewPassed": false,
+      "stalled": true
+    },
+    {
+      "group": "large",
+      "task": "meridian",
+      "round": "single",
+      "setting": "team",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 934950,
+      "elapsedMs": 981525,
+      "calls": 20,
+      "modelMs": 934876,
+      "reportedOutput": 109919,
+      "missingCounts": 1,
+      "lost": 0,
+      "edits": 3,
+      "refused": 7,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "large",
+      "task": "meridian",
+      "round": "single",
+      "setting": "legacy",
+      "cases": 3,
+      "passed": 0,
+      "claimed": true,
+      "complete": false,
+      "activeMs": 10301234,
+      "elapsedMs": 21365814,
+      "calls": 21,
+      "modelMs": 10301146,
+      "reportedOutput": 1851891,
+      "missingCounts": 0,
+      "lost": 1,
+      "edits": 3,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false
+    },
+    {
+      "group": "drafts",
+      "task": "quarry",
+      "round": "single",
+      "setting": "brief",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 2412465,
+      "elapsedMs": 26023285,
+      "calls": 35,
+      "modelMs": 2412433,
+      "reportedOutput": 302985,
+      "missingCounts": 0,
+      "lost": 1,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "authorshipCalls": 30,
+      "assessmentMs": 2389509,
+      "authored": 9,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "quarry",
+      "round": "single",
+      "setting": "project",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 21121,
+      "elapsedMs": 22042,
+      "calls": 5,
+      "modelMs": 21116,
+      "reportedOutput": 2296,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "authorshipCalls": 0,
+      "assessmentMs": 0,
+      "authored": 1,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "lamps",
+      "round": "single",
+      "setting": "project",
+      "cases": 105,
+      "passed": 105,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 77170,
+      "elapsedMs": 88167,
+      "calls": 6,
+      "modelMs": 77101,
+      "reportedOutput": 9158,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "authorshipCalls": 0,
+      "assessmentMs": 0,
+      "authored": 1,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "lamps",
+      "round": "single",
+      "setting": "brief",
+      "cases": 105,
+      "passed": 105,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 792403,
+      "elapsedMs": 794458,
+      "calls": 16,
+      "modelMs": 791899,
+      "reportedOutput": 113748,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 6,
+      "delegates": 0,
+      "authorshipCalls": 11,
+      "assessmentMs": 704273,
+      "authored": 13,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "nacre",
+      "round": "single",
+      "setting": "brief",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 3750177,
+      "elapsedMs": 3790230,
+      "calls": 68,
+      "modelMs": 3750156,
+      "reportedOutput": 498716,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 0,
+      "refused": 11,
+      "delegates": 0,
+      "authorshipCalls": 63,
+      "assessmentMs": 3712059,
+      "authored": 7,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "nacre",
+      "round": "single",
+      "setting": "project",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 16749,
+      "elapsedMs": 17361,
+      "calls": 5,
+      "modelMs": 16744,
+      "reportedOutput": 1837,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 0,
+      "refused": 0,
+      "delegates": 0,
+      "authorshipCalls": 0,
+      "assessmentMs": 0,
+      "authored": 1,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "breakwater",
+      "round": "single",
+      "setting": "project",
+      "cases": 6,
+      "passed": 6,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 1184855,
+      "elapsedMs": 1196005,
+      "calls": 7,
+      "modelMs": 1184838,
+      "reportedOutput": 219860,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "authorshipCalls": 0,
+      "assessmentMs": 0,
+      "authored": 4,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "breakwater",
+      "round": "single",
+      "setting": "brief",
+      "cases": 6,
+      "passed": 0,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 3587342,
+      "elapsedMs": 4336450,
+      "calls": 57,
+      "modelMs": 3587342,
+      "reportedOutput": 355965,
+      "missingCounts": 1,
+      "lost": 1,
+      "edits": 0,
+      "refused": 11,
+      "delegates": 0,
+      "authorshipCalls": 57,
+      "assessmentMs": 3587342,
+      "authored": 0,
+      "hasWork": false
+    },
+    {
+      "group": "drafts",
+      "task": "orbit",
+      "round": "single",
+      "setting": "brief",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 3047365,
+      "elapsedMs": 3078995,
+      "calls": 83,
+      "modelMs": 3047364,
+      "reportedOutput": 388900,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 4,
+      "delegates": 0,
+      "authorshipCalls": 78,
+      "assessmentMs": 3027603,
+      "authored": 4,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "orbit",
+      "round": "single",
+      "setting": "project",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 23447,
+      "elapsedMs": 24104,
+      "calls": 6,
+      "modelMs": 23442,
+      "reportedOutput": 2852,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "authorshipCalls": 0,
+      "assessmentMs": 0,
+      "authored": 1,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "trill",
+      "round": "single",
+      "setting": "project",
+      "cases": 1,
+      "passed": 1,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 81324,
+      "elapsedMs": 82217,
+      "calls": 8,
+      "modelMs": 81318,
+      "reportedOutput": 9938,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "authorshipCalls": 0,
+      "assessmentMs": 0,
+      "authored": 1,
+      "hasWork": true
+    },
+    {
+      "group": "drafts",
+      "task": "trill",
+      "round": "single",
+      "setting": "brief",
+      "cases": 1,
+      "passed": 0,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 4313553,
+      "elapsedMs": 4352996,
+      "calls": 64,
+      "modelMs": 4313553,
+      "reportedOutput": 495958,
+      "missingCounts": 1,
+      "lost": 0,
+      "edits": 0,
+      "refused": 17,
+      "delegates": 0,
+      "authorshipCalls": 64,
+      "assessmentMs": 4313553,
+      "authored": 0,
+      "hasWork": false
+    },
+    {
+      "group": "transfer",
+      "task": "cirrus",
+      "round": "first",
+      "setting": "standard",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 457516,
+      "elapsedMs": 459613,
+      "calls": 10,
+      "modelMs": 457491,
+      "reportedOutput": 36657,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 3,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 10
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "cirrus",
+      "round": "first",
+      "setting": "assured",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 714870,
+      "elapsedMs": 716383,
+      "calls": 12,
+      "modelMs": 714853,
+      "reportedOutput": 88874,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 4,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 12
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "moraine",
+      "round": "first",
+      "setting": "assured",
+      "cases": 8,
+      "passed": 8,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 1143992,
+      "elapsedMs": 1147776,
+      "calls": 9,
+      "modelMs": 1143974,
+      "reportedOutput": 193448,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 9
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "moraine",
+      "round": "first",
+      "setting": "standard",
+      "cases": 8,
+      "passed": 8,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 727732,
+      "elapsedMs": 1313289,
+      "calls": 10,
+      "modelMs": 727695,
+      "reportedOutput": 121623,
+      "missingCounts": 0,
+      "lost": 1,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 10
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "trestle",
+      "round": "first",
+      "setting": "standard",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 455962,
+      "elapsedMs": 457805,
+      "calls": 7,
+      "modelMs": 454643,
+      "reportedOutput": 61460,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 7
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "trestle",
+      "round": "first",
+      "setting": "assured",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 810491,
+      "elapsedMs": 8018240,
+      "calls": 11,
+      "modelMs": 809028,
+      "reportedOutput": 108446,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 5,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 11
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "saffron",
+      "round": "first",
+      "setting": "assured",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 456145,
+      "elapsedMs": 457687,
+      "calls": 10,
+      "modelMs": 456138,
+      "reportedOutput": 75700,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 4,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 10
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "saffron",
+      "round": "first",
+      "setting": "standard",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 477880,
+      "elapsedMs": 512062,
+      "calls": 19,
+      "modelMs": 477866,
+      "reportedOutput": 75434,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 13,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 19
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "spindle",
+      "round": "first",
+      "setting": "standard",
+      "cases": 4,
+      "passed": 4,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 251025,
+      "elapsedMs": 252205,
+      "calls": 10,
+      "modelMs": 251006,
+      "reportedOutput": 36017,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 10
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "spindle",
+      "round": "first",
+      "setting": "assured",
+      "cases": 4,
+      "passed": 4,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 2707820,
+      "elapsedMs": 2743793,
+      "calls": 42,
+      "modelMs": 2707763,
+      "reportedOutput": 346399,
+      "missingCounts": 1,
+      "lost": 0,
+      "edits": 4,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 41,
+        "off": 1
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "orrery",
+      "round": "first",
+      "setting": "assured",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 322106,
+      "elapsedMs": 323051,
+      "calls": 7,
+      "modelMs": 320933,
+      "reportedOutput": 41082,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 7
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "orrery",
+      "round": "first",
+      "setting": "standard",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 155459,
+      "elapsedMs": 156043,
+      "calls": 5,
+      "modelMs": 154274,
+      "reportedOutput": 18966,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 5
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "cirrus",
+      "round": "repeat",
+      "setting": "assured",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 1133516,
+      "elapsedMs": 1150959,
+      "calls": 14,
+      "modelMs": 1133493,
+      "reportedOutput": 129100,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 6,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 14
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "cirrus",
+      "round": "repeat",
+      "setting": "standard",
+      "cases": 3,
+      "passed": 3,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 729512,
+      "elapsedMs": 748060,
+      "calls": 11,
+      "modelMs": 729490,
+      "reportedOutput": 81894,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 6,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": false,
+      "stalled": true,
+      "build": "c3",
+      "requested": {
+        "high": 11
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "moraine",
+      "round": "repeat",
+      "setting": "standard",
+      "cases": 8,
+      "passed": 8,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 424304,
+      "elapsedMs": 425578,
+      "calls": 9,
+      "modelMs": 424281,
+      "reportedOutput": 66772,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 9
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "moraine",
+      "round": "repeat",
+      "setting": "assured",
+      "cases": 8,
+      "passed": 8,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 1100734,
+      "elapsedMs": 1121678,
+      "calls": 16,
+      "modelMs": 1100701,
+      "reportedOutput": 139333,
+      "missingCounts": 1,
+      "lost": 0,
+      "edits": 1,
+      "refused": 5,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 15,
+        "off": 1
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "trestle",
+      "round": "repeat",
+      "setting": "assured",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 599202,
+      "elapsedMs": 600194,
+      "calls": 8,
+      "modelMs": 597431,
+      "reportedOutput": 79038,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 8
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "trestle",
+      "round": "repeat",
+      "setting": "standard",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 398954,
+      "elapsedMs": 399797,
+      "calls": 7,
+      "modelMs": 397538,
+      "reportedOutput": 50901,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 2,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 7
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "saffron",
+      "round": "repeat",
+      "setting": "standard",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 387210,
+      "elapsedMs": 388612,
+      "calls": 12,
+      "modelMs": 387192,
+      "reportedOutput": 64311,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 6,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 12
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "saffron",
+      "round": "repeat",
+      "setting": "assured",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 788721,
+      "elapsedMs": 818915,
+      "calls": 21,
+      "modelMs": 788699,
+      "reportedOutput": 133890,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 6,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 21
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "spindle",
+      "round": "repeat",
+      "setting": "assured",
+      "cases": 4,
+      "passed": 4,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 897225,
+      "elapsedMs": 898188,
+      "calls": 10,
+      "modelMs": 897214,
+      "reportedOutput": 130029,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 10
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "spindle",
+      "round": "repeat",
+      "setting": "standard",
+      "cases": 4,
+      "passed": 4,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 252207,
+      "elapsedMs": 253722,
+      "calls": 10,
+      "modelMs": 252186,
+      "reportedOutput": 36017,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 10
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "orrery",
+      "round": "repeat",
+      "setting": "standard",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 257253,
+      "elapsedMs": 258162,
+      "calls": 7,
+      "modelMs": 256066,
+      "reportedOutput": 34259,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 7
+      }
+    },
+    {
+      "group": "transfer",
+      "task": "orrery",
+      "round": "repeat",
+      "setting": "assured",
+      "cases": 24,
+      "passed": 24,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 258946,
+      "elapsedMs": 259676,
+      "calls": 6,
+      "modelMs": 257864,
+      "reportedOutput": 32295,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c3",
+      "requested": {
+        "high": 6
+      }
+    },
+    {
+      "group": "relations",
+      "task": "harvest",
+      "round": "single",
+      "setting": "relations",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 731460,
+      "elapsedMs": 1112898,
+      "calls": 14,
+      "modelMs": 731445,
+      "reportedOutput": 94672,
+      "missingCounts": 0,
+      "lost": 1,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c11",
+      "requested": {
+        "high": 14
+      }
+    },
+    {
+      "group": "relations",
+      "task": "harvest",
+      "round": "single",
+      "setting": "assured",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 585410,
+      "elapsedMs": 589959,
+      "calls": 13,
+      "modelMs": 585398,
+      "reportedOutput": 79078,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c11",
+      "requested": {
+        "high": 13
+      }
+    },
+    {
+      "group": "relations",
+      "task": "anvil",
+      "round": "single",
+      "setting": "assured",
+      "cases": 27,
+      "passed": 27,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 871535,
+      "elapsedMs": 1405806,
+      "calls": 16,
+      "modelMs": 869091,
+      "reportedOutput": 114274,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 2,
+      "refused": 5,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c11",
+      "requested": {
+        "high": 16
+      }
+    },
+    {
+      "group": "relations",
+      "task": "anvil",
+      "round": "single",
+      "setting": "relations",
+      "cases": 27,
+      "passed": 27,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 311335,
+      "elapsedMs": 312259,
+      "calls": 8,
+      "modelMs": 310009,
+      "reportedOutput": 43839,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 5,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": false,
+      "stalled": true,
+      "build": "c11",
+      "requested": {
+        "high": 8
+      }
+    },
+    {
+      "group": "relations",
+      "task": "tern",
+      "round": "single",
+      "setting": "assured",
+      "cases": 3,
+      "passed": 3,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 1932209,
+      "elapsedMs": 1973814,
+      "calls": 23,
+      "modelMs": 1932200,
+      "reportedOutput": 303523,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 11,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": false,
+      "stalled": true,
+      "build": "c11",
+      "requested": {
+        "high": 23
+      }
+    },
+    {
+      "group": "relations",
+      "task": "tern",
+      "round": "single",
+      "setting": "relations",
+      "cases": 3,
+      "passed": 3,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 635661,
+      "elapsedMs": 638968,
+      "calls": 13,
+      "modelMs": 635646,
+      "reportedOutput": 65598,
+      "missingCounts": 1,
+      "lost": 0,
+      "edits": 1,
+      "refused": 8,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": false,
+      "stalled": true,
+      "build": "c11",
+      "requested": {
+        "high": 12,
+        "off": 1
+      }
+    },
+    {
+      "group": "relations",
+      "task": "ravel",
+      "round": "single",
+      "setting": "relations",
+      "cases": 23,
+      "passed": 3,
+      "claimed": false,
+      "complete": false,
+      "activeMs": 585253,
+      "elapsedMs": 586032,
+      "calls": 7,
+      "modelMs": 583315,
+      "reportedOutput": 92174,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 4,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": false,
+      "stalled": true,
+      "build": "c11",
+      "requested": {
+        "high": 7
+      }
+    },
+    {
+      "group": "relations",
+      "task": "ravel",
+      "round": "single",
+      "setting": "assured",
+      "cases": 23,
+      "passed": 23,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 576997,
+      "elapsedMs": 580210,
+      "calls": 17,
+      "modelMs": 573401,
+      "reportedOutput": 74281,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 2,
+      "refused": 3,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "build": "c11",
+      "requested": {
+        "high": 17
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "umbra",
+      "round": "single",
+      "setting": "reason",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 1220377,
+      "elapsedMs": 1251855,
+      "calls": 21,
+      "modelMs": 1220328,
+      "reportedOutput": 207036,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 6,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 0,
+      "eligible": false,
+      "used": false,
+      "build": "c8",
+      "requested": {
+        "high": 21
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "umbra",
+      "round": "single",
+      "setting": "verify",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 1071338,
+      "elapsedMs": 1101793,
+      "calls": 22,
+      "modelMs": 1071288,
+      "reportedOutput": 163073,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 7,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 0,
+      "eligible": true,
+      "used": false,
+      "build": "c8",
+      "requested": {
+        "high": 22
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "waypost",
+      "round": "single",
+      "setting": "verify",
+      "cases": 25,
+      "passed": 25,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 272288,
+      "elapsedMs": 288434,
+      "calls": 7,
+      "modelMs": 256914,
+      "reportedOutput": 30393,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 0,
+      "eligible": true,
+      "used": false,
+      "build": "c8",
+      "requested": {
+        "high": 7
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "waypost",
+      "round": "single",
+      "setting": "reason",
+      "cases": 25,
+      "passed": 25,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 242161,
+      "elapsedMs": 242801,
+      "calls": 6,
+      "modelMs": 227796,
+      "reportedOutput": 27659,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 0,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 0,
+      "eligible": false,
+      "used": false,
+      "build": "c8",
+      "requested": {
+        "high": 6
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "carousel",
+      "round": "single",
+      "setting": "verify",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 4928875,
+      "elapsedMs": 5713283,
+      "calls": 70,
+      "modelMs": 4928692,
+      "reportedOutput": 739840,
+      "missingCounts": 0,
+      "lost": 1,
+      "edits": 5,
+      "refused": 27,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 1,
+      "eligible": true,
+      "used": true,
+      "build": "c8",
+      "requested": {
+        "high": 70
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "carousel",
+      "round": "single",
+      "setting": "reason",
+      "cases": 3,
+      "passed": 3,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 1377747,
+      "elapsedMs": 1413744,
+      "calls": 32,
+      "modelMs": 1377724,
+      "reportedOutput": 197735,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 1,
+      "refused": 14,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 0,
+      "eligible": false,
+      "used": false,
+      "build": "c8",
+      "requested": {
+        "high": 32
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "shuttle",
+      "round": "single",
+      "setting": "reason",
+      "cases": 22,
+      "passed": 22,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 747002,
+      "elapsedMs": 748419,
+      "calls": 12,
+      "modelMs": 741709,
+      "reportedOutput": 89788,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 3,
+      "refused": 3,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 0,
+      "eligible": false,
+      "used": false,
+      "build": "c8",
+      "requested": {
+        "high": 12
+      }
+    },
+    {
+      "group": "reviews",
+      "task": "shuttle",
+      "round": "single",
+      "setting": "verify",
+      "cases": 22,
+      "passed": 22,
+      "claimed": true,
+      "complete": true,
+      "activeMs": 803030,
+      "elapsedMs": 825035,
+      "calls": 12,
+      "modelMs": 798525,
+      "reportedOutput": 98426,
+      "missingCounts": 0,
+      "lost": 0,
+      "edits": 3,
+      "refused": 1,
+      "delegates": 0,
+      "openPassed": true,
+      "reviewPassed": true,
+      "stalled": false,
+      "queries": 2,
+      "eligible": true,
+      "used": true,
+      "build": "c8",
+      "requested": {
+        "high": 12
+      }
+    }
+  ],
+  "versions": [
+    {
+      "task": "umbra",
+      "arm": "reason",
+      "edits": [
+        {
+          "call": 17,
+          "activeMs": 312521,
+          "revision": 1,
+          "open": true,
+          "independentPassed": 3
+        }
+      ],
+      "inquiries": []
+    },
+    {
+      "task": "umbra",
+      "arm": "verify",
+      "edits": [
+        {
+          "call": 17,
+          "activeMs": 313314,
+          "revision": 1,
+          "open": true,
+          "independentPassed": 3
+        }
+      ],
+      "inquiries": []
+    },
+    {
+      "task": "waypost",
+      "arm": "verify",
+      "edits": [
+        {
+          "call": 3,
+          "activeMs": 72034,
+          "revision": 1,
+          "open": true,
+          "independentPassed": 25
+        }
+      ],
+      "inquiries": []
+    },
+    {
+      "task": "waypost",
+      "arm": "reason",
+      "edits": [
+        {
+          "call": 3,
+          "activeMs": 71957,
+          "revision": 1,
+          "open": true,
+          "independentPassed": 25
+        }
+      ],
+      "inquiries": []
+    },
+    {
+      "task": "carousel",
+      "arm": "verify",
+      "edits": [
+        {
+          "call": 8,
+          "activeMs": 516997,
+          "revision": 1,
+          "open": true,
+          "independentPassed": 3
+        },
+        {
+          "call": 24,
+          "activeMs": 1249136,
+          "revision": 2,
+          "open": true,
+          "independentPassed": 1
+        },
+        {
+          "call": 33,
+          "activeMs": 2475911,
+          "revision": 3,
+          "open": true,
+          "independentPassed": 0
+        },
+        {
+          "call": 44,
+          "activeMs": 2949223,
+          "revision": 4,
+          "open": true,
+          "independentPassed": 0
+        },
+        {
+          "call": 53,
+          "activeMs": 3468208,
+          "revision": 1,
+          "open": true,
+          "independentPassed": 3
+        }
+      ],
+      "inquiries": [
+        {
+          "call": 9,
+          "revision": 1,
+          "action": "query",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "task": "carousel",
+      "arm": "reason",
+      "edits": [
+        {
+          "call": 9,
+          "activeMs": 279787,
+          "revision": 1,
+          "open": true,
+          "independentPassed": 3
+        }
+      ],
+      "inquiries": []
+    },
+    {
+      "task": "shuttle",
+      "arm": "reason",
+      "edits": [
+        {
+          "call": 3,
+          "activeMs": 99928,
+          "revision": 1,
+          "open": false,
+          "independentPassed": 0
+        },
+        {
+          "call": 4,
+          "activeMs": 118860,
+          "revision": 2,
+          "open": true,
+          "independentPassed": 5
+        },
+        {
+          "call": 7,
+          "activeMs": 288547,
+          "revision": 3,
+          "open": true,
+          "independentPassed": 22
+        }
+      ],
+      "inquiries": []
+    },
+    {
+      "task": "shuttle",
+      "arm": "verify",
+      "edits": [
+        {
+          "call": 3,
+          "activeMs": 98844,
+          "revision": 1,
+          "open": false,
+          "independentPassed": 0
+        },
+        {
+          "call": 4,
+          "activeMs": 115800,
+          "revision": 2,
+          "open": true,
+          "independentPassed": 5
+        },
+        {
+          "call": 7,
+          "activeMs": 278313,
+          "revision": 4,
+          "open": true,
+          "independentPassed": 22
+        }
+      ],
+      "inquiries": [
+        {
+          "call": 5,
+          "revision": 2,
+          "action": "inputs",
+          "ok": true
+        },
+        {
+          "call": 8,
+          "revision": 4,
+          "action": "inputs",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "task": "umbra",
+      "arm": "reason",
+      "first": {
+        "open": {
+          "edit": 1,
+          "call": 17,
+          "activeMs": 312534
+        },
+        "review": {
+          "edit": 1,
+          "call": 19,
+          "activeMs": 859171
+        },
+        "claim": {
+          "edit": 1,
+          "call": 20,
+          "activeMs": 869064
+        },
+        "ready": {
+          "edit": 1,
+          "call": 21,
+          "activeMs": 1220377
+        },
+        "freeze": {
+          "edit": 1,
+          "call": 21,
+          "activeMs": 1220377
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 17,
+          "activeMs": 312521,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 17,
+          "activeMs": 312534,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 19,
+          "activeMs": 859171,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 20,
+          "activeMs": 869064,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 21,
+          "activeMs": 1220377,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "task": "umbra",
+      "arm": "verify",
+      "first": {
+        "open": {
+          "edit": 1,
+          "call": 17,
+          "activeMs": 313326
+        },
+        "review": {
+          "edit": 1,
+          "call": 19,
+          "activeMs": 570374
+        },
+        "claim": {
+          "edit": 1,
+          "call": 21,
+          "activeMs": 585253
+        },
+        "ready": {
+          "edit": 1,
+          "call": 22,
+          "activeMs": 1071338
+        },
+        "freeze": {
+          "edit": 1,
+          "call": 22,
+          "activeMs": 1071338
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 17,
+          "activeMs": 313314,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 17,
+          "activeMs": 313326,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 19,
+          "activeMs": 570374,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 21,
+          "activeMs": 585253,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 22,
+          "activeMs": 1071338,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "task": "waypost",
+      "arm": "verify",
+      "first": {
+        "open": {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 87408
+        },
+        "review": {
+          "edit": 1,
+          "call": 4,
+          "activeMs": 203998
+        },
+        "claim": {
+          "edit": 1,
+          "call": 6,
+          "activeMs": 222854
+        },
+        "ready": {
+          "edit": 1,
+          "call": 7,
+          "activeMs": 272288
+        },
+        "freeze": {
+          "edit": 1,
+          "call": 7,
+          "activeMs": 272288
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 72034,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 87408,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 4,
+          "activeMs": 203998,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 6,
+          "activeMs": 222854,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 7,
+          "activeMs": 272288,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "task": "waypost",
+      "arm": "reason",
+      "first": {
+        "open": {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 86322
+        },
+        "review": {
+          "edit": 1,
+          "call": 4,
+          "activeMs": 179615
+        },
+        "claim": {
+          "edit": 1,
+          "call": 5,
+          "activeMs": 193130
+        },
+        "ready": {
+          "edit": 1,
+          "call": 6,
+          "activeMs": 242161
+        },
+        "freeze": {
+          "edit": 1,
+          "call": 6,
+          "activeMs": 242161
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 71957,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 86322,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 4,
+          "activeMs": 179615,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 5,
+          "activeMs": 193130,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 6,
+          "activeMs": 242161,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "task": "carousel",
+      "arm": "verify",
+      "first": {
+        "open": {
+          "edit": 1,
+          "call": 8,
+          "activeMs": 517016
+        },
+        "review": {
+          "edit": 2,
+          "call": 28,
+          "activeMs": 2064061
+        },
+        "claim": {
+          "edit": 2,
+          "call": 30,
+          "activeMs": 2085685
+        },
+        "ready": {
+          "edit": 5,
+          "call": 70,
+          "activeMs": 4928875
+        },
+        "freeze": {
+          "edit": 5,
+          "call": 70,
+          "activeMs": 4928875
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 8,
+          "activeMs": 516997,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 8,
+          "activeMs": 517016,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 10,
+          "activeMs": 785997,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 24,
+          "activeMs": 1249136,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 24,
+          "activeMs": 1249153,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 28,
+          "activeMs": 2064061,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 30,
+          "activeMs": 2085685,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 31,
+          "activeMs": 2442324,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 33,
+          "activeMs": 2475911,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 33,
+          "activeMs": 2475929,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 35,
+          "activeMs": 2808349,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 4,
+          "call": 44,
+          "activeMs": 2949223,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 4,
+          "call": 44,
+          "activeMs": 2949241,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 4,
+          "call": 46,
+          "activeMs": 3304411,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 53,
+          "activeMs": 3468208,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 53,
+          "activeMs": 3468223,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 54,
+          "activeMs": 3771277,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 55,
+          "activeMs": 3791775,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 57,
+          "activeMs": 4245120,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 66,
+          "activeMs": 4634617,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 67,
+          "activeMs": 4660204,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 68,
+          "activeMs": 4667148,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 5,
+          "call": 70,
+          "activeMs": 4928875,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "task": "carousel",
+      "arm": "reason",
+      "first": {
+        "open": {
+          "edit": 1,
+          "call": 9,
+          "activeMs": 279810
+        },
+        "review": {
+          "edit": 1,
+          "call": 24,
+          "activeMs": 903293
+        },
+        "claim": {
+          "edit": 1,
+          "call": 31,
+          "activeMs": 1047381
+        },
+        "ready": {
+          "edit": 1,
+          "call": 32,
+          "activeMs": 1377747
+        },
+        "freeze": {
+          "edit": 1,
+          "call": 32,
+          "activeMs": 1377747
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 9,
+          "activeMs": 279787,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 9,
+          "activeMs": 279810,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 10,
+          "activeMs": 669294,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 23,
+          "activeMs": 771816,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 24,
+          "activeMs": 903293,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 31,
+          "activeMs": 1047381,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 1,
+          "call": 32,
+          "activeMs": 1377747,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "task": "shuttle",
+      "arm": "reason",
+      "first": {
+        "open": {
+          "edit": 2,
+          "call": 4,
+          "activeMs": 120572
+        },
+        "review": {
+          "edit": 3,
+          "call": 9,
+          "activeMs": 544767
+        },
+        "claim": {
+          "edit": 3,
+          "call": 11,
+          "activeMs": 550654
+        },
+        "ready": {
+          "edit": 3,
+          "call": 12,
+          "activeMs": 747002
+        },
+        "freeze": {
+          "edit": 3,
+          "call": 12,
+          "activeMs": 747002
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 99928,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 4,
+          "activeMs": 118860,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 4,
+          "activeMs": 120572,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 6,
+          "activeMs": 279154,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 7,
+          "activeMs": 288547,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 7,
+          "activeMs": 290325,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 9,
+          "activeMs": 544767,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 11,
+          "activeMs": 550654,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 12,
+          "activeMs": 747002,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "task": "shuttle",
+      "arm": "verify",
+      "first": {
+        "open": {
+          "edit": 2,
+          "call": 4,
+          "activeMs": 117419
+        },
+        "review": {
+          "edit": 3,
+          "call": 10,
+          "activeMs": 584177
+        },
+        "claim": {
+          "edit": 3,
+          "call": 11,
+          "activeMs": 592635
+        },
+        "ready": {
+          "edit": 3,
+          "call": 12,
+          "activeMs": 803030
+        },
+        "freeze": {
+          "edit": 3,
+          "call": 12,
+          "activeMs": 803030
+        }
+      },
+      "changes": [
+        {
+          "edit": 1,
+          "call": 3,
+          "activeMs": 98844,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 4,
+          "activeMs": 115800,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 4,
+          "activeMs": 117419,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 2,
+          "call": 6,
+          "activeMs": 269750,
+          "open": true,
+          "approved": false,
+          "issue": true,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 7,
+          "activeMs": 278313,
+          "open": false,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 7,
+          "activeMs": 279950,
+          "open": true,
+          "approved": false,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 10,
+          "activeMs": 584177,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": false,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 11,
+          "activeMs": 592635,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": false
+        },
+        {
+          "edit": 3,
+          "call": 12,
+          "activeMs": 803030,
+          "open": true,
+          "approved": true,
+          "issue": false,
+          "claim": true,
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "testControls": [
+    {
+      "task": "quarry",
+      "valid": 1,
+      "mutants": 3,
+      "arms": {
+        "project": {
+          "positive": [
+            [
+              1
+            ]
+          ],
+          "negative": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1
+            ],
+            "brief": [
+              1
+            ]
+          }
+        },
+        "brief": {
+          "positive": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "negative": [
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "brief": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": "lamps",
+      "valid": 2,
+      "mutants": 11,
+      "arms": {
+        "project": {
+          "positive": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "negative": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1
+            ],
+            "brief": [
+              1
+            ]
+          }
+        },
+        "brief": {
+          "positive": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "negative": [
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "brief": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": "nacre",
+      "valid": 1,
+      "mutants": 2,
+      "arms": {
+        "project": {
+          "positive": [
+            [
+              1
+            ]
+          ],
+          "negative": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1
+            ],
+            "brief": [
+              1
+            ]
+          }
+        },
+        "brief": {
+          "positive": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "negative": [
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "brief": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": "breakwater",
+      "valid": 2,
+      "mutants": 6,
+      "arms": {
+        "project": {
+          "positive": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "negative": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "brief": null
+      }
+    },
+    {
+      "task": "orbit",
+      "valid": 1,
+      "mutants": 2,
+      "arms": {
+        "project": {
+          "positive": [
+            [
+              1
+            ]
+          ],
+          "negative": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1
+            ],
+            "brief": [
+              1
+            ]
+          }
+        },
+        "brief": {
+          "positive": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "negative": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "files": {
+            "project": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "brief": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": "trill",
+      "valid": 1,
+      "mutants": 3,
+      "arms": {
+        "project": {
+          "positive": [
+            [
+              1
+            ]
+          ],
+          "negative": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "files": {
+            "project": [
+              1
+            ]
+          }
+        },
+        "brief": null
+      }
+    }
+  ],
+  "calibration": {
+    "transfer": {
+      "seed": 823571308,
+      "builds": [
+        "c3"
+      ],
+      "parallelism": 1,
+      "rounds": [
+        "first",
+        "repeat"
+      ],
+      "reverseForRepeat": true,
+      "projects": [
+        {
+          "task": "cirrus",
+          "stack": "artifact",
+          "mode": "team",
+          "order": [
+            "standard",
+            "assured"
+          ],
+          "valid": 1,
+          "defects": 6,
+          "escaped": 6,
+          "independentGroups": 3
+        },
+        {
+          "task": "moraine",
+          "stack": "artifact",
+          "mode": "solo",
+          "order": [
+            "assured",
+            "standard"
+          ],
+          "valid": 2,
+          "defects": 5,
+          "escaped": 2,
+          "independentGroups": 8
+        },
+        {
+          "task": "trestle",
+          "stack": "cpp",
+          "mode": "solo",
+          "order": [
+            "standard",
+            "assured"
+          ],
+          "valid": 1,
+          "defects": 5,
+          "escaped": 4,
+          "independentGroups": 24
+        },
+        {
+          "task": "saffron",
+          "stack": "artifact",
+          "mode": "team",
+          "order": [
+            "assured",
+            "standard"
+          ],
+          "valid": 1,
+          "defects": 8,
+          "escaped": 7,
+          "independentGroups": 3
+        },
+        {
+          "task": "spindle",
+          "stack": "artifact",
+          "mode": "solo",
+          "order": [
+            "standard",
+            "assured"
+          ],
+          "valid": 1,
+          "defects": 7,
+          "escaped": 6,
+          "independentGroups": 4
+        },
+        {
+          "task": "orrery",
+          "stack": "cpp",
+          "mode": "team",
+          "order": [
+            "assured",
+            "standard"
+          ],
+          "valid": 1,
+          "defects": 6,
+          "escaped": 4,
+          "independentGroups": 24
+        }
+      ]
+    },
+    "relations": {
+      "seed": 469050377,
+      "builds": [
+        "c11"
+      ],
+      "parallelism": 1,
+      "rounds": [
+        "single"
+      ],
+      "reverseForRepeat": false,
+      "projects": [
+        {
+          "task": "harvest",
+          "stack": "artifact",
+          "mode": "solo",
+          "order": [
+            "relations",
+            "assured"
+          ],
+          "valid": 1,
+          "defects": 7,
+          "escaped": 7,
+          "independentGroups": 3
+        },
+        {
+          "task": "anvil",
+          "stack": "cpp",
+          "mode": "solo",
+          "order": [
+            "assured",
+            "relations"
+          ],
+          "valid": 1,
+          "defects": 7,
+          "escaped": 7,
+          "independentGroups": 27
+        },
+        {
+          "task": "tern",
+          "stack": "artifact",
+          "mode": "solo",
+          "order": [
+            "assured",
+            "relations"
+          ],
+          "valid": 1,
+          "defects": 7,
+          "escaped": 7,
+          "independentGroups": 3
+        },
+        {
+          "task": "ravel",
+          "stack": "kt",
+          "mode": "solo",
+          "order": [
+            "relations",
+            "assured"
+          ],
+          "valid": 1,
+          "defects": 8,
+          "escaped": 8,
+          "independentGroups": 23
+        }
+      ]
+    },
+    "reviews": {
+      "seed": 3197840246,
+      "builds": [
+        "c8"
+      ],
+      "parallelism": 1,
+      "rounds": [
+        "single"
+      ],
+      "reverseForRepeat": false,
+      "projects": [
+        {
+          "task": "umbra",
+          "stack": "artifact",
+          "mode": "solo",
+          "order": [
+            "reason",
+            "verify"
+          ],
+          "valid": 1,
+          "defects": 7,
+          "escaped": 7,
+          "independentGroups": 3
+        },
+        {
+          "task": "waypost",
+          "stack": "swift",
+          "mode": "solo",
+          "order": [
+            "verify",
+            "reason"
+          ],
+          "valid": 1,
+          "defects": 6,
+          "escaped": 6,
+          "independentGroups": 25
+        },
+        {
+          "task": "carousel",
+          "stack": "artifact",
+          "mode": "solo",
+          "order": [
+            "verify",
+            "reason"
+          ],
+          "valid": 1,
+          "defects": 6,
+          "escaped": 6,
+          "independentGroups": 3
+        },
+        {
+          "task": "shuttle",
+          "stack": "kt",
+          "mode": "solo",
+          "order": [
+            "reason",
+            "verify"
+          ],
+          "valid": 1,
+          "defects": 6,
+          "escaped": 6,
+          "independentGroups": 22
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="742" viewBox="0 0 1200 742" role="img" aria-labelledby="heading">
+<title id="heading">Independent Harness Hub results for Qwen4 FP8 high. Seven of 29 harnesses. Proofloop was not evaluated.</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffeed5" opacity=".23"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="742" fill="#10172e"/>
+<text x="52" y="54" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">03   /   EXTERNAL BENCHMARKS</text>
+<text x="1148" y="54" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">QWEN4   /   FP8   /   HIGH</text>
+<text x="51" y="126" font-size="56" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">Same model, different leaders</text>
+<text x="52" y="173" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="400" text-anchor="start" fill="#9ecbff">Seven of 29 harnesses. Proofloop has no score on this board.</text>
+<rect x="52" y="213" width="27" height="23" fill="#fc481b"/>
+<text x="93" y="235" font-size="28" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">DeepSWE 1.1</text>
+<rect x="380" y="213" width="27" height="23" fill="#9ecbff"/>
+<text x="421" y="235" font-size="28" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Terminal-Bench 2.1</text>
+<text x="1148" y="233" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">PASS RATE    /    0–100%</text>
+<path d="M52 266L1148 266" fill="none" stroke="#566785" stroke-width="2"/>
+<text x="52" y="315" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Claude Code</text>
+<rect x="349" y="286" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="286" width="311" height="15" fill="#fc481b"/>
+<text x="1004" y="315" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ff926e" letter-spacing="1">60.5%</text>
+<rect x="349" y="309" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="309" width="325" height="15" fill="#9ecbff"/>
+<text x="1148" y="315" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">63.2%</text>
+<text x="52" y="370" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Codex</text>
+<rect x="349" y="341" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="341" width="228" height="15" fill="#fc481b"/>
+<text x="1004" y="370" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ff926e" letter-spacing="1">44.4%</text>
+<rect x="349" y="364" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="364" width="355" height="15" fill="#9ecbff"/>
+<text x="1148" y="370" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">69.0%</text>
+<text x="52" y="425" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">DeepSeek Harness</text>
+<rect x="349" y="396" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="396" width="313" height="15" fill="#fc481b"/>
+<text x="1004" y="425" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ff926e" letter-spacing="1">60.8%</text>
+<rect x="349" y="419" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="419" width="303" height="15" fill="#9ecbff"/>
+<text x="1148" y="425" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">59.0%</text>
+<text x="52" y="480" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">mini-swe-agent</text>
+<rect x="349" y="451" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="451" width="267" height="15" fill="#fc481b"/>
+<text x="1004" y="480" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ff926e" letter-spacing="1">51.9%</text>
+<rect x="349" y="474" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="474" width="333" height="15" fill="#9ecbff"/>
+<text x="1148" y="480" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">64.8%</text>
+<text x="52" y="535" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">oh-my-pi</text>
+<rect x="349" y="506" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="506" width="287" height="15" fill="#fc481b"/>
+<text x="1004" y="535" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ff926e" letter-spacing="1">55.9%</text>
+<rect x="349" y="529" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="529" width="305" height="15" fill="#9ecbff"/>
+<text x="1148" y="535" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">59.4%</text>
+<text x="52" y="590" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">OpenHands SDK</text>
+<rect x="349" y="561" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="561" width="292" height="15" fill="#fc481b"/>
+<text x="1004" y="590" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ff926e" letter-spacing="1">56.8%</text>
+<rect x="349" y="584" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="584" width="343" height="15" fill="#9ecbff"/>
+<text x="1148" y="590" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">66.7%</text>
+<text x="52" y="645" font-size="27" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="start" fill="#ffeed5">Qwen Code</text>
+<rect x="349" y="616" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="616" width="292" height="15" fill="#fc481b"/>
+<text x="1004" y="645" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#ff926e" letter-spacing="1">56.8%</text>
+<rect x="349" y="639" width="515" height="15" fill="#34405d"/>
+<rect x="349" y="639" width="325" height="15" fill="#9ecbff"/>
+<text x="1148" y="645" font-size="30" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">63.2%</text>
+<rect x="0" y="685" width="1200" height="57" fill="#ffeed5"/>
+<text x="52" y="720" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#10172e" letter-spacing="1">HARNESS HUB    /    29 DEC 2026    /    THREE ATTEMPTS PER TASK</text>
+<path d="M16 24L32 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 16L24 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M16 718L32 718" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 710L24 726" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 24L1184 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 16L1176 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 718L1184 718" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 710L1176 726" fill="none" stroke="#ffeed5" stroke-width="1"/>
+</svg>

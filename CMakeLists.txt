@@ -265,7 +265,7 @@ if(BUILD_TESTING)
     add_test(NAME transfer-calibration COMMAND transfer --check 96459)
     set_tests_properties(transfer-calibration PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" TIMEOUT 150)
   endif()
-  add_executable(measurements bench/report.cpp bench/paired.cpp bench/field_report.cpp
+  add_executable(measurements bench/report.cpp bench/paired.cpp bench/autonomy.cpp bench/comparisons.cpp bench/field_report.cpp
     bench/native_report.cpp bench/prediction_report.cpp bench/continuations.cpp bench/traces.cpp bench/timing.cpp bench/kernels.cpp)
   target_link_libraries(measurements PRIVATE proofcore)
   add_test(NAME report-matches-data COMMAND measurements --check)

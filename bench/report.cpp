@@ -47,6 +47,7 @@ void Report::run(bool check){
         prediction(read_json("bench/prediction.json"));
         continuations(read_json("bench/continuations.json"));
         kernels(read_json("bench/prefix.json"));
+        comparisons(data,read_json("bench/autonomy.json"));
         const auto doc=read_file("README.md");
         const string begin="<!-- metrics:start -->",end="<!-- metrics:end -->";
         auto a=doc.find(begin),b=doc.find(end);
