@@ -28,6 +28,85 @@ Run the same command after an interruption. The journal binds the session to the
 
 A successful `work` run writes its checked output under `runs/<trial>/<id>/<solo-or-team>/delivery/`. Source files stay in place. A second export checks any existing delivery byte for byte and refuses to replace conflicting files. Treat the entire `runs` directory as private. It contains model responses, working files and progress records.
 
+## Large workspaces
+
+A targeted read should give the author room to reason about the requested file. Guided runs switch to focused source views when the original writable files total at least 128 KiB. The controller checks this threshold once against the original project, so an edit cannot switch policies midway. Control runs and delegated workers keep their existing behavior.
+
+[Run the four samples](../bench/CALIBRATION.md#repeat-locally) · [Check the saved solutions](../bench/CALIBRATION.md#test-the-saved-solutions) · [Read the selection code](../src/native/focus.cpp)
+
+### Which files enter the prompt
+
+The planner gets up to 48 KiB of source across the workspace. It can group a goal, file paths and open check IDs into a stage. The controller ignores invalid groups. Stages only guide file selection. On a shared failing check, the controller can suggest an untouched component before returning to earlier edits. The author can always request a different file.
+
+Working turns allocate up to 144 KiB to the main source view. Small files can fit in full. Partial views show UTF-8 byte offsets so the author can continue with a page request. Search hints, the brief, tool output, recent events and instructions use additional space. The regular context packer still applies. Independent review, forecasts and final grading retain their own input rules.
+
+| Author action | What to expect |
+|---|---|
+| `{"read":["src/main.mjs"]}` | The current file, or a labeled excerpt if it exceeds its share. |
+| `{"find":"function convert"}` | Matching files with excerpts centered on the first hit when needed. A miss keeps source context available. |
+| `{"page":{"path":"src/main.mjs","start":0}}` | A byte range aligned to a UTF-8 character boundary. |
+| `{"recall":["L0"]}` | An older event from the journal. Check its revision before using it. |
+
+Before the first edit and after a failed check, two consecutive reads can keep both sides of an interface visible. A read of up to eight paths can bring forward complete files from the preceding read on the same revision when space remains. The current request takes priority. A combined file read and history lookup returns both. For large projects the author can add one unverified note to a read, search, page, history, recall or edit action.
+
+```json
+{"read":["src/measure.cpp"],"note":"The line breaker passes the full line to measure. Check how the first character is charged."}
+```
+
+Keep the note beside the action in the JSON object. A standalone `page` or `history` request also accepts a note inside that field. Use just one location for a note. Both forms share validation and repeat detection.
+
+A note is limited to 800 UTF-8 bytes. It belongs to the event history and cannot authorize access, satisfy a check or erase a repeated lookup. An edit that leaves all files unchanged drops the note. The independent reviewer does not see these notes. After several lookups on one revision, the author gets a reminder to make a small change.
+
+When switching files, the author can see up to six short excerpts for the two most recent successful searches. After three source lookups, a new exact search can also show a short excerpt from the preceding one. The earlier hit is labeled separately. An edit clears these references. A failed search for a compound name can suggest locations for individual terms. Those are navigation hints only. Edits still require an exact unique match or a full replacement. If one match fails, the whole group is rejected and the diagnostic identifies its position.
+
+### How a failed check guides the next edit
+
+When the current open checks fail, Proofloop looks for a listed path and a one-based line number in the diagnostic. If it finds no usable location, it looks for an exact, distinctive phrase in the current files. Short messages need a unique quoted literal. The search considers up to 128 phrases in the first 8 KiB of output. A match can bring a relevant file into view or jump to a later part of a long file. An explicit read or page still takes priority. The search looks only at declared content in memory. A match suggests where to investigate and has no role in grading.
+
+Working prompts shorten JavaScript stack traces when frames name files outside the project. Local frames and failure messages stay visible. The full check event remains available through recall and the reviewer gets the original diagnostic.
+
+When the same message recurs on another revision, the author can also see a change in line number for a matching external frame. For example, two steps in a test can time out with the same message. A shift in the stack trace can help the author investigate a different step. The controller checks the most recent 64 events, ignores ambiguous matches and never counts a location change as a passing check.
+
+If the latest three checked revisions have identical failing results and diagnostics, the controller compares their file digests. When both edits touched only the same file, the author gets a reminder to trace an input through the caller and the code that uses the result. The reminder does not block another edit or change the score.
+
+After three source lookups on a revision with a repeated failure, the controller can flag a JavaScript or TypeScript call whose object argument gained a field. It looks for a unique binding in another file with the former set of three or more names. This check covers a limited set of single-line forms. It skips obvious ambiguity, spread syntax and files that already mention the field. Matching names do not prove a connection.
+
+After five source lookups on a revision with a repeated open failure, the controller can suggest a connection to an untouched file. It looks for two identifiers from the brief near one another on changed lines and in an unmodified output. It shows a short excerpt from the closest match on each side. The search covers at most 8 MiB of original and current text combined. This lexical hint cannot determine whether the files interact at runtime.
+
+A request that combines an edit with `read`, `find` or `page` uses the proposed files for the lookup. The next view refers to the resulting revision. A search can find a name introduced by the edit. A page outside the new file or a request for an unknown file rejects the entire action, leaving the previous files intact.
+
+The author and the reviewer are asked to check each named interface against its own contract. Two functions can agree with each other while breaking a public interface. The [Columns example](../bench/CALIBRATION.md#test-the-saved-solutions) includes an executable test for that case. The prompts alone cannot guarantee it.
+
+The author gets a short recent history. Reordering the same list of paths can trigger a change of strategy. A different literal, byte range or file revision counts as new evidence. If a partial repair stalls, the controller can give it a fresh attempt for that set of open outcomes. The accepted files still need current checks, review and a separate audit. Use `progress` to check the outcome before trying a new approach.
+
+### Reproduce a multi-file repair
+
+The [calibration generator](../bench/calibration.cjs) creates a JavaScript project with three implementation modules and eight factory tables. The task is to correct unit conversion and report repeated samples while preserving the original tables. The small variant has the same contract with fewer calibration entries. The generator needs Node.js and creates a new directory. No package install is required.
+
+```sh
+mkdir -p sandbox
+lab=$(mktemp -d "$PWD/sandbox/calibration.XXXXXXXX")
+node bench/calibration.cjs "$lab/full"
+node bench/calibration.cjs "$lab/small" --small
+build/bin/proofloop inspect "$lab/full"
+build/bin/proofloop inspect "$lab/small"
+ctest --test-dir build -R '^focus$' --output-on-failure
+```
+
+On macOS, with a [local endpoint and deployment digest](quickstart.md#connect-a-local-qwen4-endpoint), run the two variants under separate trial names.
+
+```sh
+export PROOFLOOP_NODE="$(node -p 'process.execPath')"
+build/bin/proofloop work "$lab/full" bench-wide 8080 "$PIN" --effort=high --sampling=greedy
+build/bin/proofloop work "$lab/small" bench-small 8080 "$PIN" --effort=high --sampling=greedy
+```
+
+Each calibration variant has seven open cases. After the candidate freezes, nineteen additional cases check behavior and eight exact comparisons protect the factory tables. The [C++ project](../bench/columns.cjs) tests line wrapping and glyph advances. Generate it with `node bench/columns.cjs "$lab/columns"` and use a separate trial name. Its final audit covers twenty examples and seven headers.
+
+The [stamp editor](../bench/mosaic.cjs) tests six JavaScript modules that share a pipeline for transforming and drawing patterns. Generate it with `node bench/mosaic.cjs "$lab/mosaic"`. Its final audit covers 22 examples and five immutable pattern books. Give this project a distinct trial name. Its project ID `mosaic` also appears in an unrelated catalog entry for stock reconciliation.
+
+Compare accepted deliveries first. For each completed call, the private journal records the input and output token counts reported by the backend. The `sourceView` receipt describes source selection before final context packing. Keep the journal private.
+
 ## Define the task
 
 Create `proofloop.json` at the project root. The [example directory](../examples/dawn/) is a starting point. Use a UTF-8 JSON object with the following fields.
@@ -124,6 +203,28 @@ Inspect a proposal with `{"inspect":"trial-id"}` and apply it with `{"adopt":"tr
 The author can read a longer proposal in pages. Pass the next byte offset from the response, for example `{"inspect":"trial-id","start":12000}`. Offsets inside a UTF-8 character snap to its beginning. The prompt carries the next valid offset across restarts and history compaction. A fresh reviewer never receives the scratch file.
 
 Use `{"discardTrial":"trial-id"}` to drop a proposal. Inspection, rejection and adoption each require a separate action. The `pendingTrial` field in progress reports shows open check counts and the last page range without exposing any edit text. Current checks and scratch checks stay separate.
+
+### Correct a draft before applying it
+
+On large projects, the author can patch the proposed files in isolation. Use the ID of the current draft and match text in that draft.
+
+```json
+{"reviseTrial":"trial-id","changes":[{"path":"src/measure.cpp","old":"width += 1;","new":"width += advance;"}]}
+```
+
+The controller checks the combined edit list against the same base and runs the open checks on a copy. A valid revision replaces the draft and returns a new ID, even if a check fails. Invalid edits keep the previous draft. Proposals that include probe inputs require a new trial with those inputs. To use the result, explicitly adopt the new ID. Adoption still requires fresh checks.
+
+A single JSON edit object wrapped in a Markdown `json` block can also become a draft on large projects. The object must be complete, even if the closing fence is missing. Only `changes` and an optional boolean `run` are allowed. Extra text, multiple commands and duplicate keys fail validation. This recovery path never edits the live files.
+
+### When a replacement names the wrong file
+
+After a failed open check on a large project, a rejected edit may yield a separate [scratch proposal](../src/native/draft.cpp). The edit must request a check and contain 2 to 16 exact replacements addressed to one writable file. At least one must match that file. Every missing span must contain at least 24 bytes after trimming and have exactly one match in the same other writable file. An extra match in a read-only input, overlapping edits or a missing plan rules this out. The controller checks the edit order too.
+
+The original action stays rejected. The proposal changes only the affected paths and lists the replacement numbers, starting at one. A rejected note is never copied into the proposal. This feature runs at most once per file revision in solo mode, skips projects over 8 MiB of current source and inputs, and leaves any existing proposal alone.
+
+Inspect the proposal before deciding. A large-project inspection may carry a short `note` alongside `inspect`. Changing a note cannot make an old page count as new.
+
+Only an explicit `adopt` command with the current ID can apply the proposal. On large projects it may carry a short `note` and an optional `"run":true`. A false run flag, extra edits or a submission in the same command invalidate the choice. Every adoption requires a fresh check. A successful scratch check alone can never deliver a project.
 
 ### When a repair breaks another check
 

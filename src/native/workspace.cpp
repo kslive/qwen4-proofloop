@@ -68,7 +68,9 @@ string recall(const Json& events,const Json& request){
 Json Turn::changes(const Json& edits,const Json& original)const{
     require(edits.is_array()&&!edits.empty(),"expected-changes");
     auto snapshot=original;
+    size_t index=0;
     for(const auto& e:edits){
+        ++index;
         const auto& path=text(e,"path");
         require(has(project.brief.outputs,path),"not-writable");
         auto& current=snapshot.at(path);
@@ -78,7 +80,14 @@ Json Turn::changes(const Json& edits,const Json& original)const{
             require(exactly(e,{"path","old","new"})&&nonempty(e["old"])&&e["new"].is_string(),"expected-content-or-replacement");
             const auto& old=str(e["old"]);next=str(current);
             auto first=next.find(old);
-            require(first!=string::npos&&next.find(old,first+1)==string::npos,"expected-one-exact-match");
+            if(first==string::npos||next.find(old,first+1)!=string::npos){
+                string note="expected-one-exact-match";
+                if(focus_enabled(project.brief,options)){
+                    note+=". Change "+std::to_string(index)+" of "+std::to_string(edits.size())+
+                        (first==string::npos?" has no match.":" matches multiple times.")+" No edits applied.";
+                }
+                throw Error(note);
+            }
             next.replace(first,old.size(),str(e["new"]));
         }
         project.brief.accept(path,next);
@@ -100,7 +109,7 @@ string Turn::commit(Json files,bool run,const string& description){
     t["files"]=std::move(files);t["hash"]=revision;t["editPaths"]=modified;
     t["submitted"]=false;t["summary"]="";t["edits"]=num(t,"edits")+1;
     t["pendingRun"]=run||options.arm=="full";t["forecastRequired"]=false;
-    for(const string key:{"review","reconsider","candidate","trialView","relationReport","coverage","forecast","forecastPlan","problem","tests","lookup","excerpt"})
+    for(const string key:{"review","reconsider","candidate","trialView","relationReport","coverage","forecast","forecastPlan","problem","tests","lookup","excerpt","view","recentFind","fileReads"})
         t.erase(key);
     t["stalled"]=false;t["loop"]=false;
     if(!has(t,"first"))t["first"]=Json{{"hash",revision},{"files",t.at("files")},{"calls",num(t,"calls")}};
@@ -164,16 +173,39 @@ string Turn::calculate(const Json& op){
 }
 string Turn::experiment(const Json& op){
     auto& t=state;
-    const bool page=has(op,"inspect")&&only(op,{"inspect","start"});
-    require(options.guided&&!options.worker&&(op.size()==1||page),"trial-or-adopt-must-stand-alone");
-    if(has(op,"adopt")||has(op,"inspect")||has(op,"discardTrial")){
+    const bool focused=(has(op,"inspect")||has(op,"adopt"))&&focus_enabled(project.brief,options);
+    const bool page=has(op,"inspect")&&(only(op,{"inspect","start"})||
+                    (focused&&only(op,{"inspect","start","note"})));
+    // A positive run flag restates the mandatory check. Never accept a
+    // request to skip it, modify the chosen patch or combine it with done.
+    const bool choice=focused&&has(op,"adopt")&&only(op,{"adopt","run","note"})&&
+                      (!has(op,"run")||flag(op,"run"));
+    if((page||choice)&&has(op,"note"))
+        require(nonempty(op.at("note"))&&str(op.at("note")).size()<=800,"invalid-trial-note");
+    const bool revise=has(op,"reviseTrial");
+    if(revise)require(focus_enabled(project.brief,options)&&exactly(op,{"reviseTrial","changes"}),
+                      "revision-needs-only-trial-id-and-changes");
+    require(options.guided&&!options.worker&&(op.size()==1||page||choice||revise),"trial-or-adopt-must-stand-alone");
+    if(has(op,"adopt")||has(op,"inspect")||has(op,"discardTrial")||revise){
         const auto& old=field(t,"candidate");
-        require(old.is_object()&&text(old,"id")==text(op,has(op,"adopt")?"adopt":has(op,"discardTrial")?"discardTrial":"inspect")&&text(old,"base")==text(t,"hash")&&
+        const auto key=revise?"reviseTrial":has(op,"adopt")?"adopt":has(op,"discardTrial")?"discardTrial":"inspect";
+        require(old.is_object()&&text(old,"id")==text(op,key)&&text(old,"base")==text(t,"hash")&&
             text(old,"spec")==project.spec&&flag(old,"updated")==flag(t,"updated"),"stale-or-unknown-trial");
         auto next=changes(old.at("edits"),t.at("files"));
         require(fingerprint(next)==text(old,"after"),"trial-changed");
         auto identity=old;identity.erase("id");
         require(fingerprint(identity)==text(old,"id"),"trial-changed");
+        if(revise){
+            // A probe is tied to its exact inputs. Do not silently drop it.
+            require(text(old,"inputs")==fingerprint(Json(nullptr)),"supply-a-new-trial-with-probe-inputs");
+            const auto& patch=op.at("changes");
+            require(changes(patch,next)!=next,"no-change-to-try");
+            auto edits=old.at("edits");
+            for(const auto& item:patch)edits.push_back(item);
+            // Revalidate the combined sequence against the live base. The
+            // original draft remains available if any step fails.
+            return experiment(Json{{"trial",{{"changes",std::move(edits)}}}});
+        }
         if(has(op,"discardTrial")){
             t.erase("trialView");t.erase("candidate");t.erase("excerpt");t["submitted"]=false;
             return "Discarded the scratch trial. The current files are unchanged.";
@@ -190,10 +222,19 @@ string Turn::experiment(const Json& op){
             t["trialView"]=std::move(view);
             const string page_text=display_excerpt(body,start);
             t["excerpt"]=page_text;t["submitted"]=false;
-            return string(duplicate?"Already inspected this page. ":"")+"Candidate edits only, current files unchanged. "+page_text;
+            if(focused){
+                // Use the effective byte range, even when a note changes or
+                // two requested offsets point to the same UTF-8 character.
+                auto key=fingerprint(Json::array({"inspect",t.at("hash"),t.at("trialView")}));
+                t["view"]={{"key",key},{"call",t.at("calls")},{"revision",t.at("hash")},{"journalOnly",true}};
+            }
+            string message=duplicate?"Already inspected this page. ":"";
+            if(has(op,"note"))message+="Author note, unverified "+json_quote(str(op.at("note")))+"\n";
+            return message+"Candidate edits only, current files unchanged. "+page_text;
         }
         auto id=text(old,"id");
         auto result=commit(std::move(next),true,"Adopted a checked trial.");
+        if(has(op,"note"))result+="\nAuthor note, unverified "+json_quote(str(op.at("note")));
         t["adoptions"].push_back({{"id",id},{"call",num(t,"calls")},{"revision",text(t,"hash")}});
         return result;
     }
@@ -242,6 +283,10 @@ string Turn::apply(const Json& op,const string& mode){
             require(field_value.is_array()&&!field_value.empty()&&std::all_of(field_value.begin(),field_value.end(),nonempty),"plan-needs-criteria-risks-and-checks");
         }
         t["plan"]=pick(op,{"criteria","risks","checks","proposal"});
+        if(focus_enabled(b,options)){
+            auto stages=checked_stages(b,field(op,"stages"),project.required);
+            if(!stages.empty())t["plan"]["stages"]=std::move(stages);
+        }
         t["planOK"]=true;t["submitted"]=false;
         return "Recorded a separate plan.";
     }
@@ -265,13 +310,35 @@ string Turn::apply(const Json& op,const string& mode){
     }
     if(has(op,"compute"))return compute(op);
     if(has(op,"query"))return calculate(op);
-    if(has(op,"trial")||has(op,"adopt")||has(op,"inspect")||has(op,"discardTrial"))return experiment(op);
+    if(has(op,"trial")||has(op,"adopt")||has(op,"inspect")||has(op,"discardTrial")||has(op,"reviseTrial"))
+        return experiment(op);
     if(has(op,"compare")||has(op,"restore"))return restore(op);
-    require(only(op,{"read","find","changes","run","done","history","page","recall"}),"unsupported-action");
+    // A standalone page or history request can carry a nested note.
+    // Normalize once so the same lookup shares validation and history.
+    for(const string key:{"page","history"}){
+        if(!exactly(op,{key})||!has(field(op,key),"note")||!focus_enabled(b,options))continue;
+        auto request=op.at(key);
+        request.erase("note");
+        return apply(Json{{key,std::move(request)},{"note",op.at(key).at("note")}},mode);
+    }
+    if(has(op,"note")){
+        require(focus_enabled(b,options)&&only(op,{"read","find","page","changes","run","note","history","recall"})&&
+                (has(op,"read")||has(op,"find")||has(op,"page")||has(op,"changes")||
+                 has(op,"history")||has(op,"recall"))&&
+                nonempty(op.at("note"))&&str(op.at("note")).size()<=800,
+                "note-needs-a-lookup-or-edit-and-at-most-800-bytes");
+    }else require(only(op,{"read","find","changes","run","done","history","page","recall"}),"unsupported-action");
     require(!has(op,"run")||op.at("run").is_boolean(),"run-must-be-boolean");
     require(!has(op,"done")||nonempty(op.at("done")),"summary-required");
     require(!(has(op,"page")&&has(op,"history")),"one-paging-action");
-    const auto& files=t.at("files");
+    // A combined edit and lookup is one atomic action. Resolve lookups
+    // against the candidate before committing, including UTF-8 page bounds.
+    // Other modes retain their original ordering.
+    const bool focused=focus_enabled(b,options);
+    const auto& current=t.at("files");
+    optional<Json> edited;
+    if(focused&&has(op,"changes"))edited=changes(op.at("changes"),current);
+    const auto& files=edited?*edited:current;
     Json seen=arr(),recalls=arr();
     vector<string> messages;
     string excerpt;
@@ -314,14 +381,17 @@ string Turn::apply(const Json& op,const string& mode){
         messages.push_back("Exact matches "+seen.dump());
     }
     // Complete validation first. One bad entry cancels the entire edit group.
-    optional<Json> edited;
-    if(has(op,"changes"))edited=changes(op.at("changes"),files);
+    if(!focused&&has(op,"changes"))edited=changes(op.at("changes"),current);
+    // Author notes are data. A note on a no-op cannot refresh the loop.
+    const bool keep_note=has(op,"note")&&(!edited||*edited!=current);
     if(flag(op,"run"))messages.emplace_back("Requested fresh checks.");
     if(has(op,"done"))messages.emplace_back("Proposed completion.");
     require(edited.has_value()||!messages.empty(),"empty-operation");
     t["focus"]=arr();t["recall"]=recalls;
     for(const auto& p:seen)touched(t,str(p));
     if(edited)messages.push_back(commit(std::move(*edited),flag(op,"run"),"Committed atomically."));
+    if(focused)remember_view(t,op,seen,excerpt);
+    if(keep_note)messages.insert(messages.begin(),"Author note, unverified "+json_quote(str(op.at("note"))));
     if(!excerpt.empty()){
         const auto key=fingerprint(pick(op,{"history","page"}));
         bool duplicate=text(t,"lookup")==key&&text(t,"excerpt")==excerpt;

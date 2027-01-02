@@ -4,7 +4,7 @@
 
 **A C++20 coding harness for local Qwen4 35B A3B.** Give it a project and a way to check the result. It edits files, runs tests, reviews its changes and saves a journal so an interrupted run can resume.
 
-[Run the demo](#run-it) · [Coding results](#results) · [100 autonomy trials](#how-often-can-qwen4-finish-on-its-own) · [Other harnesses](bench/COMPARISONS.md#public-harness-results) · [Bring a project](#projects) · [Architecture](docs/design.md) · [MIT](LICENSE)
+[Run the demo](#run-it) · [Coding results](#results) · [Large projects](#working-on-large-projects) · [100 autonomy trials](#how-often-can-qwen4-finish-on-its-own) · [Other harnesses](bench/COMPARISONS.md#public-harness-results) · [Bring a project](#projects) · [Architecture](docs/design.md) · [MIT](LICENSE)
 
 ## Results
 
@@ -94,6 +94,30 @@ The same Qwen4 endpoint handled both runs. Two subagents reviewed rights and aud
 On **Estuary**, the coordinator assigned two modules to subagents. The first merged version passed 60/90 withheld checks. The first solo version passed 69/90. Both finished at **90/90**. The solo run used 8 calls and the delegated run used 14. [See the integration checks](bench/ARCHIVE.md#integrating-two-worker-edits)
 
 [Isolation and restart](docs/delegation.md) · [Study details](bench/ARCHIVE.md#one-endpoint-study) · [Research notes](docs/research.md)
+
+## Working on large projects
+
+On large projects, the model can spend more time reading unrelated files than making the change. Guided runs select files for each turn when writable content starts at 128 KiB or more. The journal keeps the complete project. Review and final grading retain their own inputs.
+
+![Time spent on model calls and checks over two attempts per project, with direct C++ component results](art/repairs.svg)
+
+<!-- large:start -->
+
+| Six runs on three large projects | Baseline | Focused |
+|---|---:|---:|
+| Delivered | 6/6 | 6/6 |
+| Total active time | 49:17 | 25:27 (−48.4%) |
+| Median active time (range) | 5:48 (4:24–17:42) | 3:09 (2:37–6:58) |
+| Total with setup and teardown | 51:20 | 27:26 (−46.6%) |
+| Input tokens | 7,260,423 | 2,977,266 (−59.0%) |
+| Extra examples passed | 768/768 | 768/768 |
+| Direct C++ calls passed | 56/256 | 256/256 |
+
+<!-- large:end -->
+
+Times are in minutes and seconds. Active time covers model calls and checks on live files. The total adds startup, final audit, cleanup and harness overhead. The two builds used the same local Qwen4 deployment. In Columns, the program could return correct answers while two functions disagreed about the input format. A separate caller tested that boundary directly on the same 128 inputs in both runs. The [run log](bench/CALIBRATION.md) includes the smaller control, development failures and limits of the comparison.
+
+[Repeat the comparison](bench/CALIBRATION.md#repeat-locally) · [How files are selected](docs/projects.md#large-workspaces) · [Source code](src/native/focus.cpp) · [Regression tests](tests/native/focus.cpp)
 
 ## Recovery
 

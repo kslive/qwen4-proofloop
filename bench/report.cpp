@@ -1,4 +1,5 @@
 #include "report.hpp"
+#include "repairs.hpp"
 namespace report {
 
 void Report::archive(const Json& history){
@@ -48,7 +49,7 @@ void Report::run(bool check){
         continuations(read_json("bench/continuations.json"));
         kernels(read_json("bench/prefix.json"));
         comparisons(data,read_json("bench/autonomy.json"));
-        const auto doc=read_file("README.md");
+        const auto doc=repairs::update(*this,read_file("README.md"));
         const string begin="<!-- metrics:start -->",end="<!-- metrics:end -->";
         auto a=doc.find(begin),b=doc.find(end);
         require(a!=string::npos&&b!=string::npos&&a<b&&a==doc.rfind(begin)&&b==doc.rfind(end),"missing-readme-markers");

@@ -102,7 +102,9 @@ void remember(Json& t,const string& mode,const string& answer,const string& mess
         const auto& item=t.at("inquiries").back();
         if(num(item,"call")==num(t,"calls"))observation=text(item,"result");
     }
-    const auto sig=fingerprint(Json::array({mode=="explore"?"pre":"active",after,message,observation,
+    const auto& view=field(t,"view");
+    const bool lookup=num(view,"call",-1)==num(t,"calls")&&text(view,"revision")==after;
+    const auto sig=lookup?text(view,"key"):fingerprint(Json::array({mode=="explore"?"pre":"active",after,message,observation,
         pick(field(t,"tests"),{"pass","note","checks"}),pick(t,{"updated","seen","excerpt","planOK","forecastRequired"}),
         pick(field(t,"review"),{"hash","verdict"}),field(field(t,"reconsider"),"hash")}));
     const auto response=sha(answer);
@@ -243,7 +245,15 @@ void Turn::tick(const string& mode){
         try{
             if(options.worker)require(only(op,{"done","changes","find","read","history","page","recall"}),"worker-scope");
             message=deciding?select_scratch(op,choice):branching?branch_action(op,mode):apply(op,mode);
-        }catch(const Error& e){invalid=true;reject(t,e.what(),message);}
+        }catch(const Error& e){
+            invalid=true;reject(t,e.what(),message);
+            const string_view why(e.what());
+            if(!deciding&&!branching&&
+               (mode=="work"||mode=="alternate"||mode=="repair"||mode=="investigate")&&
+               (why.starts_with("expected-one-exact-match")||why.starts_with("note-needs-"))){
+                if(auto hint=misplaced(op))message=*hint;
+            }
+        }
     }
     if(!flag(t,"updated")){
         t["updated"]=true;t["submitted"]=false;t["pendingRun"]=false;

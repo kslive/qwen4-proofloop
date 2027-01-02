@@ -35,6 +35,10 @@ struct Options {
 };
 struct Part {string key,body;int priority=0;};
 struct Question {Json request,receipt;};
+bool focus_enabled(const Brief&,const Options&);
+Json checked_stages(const Brief&,const Json& proposed,const Json& required);
+void remember_view(Json& state,const Json& op,const Json& paths,const string& excerpt);
+Json focused_sources(const Brief&,const Json& state,const string& mode,vector<Part>&,string& system,string& tail);
 Question pack(const Environment&,const Inference&,Json& state,const string& system,const string& role,
               const string& base,const vector<Part>& parts,const string& tail,bool force);
 Json stats(const Json& state);
@@ -104,6 +108,7 @@ struct Turn {
     void scratch_prompt(string&,vector<Part>&,string&)const;
     string select_scratch(const Json&,const Json&);
     optional<string> salvage(string_view raw);
+    optional<string> misplaced(const Json& op);
     string calculate(const Json&);
     string compute(const Json&);
     string apply(const Json&,const string& mode);

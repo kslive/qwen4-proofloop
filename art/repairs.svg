@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1024" viewBox="0 0 1200 1024" role="img" aria-labelledby="heading">
+<title id="heading">Time spent on model calls and checks across two runs per large project</title>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffeed5" opacity=".23"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="1024" fill="#10172e"/>
+<text x="52" y="60" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#9ecbff" letter-spacing="1">QWEN4 35B A3B</text>
+<text x="1148" y="60" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="end" fill="#9ecbff" letter-spacing="1">ACTIVE TIME   /   MIN AND SEC</text>
+<text x="51" y="138" font-size="64" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">Two runs per project</text>
+<path d="M1088 135L1100 115" fill="none" stroke="#fc481b" stroke-width="5"/>
+<path d="M1109 135L1121 115" fill="none" stroke="#fc481b" stroke-width="5"/>
+<path d="M1130 135L1142 115" fill="none" stroke="#fc481b" stroke-width="5"/>
+<path d="M52 172L1148 172" fill="none" stroke="#384568" stroke-width="2"/>
+<text x="52" y="226" font-size="43" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">Calibration</text>
+<text x="1148" y="226" font-size="42" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5" letter-spacing="-1.6">−54.5%</text>
+<text x="52" y="281" font-size="34" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#ffeed5">Baseline</text>
+<rect x="244" y="255" width="717" height="28" fill="#253456"/>
+<rect x="244" y="255" width="289" height="28" fill="#9ecbff"/>
+<text x="1148" y="283" font-size="38" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">11:37</text>
+<text x="52" y="336" font-size="34" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#ffeed5">Focused</text>
+<rect x="244" y="310" width="717" height="28" fill="#253456"/>
+<rect x="244" y="310" width="131" height="28" fill="#fc481b"/>
+<text x="1148" y="338" font-size="38" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">5:17</text>
+<path d="M52 377L1148 377" fill="none" stroke="#384568" stroke-width="2"/>
+<text x="52" y="431" font-size="43" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">Columns</text>
+<text x="1148" y="431" font-size="42" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5" letter-spacing="-1.6">−51.9%</text>
+<text x="52" y="486" font-size="34" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#ffeed5">Baseline</text>
+<rect x="244" y="460" width="717" height="28" fill="#253456"/>
+<rect x="244" y="460" width="717" height="28" fill="#9ecbff"/>
+<text x="1148" y="488" font-size="38" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">28:50</text>
+<text x="52" y="541" font-size="34" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#ffeed5">Focused</text>
+<rect x="244" y="515" width="717" height="28" fill="#253456"/>
+<rect x="244" y="515" width="345" height="28" fill="#fc481b"/>
+<text x="1148" y="543" font-size="38" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">13:53</text>
+<path d="M52 582L1148 582" fill="none" stroke="#384568" stroke-width="2"/>
+<text x="52" y="636" font-size="43" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="start" fill="#ffeed5" letter-spacing="-1.6">Mosaic</text>
+<text x="1148" y="636" font-size="42" font-family="Arial,'Liberation Sans',sans-serif" font-weight="800" text-anchor="end" fill="#ffeed5" letter-spacing="-1.6">−28.8%</text>
+<text x="52" y="691" font-size="34" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#ffeed5">Baseline</text>
+<rect x="244" y="665" width="717" height="28" fill="#253456"/>
+<rect x="244" y="665" width="220" height="28" fill="#9ecbff"/>
+<text x="1148" y="693" font-size="38" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">8:50</text>
+<text x="52" y="746" font-size="34" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#ffeed5">Focused</text>
+<rect x="244" y="720" width="717" height="28" fill="#253456"/>
+<rect x="244" y="720" width="156" height="28" fill="#fc481b"/>
+<text x="1148" y="748" font-size="38" font-family="Arial,'Liberation Sans',sans-serif" font-weight="700" text-anchor="end" fill="#ffeed5">6:17</text>
+<rect x="0" y="787" width="1200" height="237" fill="#ffeed5"/>
+<rect x="0" y="787" width="24" height="237" fill="#fc481b"/>
+<text x="53" y="844" font-size="26" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" text-anchor="start" fill="#064cb9" letter-spacing="1">C++   /   COMPONENT CHECKS PASSED</text>
+<text x="53" y="928" font-size="61" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#10172e" letter-spacing="-1.6">56/256</text>
+<text x="681" y="928" font-size="61" font-family="Arial,'Liberation Sans',sans-serif" font-weight="900" text-anchor="start" fill="#064cb9" letter-spacing="-1.6">256/256</text>
+<path d="M497 908L584 908" fill="none" stroke="#fc481b" stroke-width="7"/>
+<path d="M562 886L584 908" fill="none" stroke="#fc481b" stroke-width="7"/>
+<path d="M562 930L584 908" fill="none" stroke="#fc481b" stroke-width="7"/>
+<text x="54" y="980" font-size="32" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#10172e">Baseline</text>
+<text x="683" y="980" font-size="32" font-family="Arial,'Liberation Sans',sans-serif" font-weight="500" text-anchor="start" fill="#10172e">Focused</text>
+<path d="M16 24L32 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 16L24 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M16 1000L32 1000" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M24 992L24 1008" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 24L1184 24" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 16L1176 32" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1168 1000L1184 1000" fill="none" stroke="#ffeed5" stroke-width="1"/>
+<path d="M1176 992L1176 1008" fill="none" stroke="#ffeed5" stroke-width="1"/>
+</svg>

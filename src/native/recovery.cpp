@@ -25,7 +25,12 @@ Json observation(const Json& state){
 }
 bool Turn::handoff(){
     auto& t=state;
-    if(!flag(t,"assurance")||options.worker||!flag(t,"updated")||!flag(t,"stalled")||
+    // A large project can hit a navigation cycle after a partial fix.
+    // Give that exact set of open failures one fresh attempt, with no
+    // extra search or authority to submit a partially checked candidate.
+    bool partial=focus_enabled(project.brief,options)&&num(t,"edits")>0&&
+                 flag(t,"planOK")&&!flag(field(t,"tests"),"pass");
+    if((!flag(t,"assurance")&&!partial)||options.worker||!flag(t,"updated")||!flag(t,"stalled")||
        has(t,"handoff")||has(t,"batch")||flag(t,"waiting")||flag(t,"frozen"))return false;
     const auto& v=field(t,"tests");
     require(text(v,"hash")==text(t,"hash")&&text(v,"spec")==project.spec&&flag(v,"sealed")&&
